@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent / Harness 全景扩展 · 十方向去重研究</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2230;--line:#30363d;--fg:#e6edf3;--muted:#9aa7b3;--a:#58a6ff;--b:#a371f7;--c:#39c5cf;--warn:#d29922}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
+header{padding:30px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#161b22,#1b2130)}
+h1{margin:0 0 8px;font-size:26px}
+.sub{color:var(--muted);font-size:14px}
+.lede{margin-top:16px;padding:14px 16px;border-left:3px solid var(--a);background:rgba(88,166,255,.08);border-radius:0 8px 8px 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:21px}.kpi span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 14px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0}
+.toolbar input{flex:1 1 260px;min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--fg);padding:9px 16px;font-size:14px;font-family:inherit;outline:none}
+.toolbar input:focus{border-color:var(--a)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-family:inherit}
+nav button:hover{color:var(--fg)}nav button.on{color:#fff;border-color:transparent;background:var(--a)}
+section{display:none;animation:fade .25s ease}section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.tagline{color:var(--muted);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--a)}
+.card h3{margin:0 0 6px;font-size:16px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin-right:5px}
+.badge.new{color:#a5d6ff;border-color:rgba(88,166,255,.5)}
+.row{font-size:13.4px;margin:7px 0}
+.row b{display:inline-block;min-width:48px;color:var(--muted);font-weight:600;font-size:12px;vertical-align:top}
+.rel{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:#c9d1d9}
+.rel b{color:var(--warn)}
+.src{margin-top:8px;font-size:11.5px;color:#79c0ff;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 20px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-size:12px}
+tr:last-child td{border-bottom:none}
+.banner{padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;margin-bottom:18px}
+.banner.warn{border-left:3px solid var(--warn)}
+h4{margin:22px 0 8px;font-size:16px}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#ffd9a8}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.5;color:#b9c5d1}
+ol,ul{padding-left:20px}li{margin:5px 0}
+.empty{display:none;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:640px){.wrap{padding:16px 12px 48px}h1{font-size:21px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Agent / Harness 全景扩展研究</h1>
+  <div class="sub">三方向之外 · 10 个相邻方向 · 统一分类与去重 ｜ 2026年12月14日</div>
+  <div class="lede">承接《底层架构三专题 v2》（KV Cache / 多 Agent / 自主任务），向外扩展到运行时、上下文、记忆、协议、技能、安全、沙箱、可观测、持久执行、GUI 与多模态十个方向。</div>
+  <div class="kpis">
+    <div class="kpi"><b>10</b><span>新增方向</span></div>
+    <div class="kpi"><b>30</b><span>去重基准仓库数</span></div>
+    <div class="kpi"><b>12</b><span>交叉引用项目</span></div>
+    <div class="kpi"><b>3</b><span>搜集路径（deep）</span></div>
+    <div class="kpi"><b>19</b><span>权威论文编号</span></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="q" type="text" placeholder="搜索方向 / 工具 / 概念，如 沙箱、A2A、记忆、OPA、checkpoint…">
+  <nav>
+    <button class="on" data-t="all">总览</button>
+    <button data-t="run">① 运行时</button>
+    <button data-t="ctx">② 上下文</button>
+    <button data-t="mem">③ 记忆</button>
+    <button data-t="proto">④ 协议</button>
+    <button data-t="skill">⑤ Skills</button>
+    <button data-t="sec">⑥ 安全</button>
+    <button data-t="box">⑦ 沙箱</button>
+    <button data-t="obs">⑧ 可观测</button>
+    <button data-t="ops">⑨ 持久执行</button>
+    <button data-t="gui">⑩ GUI/多模态</button>
+    <button data-t="pick">选型</button>
+  </nav>
+</div>
+
+<section class="on" id="all">
+<h2>总览：分类总图与去重原则</h2>
+<div class="tagline">一张分层图 + 与已列三方向的关系矩阵</div>
+<pre>                      ┌─ ④ 工具/协议层：MCP · A2A · AG-UI · ACP · Tool Search
+                      ├─ ⑤ 能力封装层：Skills / SKILL.md · Rules · Plugin · 市场
+ 用户/界面 ─ ⑩ GUI·多模态 ─┤
+                      ├─ ⑥ 安全治理层：提示注入 · allow/ask/deny · OPA/Cedar · 审计
+                      │
+ ① Harness 运行时 ← ② 上下文工程 ← ③ 长时记忆
+      ↑                    ↑                 ↑
+      └──────── ⑦ 沙箱工作区 ────────┘
+      ↑
+ ⑧ 可观测与评测（横切：测什么、好不好）  ⑨ 持久执行（横切：崩了怎么办）</pre>
+<div class="banner"><b>一句话定位</b>：Harness＝操作系统；上下文工程＝内存/注意力调度；长时记忆＝磁盘；协议＝接口标准；Skills＝能力包格式；安全治理＝权限与审计；沙箱＝执行边界；可观测＝仪表盘与测试；持久执行＝进程守护；GUI/多模态＝没有 API 时的手和眼。</div>
+<h4>与已列三方向的关系矩阵</h4>
+<table><thead><tr><th>新方向</th><th>与 KV Cache</th><th>与多 Agent</th><th>与自主任务</th></tr></thead><tbody>
+<tr><td>① Harness</td><td>间接：长会话放大 KV 价值</td><td>包含：编排是 Harness 组件</td><td>决定 autonomy 上界</td></tr>
+<tr><td>② 上下文工程</td><td>直接：prompt caching 互补</td><td>子代理隔离是多 Agent 有效主因</td><td>压缩/外置是长程前提</td></tr>
+<tr><td>③ 长时记忆</td><td>间接：须经上下文窗口</td><td>共享记忆块可作协调原语</td><td>跨会话连续性基础</td></tr>
+<tr><td>④ 协议</td><td>无</td><td>A2A 跨边界，编排进程内</td><td>INPUT_REQUIRED 挂起点</td></tr>
+<tr><td>⑤ Skills</td><td>无</td><td>不决定谁调谁</td><td>流程外置降漂移</td></tr>
+<tr><td>⑥ 安全治理</td><td>无</td><td>ASI07/08 是编排层失效</td><td>权限门密度定边界</td></tr>
+<tr><td>⑦ 沙箱</td><td>无：重启不保留 KV</td><td>fork 支撑并行探索</td><td>限定爆炸半径</td></tr>
+<tr><td>⑧ 可观测</td><td>测 cache 命中与成本</td><td>轨迹评测覆盖 handoff</td><td>定义「什么叫完成」</td></tr>
+<tr><td>⑨ 持久执行</td><td>互补：复用输出，KV 降剩余成本</td><td>让 handoff 跨故障存活</td><td>让循环活过部署</td></tr>
+<tr><td>⑩ GUI/多模态</td><td>视觉长上下文放大成本</td><td>可作为编排中的 worker</td><td>最通用也最慢的通道</td></tr>
+</tbody></table>
+<div class="banner warn"><b>去重口径</b>：v2 报告已出现的 30 个仓库不再重复叙述；跨方向项目按<b>主归类 + 交叉引用</b>处理——Letta 主归③记忆、MAF 主归①运行时、LangGraph checkpointer 主归⑨持久执行、MCP/A2A/AG-UI/ACP 主归④协议。</div>
+</section>
+
+<section id="run">
+<h2>① Agent Runtime 与 Harness Engineering</h2>
+<div class="tagline">Agent = Model + Harness；模型提出，harness 处置</div>
+<div class="grid">
+<div class="card"><h3>定义与四层区隔</h3><span class="badge new">新方向</span>
+<div class="row"><b>定义</b>LangChain：模型之外所有代码、配置与执行逻辑；UK AISI 称 scaffolding。需区分：模型（推理）、框架（LangChain/CrewAI，building blocks）、运行时（LangGraph/Temporal，持久执行）、harness（开箱即用的完整环境）。</div>
+<div class="row"><b>核心原则</b>① 会话日志放在上下文窗口<b>之外</b>，上下文只是日志投影；② 可信控制面在模型可支配计算之外（凭证/审批/审计/最终提交权不进 prompt）。</div>
+<div class="src">LangChain《Anatomy of an Agent Harness》· Wikipedia Agent harness · Microsoft Learn MAF</div></div>
+<div class="card"><h3>九组件控制链</h3>
+<div class="row">模型客户端 → 指令与上下文构建器 → 工具注册与执行器 → 权限与策略引擎 → 状态存储与检查点 → 上下文/记忆管理器 → 沙箱与工作区 → 事件流与追踪 → 校验器/终结器。</div>
+<div class="row"><b>成熟度</b>L0 问答 → L1 只读检索 → L2 草拟 → L3 审批门控 → L4 策略约束自治 → L5 跨会话长时目标。<b>只有评测证明低级别不够才升级。</b></div>
+<div class="row"><b>失败真因</b>多数不是自治不足，而是边界薄弱：工具过宽、指令含糊、缺审批、工具结果非结构化、上下文卫生差、无评测。</div>
+<div class="src">Agent Harness Architecture 规范（15 组件 + 权威层级 + 事件模型）</div></div>
+<div class="card"><h3>代表项目与研究前沿</h3>
+<div class="row"><b>编码 harness</b>Claude Code / Codex CLI / Cursor / Antigravity / DeepSeek Harness / Kimi / Qwen / GLM CLI。</div>
+<div class="row"><b>通用 harness</b>Deep Agents / Claude Agent SDK / Manus / MAF <code>HarnessAgent</code>（迭代上限、每调用后持久化、压缩、todo、plan/act、审批、OTel、skills）。</div>
+<div class="row"><b>研究前沿</b>Harness²（固定权重下编辑 8 组件：系统提示/guardrails/记忆/工具指导/subagents/skills/scripts/plugins）、Self-Harness、Harness-1（重设计软件环境提检索）。</div>
+<div class="row"><b>inner / outer</b>厂商随附 SDK vs 用户自组指令文件 + MCP + skills；guides（事前）vs sensors（事后自纠）。</div>
+<div class="src">arXiv / Anthropic《Effective harnesses for long-running agents》</div></div>
+<div class="card"><h3>量化佐证与场景</h3>
+<div class="row"><b>关键数据</b>仅换 harness 就让 GPT-4 在 SWE-bench Lite 从 <b>2.7% → 28.3%</b>；SWE-bench 团队发现 68.3% 原始任务有问题——不写 harness 的模型对比只比了一半系统。</div>
+<div class="row"><b>场景</b>代码流水线（分工 + 受保护分支人工门）；客户运营（政策引擎 + 状态机 + 升级人工）；科研长时（优雅检查点 + 资源治理 + 结果校验）。</div>
+<div class="row"><b>恢复语义</b>区分「未执行 / 已执行但响应丢失 / 已执行但下游写失败」，先确认副作用再决定继续/查询/补偿/回滚。</div>
+<div class="rel"><b>与三方向</b>执行基底；编排是其内协调层；autonomy 是其成熟度函数；不实现 KV 优化但长会话放大 KV 价值。</div></div>
+</div>
+</section>
+
+<section id="ctx">
+<h2>② Context Engineering</h2>
+<div class="tagline">策展并维护最优 token 集合——找到最大化目标结果概率的最小高信号 token 集合</div>
+<div class="grid">
+<div class="card"><h3>定义与 Context Rot</h3><span class="badge new">新方向</span>
+<div class="row"><b>定义</b>Anthropic：context = 采样时纳入的 token 集合；engineering = 推理期间策展并维护最优集合的策略集。Karpathy：「用恰好合适的信息填满上下文窗口的精细艺术与科学」。</div>
+<div class="row"><b>Context Rot</b>退化是<b>斜坡而非悬崖</b>（n² 注意力关系 + 注意力预算有限）。Chroma（18 模型）受控实验：所有模型随输入变长一致下降，单个 distractor 就降性能且叠加放大；连「重复单词」也非均匀退化。</div>
+<div class="src">Anthropic《Effective context engineering》· Chroma《Context Rot》(2025-07-14)</div></div>
+<div class="card"><h3>六类上下文操作</h3>
+<div class="row"><b>Reduce/Clear</b>删过时信息、清历史 tool_result（clear_tool_uses / clear_thinking）。</div>
+<div class="row"><b>Compaction</b>摘要重启，保留架构决策/未修 bug/实现细节，丢冗余工具输出，带最近 5 个文件；先 recall 后 precision；<b>细节丢失是预期内</b>，须写自定义摘要指令。</div>
+<div class="row"><b>Offloading</b>写文件系统 scratchpad/NOTES.md——<b>无损且跨 session</b>。实测：30 轮工单中 compaction 只省约 10% 成本（摘要读近全文且吃不到缓存），入口先落盘省到约 1/5；入口配置改一次缓存命中保 93%。</div>
+<div class="row"><b>Progressive</b>轻量标识符按需加载；Tool Search <code>defer_loading</code>（最多 10,000 延迟工具，5 server 55k token 场景减 85%+）；Code Execution with MCP 150K→2K（−98.7%）。</div>
+<div class="row"><b>子代理隔离 / Prompt caching</b>数万 token 探索只回传 1,000–2,000 token 摘要（失败模式=摘要边界丢失）；稳定前缀放最前，只降成本不减 token，清 tool_result 会使前缀失效。</div>
+<div class="src">Anthropic 平台文档 · MCP 客户端最佳实践</div></div>
+<div class="card"><h3>故障清单与代表工具</h3>
+<div class="row"><b>生产故障</b>上下文投毒（检索内容中注入指令被当政策）、干扰、耗尽、多 Agent 冲突、检索噪音、系统提示膨胀、压缩保真度损失。</div>
+<div class="row"><b>工具</b>Claude Code <code>/compact</code> <code>/clear</code> <code>/context</code> <code>/autocompact 500k</code>；LangChain Middleware（summarization/memory/skills/delegation/guardrails/steering）；Deep Agents 虚拟文件系统；Manus 六技术栈（offload/reduce/compact/summarize/retrieve/isolate）。</div>
+<div class="rel"><b>与三方向</b>与多 Agent 关系最紧（子代理本质是「用空间换质量」，token 用量解释 80% 性能差异）；与 prompt caching 互补；是长程自主的前提。与 v2 的 KV 专题不重复：那边是模型侧张量，这边是上下文策略。</div></div>
+</div>
+</section>
+
+<section id="mem">
+<h2>③ 长时记忆系统</h2>
+<div class="tagline">LLM 无状态——记忆都是代码替它存下并在需要时放回 prompt 的东西</div>
+<div class="grid">
+<div class="card"><h3>CoALA 四类记忆</h3><span class="badge new">新方向</span>
+<div class="row"><b>工作记忆</b>当前决策周期的活跃信息，跨 LLM 调用持久的数据结构，prompt 只是其子集。</div>
+<div class="row"><b>情景</b>轨迹/事件日志/对话片段；<b>语义</b>用户画像/领域知识/实体关系（RAG 是只读语义记忆）；<b>程序</b>如何行动——权重隐式 + system prompt/tools/code/skills 显式。</div>
+<div class="row"><b>警告</b>让 agent 写程序性记忆比写情景/语义显著更风险；Voyager 用可执行可版本化代码 skill 库缓解。</div>
+<div class="src">CoALA arXiv:2309.02427 (TMLR 2024)</div></div>
+<div class="card"><h3>七个设计问题与四种写入权</h3>
+<div class="row"><b>七问</b>写路径（何时/什么/去重）→ 表示（向量/时序图谱/分层块）→ 读路径（语义/多跳/时间窗/混合）→ 冲突过期消解（<code>valid_from</code>/<code>valid_to</code>、级联失效）→ 遗忘整合 → 隔离共享 → 成本延迟。</div>
+<div class="row"><b>四种写入权</b>Mem0「替你写」、Letta「自己写」、Zep/Graphiti「LLM 辅助写」、原生 SQL「不写，查询时才压缩」。</div>
+<div class="row"><b>工程切分</b>短期（in-context）vs 长期（cross-session，需显式写入与检索）。</div></div>
+<div class="card"><h3>Mem0 / Zep / Letta / Cognee</h3>
+<div class="row"><b>Mem0</b>向量+图、LLM 事实抽取；称压缩 80%、省 90% token、p95 1.4s。<b class="con">注意</b>图记忆已转付费平台；user_id 分区使全局事实/过期管理弱；第三方称每次查询塞 200 条（约 7k token）。</div>
+<div class="row"><b>Zep/Graphiti</b>（Apache 2.0）双时态边，能答「某事实在某时间窗是否为真」；三层图。<b>代价</b>写时图构建数小时，Mem0 团队称 60 万+ token/对话。</div>
+<div class="row"><b>Letta（主归类）</b>OS 虚拟内存隐喻；agent 用 <code>core_memory_append/replace</code> 自编辑；blocks 有 label/description/value/limit、可共享（supervisor/worker task_queue）；新版云端 Git + MemFS；Sleeptime Agents 后台重组。<b>定位</b>把 agent 当持久实体——记忆即状态，写错重启照样错。</div>
+<div class="row"><b>Cognee</b>图-向量-关系三存储；ECL 管道（v1.0 API <code>remember/recall/improve/forget</code>）；<b>memify</b> 修剪陈旧节点并按使用重加权；RDF/OWL 本体 fuzzy match 归并；14 种检索模式。</div>
+<div class="src">arXiv:2310.08560 / 2501.13956 / 综述 2512.13564</div></div>
+<div class="card"><h3>基准与失败模式</h3>
+<div class="row"><b>读榜四警告</b>① 换 answerer 模型就能移动约 10 分；② 同配置 26h 后 92.73%→90.52%（Δ−2.21）而前三名差 0.71；③ LoCoMo 6.4% 答案键错误、裁判接受 63% 故意错误答案；④ <b>「直接贴对话」常赢过记忆层</b>（Mem0 全上下文基线 72.9%；Letta filesystem agent 74%）。</div>
+<div class="row"><b>静态检索 ≠ 在环利用</b>LoCoMo 90%+ 的系统在 MemoryArena 多会话决策仅 40–60%。</div>
+<div class="row"><b>八类失败</b>事实更新（最强基线「当前状态」仅 20.5%）、冲突级联（CEO 换了但「张三负责签字」没改；多跳冲突 ≤7%；<b>这不是检索失败——两个值都返回了</b>）、错归属、迟到、摘要边界、写入时压缩缺陷、噪音/分区、基准失效（平均仅 4.7 次 fact-update）。</div>
+<div class="rel"><b>与三方向</b>记忆经检索进入上下文工程；Letta shared blocks / Cognee shared memory 是多 Agent 协调原语；跨会话是 L5 自主前提。v2 仅提 Letta 名称，此处为主归类。</div></div>
+</div>
+</section>
+
+<section id="proto">
+<h2>④ 工具与 Agent 通信协议</h2>
+<div class="tagline">连接问题：连工具（MCP）· 连 agent（A2A）· 连 UI（AG-UI）· 进 IDE（ACP）</div>
+<div class="grid">
+<div class="card"><h3>MCP — 工具连接</h3><span class="badge">Anthropic → Linux Foundation</span>
+<div class="row"><b>定义</b>标准化 AI 应用与外部数据/工具的连接（「AI 应用的 USB-C」）。原语 tools/resources/prompts；JSON-RPC 2.0 over stdio 或 Streamable HTTP。</div>
+<div class="row"><b>版本</b>2025-03 Streamable HTTP + OAuth 2.1 → 2025-06 去 batching → 2025-11 OIDC → <b>2026-07-28 最大修订</b>：协议层无状态（废 initialize/Session-Id）、强制 <code>Mcp-Method</code>/<code>Mcp-Name</code> 路由头、MRTR 取代长 SSE、Extensions 一等公民、W3C Trace Context 标准化。下一版目标 2027-03-30。</div>
+<div class="src">modelcontextprotocol.io · 规范版本历史 · 2026-07-28 RC 博文</div></div>
+<div class="card"><h3>A2A — agent 间任务委派</h3><span class="badge">Google → Apache 2.0</span>
+<div class="row"><b>定义</b>独立黑盒 agent 间通信与任务委派。Agent Card（可 JWS+JCS 签名）+ Task（8 状态，终态不可重启，<code>contextId</code> 串会话）+ Message/Part/Artifact。</div>
+<div class="row"><b>绑定</b>JSON-RPC / gRPC / REST 三种等价；流式 SSE，长任务 webhook（防 SSRF/重放）。<b>v1.0.0 2026-03-12、v1.0.1 2026-05-28</b>。</div>
+<div class="row"><b>差异</b>跨组织/进程互操作，不规定内部编排。「MCP 在 agent 内部，A2A 在 agent 之间」。</div>
+<div class="src">agent2agent.info · a2a-protocol.org What's New v1</div></div>
+<div class="card"><h3>AG-UI / ACP — 界面与 IDE</h3>
+<div class="row"><b>AG-UI</b>CopilotKit 主导，事件驱动标准化 agent 后端 ↔ UI。1.0 有 <b>31 种事件、8 家族</b>（生命周期/文本/工具/状态+RFC6902/推理/活动/子 agent/透传）；支撑生成式 UI、HITL interrupt/resume、用户实时 steering。30+ 集成。</div>
+<div class="row"><b>ACP（Zed）</b>仿 LSP，JSON-RPC over stdio，新增 diffs/plans/permission requests；客户端在 <code>session/new</code> 传自有 MCP servers。ACP=「程序驱动一个 agent 参与每轮」，A2A=「外包任务自行完成」。</div>
+<div class="row"><b class="con">⚠ 缩写歧义</b>ACP 有 5 个规范同名；IBM/BeeAI Agent Communication Protocol 已 2025-08 归档并入 A2A。旧文「ACP REST 优于 A2A JSON-RPC」指已消亡版本。</div>
+<div class="src">docs.ag-ui.com · agentclientprotocol.com · zed.dev/acp</div></div>
+<div class="card"><h3>Tool Search 与 MCP Gateway 安全</h3>
+<div class="row"><b>Tool Search</b><code>defer_loading</code> + regex/BM25 发现，每请求最多 10,000 延迟工具；5 server 55k token 场景减 85%+；延迟工具不能带 <code>cache_control</code>（400）。工具 ≥10 个或定义 >10k token 时启用。</div>
+<div class="row"><b>Gateway ≠ Registry</b>registry 记「批准了什么」，gateway「每次调用时执行」。代表：Docker MCP Gateway、agentgateway（Cedar/RBAC/JWT/OTel）、IBM ContextForge、Kong、Bedrock AgentCore。</div>
+<div class="row"><b class="con">威胁</b>工具投毒/rug pull/遮蔽（OWASP MCP03）、间接注入（CVE-2026-13341 Kong）、MCP Inspector CVE-2025-49596（CVSS 9.4）、STDIO 缺陷（11 registry 中 9 个未审核接受恶意提交）。实测 9,720 格总体攻击成功率 22.9%，模型间 0.4%–49.7%。</div>
+<div class="row"><b>缓解</b>视为不可信输入总线、禁未签名 manifest、工具名加命名空间、mTLS 短证书、gVisor <code>--net=none</code>、约束 sampling、全帧审计入 SIEM、钉版本。</div>
+<div class="src">OWASP MCP Top 10 · CSA 研究笔记</div></div>
+</div>
+</section>
+
+<section id="skill">
+<h2>⑤ Skills 与插件生态</h2>
+<div class="tagline">能力封装与分发：把「怎么做一类任务」打包成可移植、按需加载的单元</div>
+<div class="grid">
+<div class="card"><h3>SKILL.md 与三层渐进披露</h3><span class="badge new">开放标准 2025-12</span>
+<div class="row"><b>定义</b>一个 Skill 是文件夹：核心 <code>SKILL.md</code>（YAML frontmatter 必含 name/description）+ 可选 scripts/references/assets。agentskills.io，Apache 2.0。</div>
+<div class="row"><b>L1 发现</b>启动仅预载所有 Skill 的 name+description（单个约 50 token）→ <b>L2 激活</b>匹配后加载完整正文 → <b>L3 执行</b>按需读脚本/参考。</div>
+<div class="row"><b class="con">description 是路由器</b>唯一触发依据，需写「Do X. Use when the user asks for Y or Z」；空泛会让 Skill 永不触发，甚至成为包装后的危险工具。</div>
+<div class="src">agentskills/agentskills · Anthropic《Equipping agents with agent skills》</div></div>
+<div class="card"><h3>分工、目录坑与分发</h3>
+<div class="row"><b>分工</b>规则文件（CLAUDE.md/AGENTS.md/.cursor/rules/*.mdc/.clinerules）每会话整份读、放短约束（建议 ≤200 行）；Skill 给流程；MCP 给工具面；Plugin 打包 Skill/slash/subagent/hook/MCP（<code>marketplace.json</code>）。<b>MCP 让 agent 连上数据，Skill 教它运用数据。</b></div>
+<div class="row"><b class="con">目录坑</b>32–33+ 产品读同一份 SKILL.md，但厂商中立 <code>.agents/skills/</code> 被多数读取，Claude Code 只读 <code>.claude/skills/</code>；多工具团队可能需两份，同 Skill 放两处会使行为依赖目录顺序。</div>
+<div class="row"><b>分发</b>拷进仓库 / 插件市场 / skills CLI（<code>npx skills add</code>）/ 经 MCP 以资源发布（MCP Skills 扩展 2026-09）。市场：skills.sh、Claude 官方、Cursor、CAPA（SHA 锁定 35+ agent）、SkillAgent（约 15,000 条）。</div>
+<div class="row"><b class="con">风险</b>「Listing is not vetting」——注册表不审核；<b>Stage 3 的 scripts/ 才是以你的权限运行的代码</b>，装前审文件夹、锁版本。</div>
+<div class="rel"><b>与三方向</b>harness 之上的内容与分发层，不决定谁调谁；progressive disclosure 与上下文工程同源；与 KV 无直接关系。</div></div>
+</div>
+</section>
+
+<section id="sec">
+<h2>⑥ Agent 安全、权限与治理</h2>
+<div class="tagline">谁来授权、什么时候停下来问人、拿什么审计</div>
+<div class="grid">
+<div class="card"><h3>OWASP 威胁与致命三要素</h3><span class="badge new">横切层</span>
+<div class="row"><b>ASI01–10</b>目标劫持 / 工具滥用 / 身份特权滥用 / 供应链 / 意外代码执行 / 记忆上下文投毒 / 不安全 agent 间通信 / 级联失败 / 人机信任利用 / 失控 agent。</div>
+<div class="row"><b>致命三要素</b>（Simon Willison）私有数据访问 + 摄入不可信内容 + 对外通信；Meta <b>Rule of Two</b>：三者全占须逐次人工批准。</div>
+<div class="row"><b>机构</b>NIST AI 100-2 E2025；五眼 2026-05 联合指引；NIST NCCoE 2026-02 草案（OAuth/OIDC/SPIFFE/SCIM 做 agent 身份）。</div>
+<div class="src">OWASP Agentic Top 10 (2025-12-09) · OWASP MCP Top 10 · LLM01:2026</div></div>
+<div class="card"><h3>allow / ask / deny 权限模型</h3>
+<div class="row"><b>规则</b><code>Bash(git commit *)</code> / <code>Read(./.env)</code> / <code>mcp__github__get_*</code>；<b>顺序固定 deny → ask → allow，首个匹配决定，特异性不改变顺序</b>（宽 deny 不能被更窄 allow 挖例外）。</div>
+<div class="row"><b>机制</b>裸工具名 deny 会从上下文移除工具；Hooks 先运行但 allow hook 不跳过 deny/ask；模式 default/acceptEdits/plan/auto/dontAsk/bypassPermissions（仅容器 VM）。</div>
+<div class="row"><b class="con">关键</b>规则由 harness 强制执行而非模型——prompt/CLAUDE.md 说明不改变规则。Managed Agents：只有 <code>user.message</code> 算用户意图，工具结果/网页/MCP 响应都不是；每事件带 <code>evaluated_permission</code> 与 <code>reason_code</code>。</div>
+<div class="src">Claude Code 权限文档 · Managed Agents permission policies</div></div>
+<div class="card"><h3>Guardrails vs Policy Engine</h3>
+<div class="row"><b>Guardrails</b>擅<b>检测</b>：正则/分类器（20–50ms）/宪法自检（500ms–2s，非确定性）/运行时监控；本质是概率性的。</div>
+<div class="row"><b>Policy Engine</b>对结构化 <code>(principal, action, resource, context)</code> 返回确定性可审计 permit/deny：OPA（Rego 图灵完备）、Cedar（非图灵完备可形式化验证、子毫秒）、Oso（ReBAC）、Casbin（嵌入式）。</div>
+<div class="row"><b>核心论断</b><b>guardrails 是好检测器但不是好裁决者，确定性策略引擎应拥有最终裁决权。</b>分层：硬限制（Casbin 亚毫秒）→ 结构授权（OPA/Cedar 1–5ms）→ 语义分类（仅高风险）→ 人审；PDP 与 PEP 分离，记 policy hash/rule id/reason_code。</div>
+<div class="row"><b class="con">反模式</b>把策略写进 prompt 让模型「遵守」；策略引擎只记日志不执行。</div>
+<div class="src">OPA · Cedar · Policy-as-Code Gate</div></div>
+<div class="card"><h3>审计轨迹</h3>
+<div class="row"><b>要求</b>不可变、签名、可溯源：agent 身份、委托用户、工具调用与参数、策略评估结果、上下文变更、人工决定、最终副作用，进 SIEM。</div>
+<div class="row"><b>协议便利</b>MCP 2026-07-28 标准化 W3C Trace Context（traceparent/tracestate/baggage）可串单一 span 树；A2A 任务可审计；AG-UI 传 reasoning/tool 事件；ASI10 建议签名行为清单 + kill-switch + 凭据吊销。</div>
+<div class="rel"><b>与三方向</b>横切层：协议提供挂起点、harness 执行本地规则与沙箱、编排负责跨 agent 授权传递与审计拼接、gateway 做最终裁决。ASI07/08 正是编排层失效。</div></div>
+</div>
+</section>
+
+<section id="box">
+<h2>⑦ 执行沙箱与工作区</h2>
+<div class="tagline">沙箱是安全边界，不是 prompt</div>
+<div class="grid">
+<div class="card"><h3>隔离强度与核心能力</h3><span class="badge new">新方向</span>
+<div class="row"><b>四层隔离</b>容器（共享内核）→ gVisor（用户态内核拦截系统调用）→ Firecracker/Kata（微VM 独立内核）→ WASM/V8（语言运行时，无 OS）。</div>
+<div class="row"><b>能力</b>创建/启停/暂停恢复（保留内存进程）/快照/克隆 fork/空闲超时；shell/PTY/文件/包管理/端口隧道；<b>默认拒绝出站 + 白名单 + 凭据经代理注入使秘密不进沙箱</b>；CPU/内存/磁盘/时间/WASM fuel 限制。</div>
+<div class="src">E2B / gVisor / Firecracker / OCI 文档</div></div>
+<div class="card"><h3>代表工具对比</h3>
+<div class="row"><b>E2B</b>Firecracker 微VM/会话，Apache-2.0，暂停恢复、快照、Code Interpreter/Desktop SDK，厂商称 30 亿+ 沙箱。</div>
+<div class="row"><b>Daytona</b>微VM/容器/含 GPU，支持 pause 与 fork 运行中 VM 做 branch-and-select。</div>
+<div class="row"><b>Docker Sandboxes</b>2026 推出，每会话微VM + 私有 daemon；官方论点「容器不是为 agent 工作负载设计的」。</div>
+<div class="row"><b>LangSmith Sandboxes</b>微VM、快照 + CoW fork、Auth Proxy、WebSocket 持久会话。<b>Cloudflare</b>边缘微VM + Dynamic Workers。<b>Modal</b> gVisor。<b>Vercel</b> Firecracker 停会话保 FS。</div>
+<div class="row"><b>gVisor</b>不需嵌套虚拟化、高密度；腾讯称日均数百万沙箱用于 Agentic-RL。<b>Firecracker</b>约 125ms 启动。<b>WASM</b>毫秒启动亚 MB 内存，但无 OS/apt/shell，适合小工具调用。</div>
+<div class="src">LangChain《6 Best AI Agent Sandboxes》</div></div>
+<div class="card"><h3>文件即工作区 / Git checkpoint</h3>
+<div class="row">browser-use 用 profile 文件存登录态；JuiceFS 描述「agent 一切状态都可表示为文件」、pod 重建状态留共享 FS。</div>
+<div class="row"><b>Git checkpoint</b>每次动作记录工作区状态以便 rewind/branch/bisect；有设计提出每动作一个「agent commit」，动作记录与环境效果哈希放平行 Git 仓库；timefork 每工具调用 CoW 检查点约 1s fork；Redis Agent Filesystem。</div>
+<div class="rel"><b>与三方向</b>不是推理优化（与 KV 无关，沙箱重启不保留 KV）；fork 沙箱支撑并行探索但提供物理基底而非控制流；限定自主任务的爆炸半径。</div></div>
+</div>
+</section>
+
+<section id="obs">
+<h2>⑧ Agent 可观测与评测</h2>
+<div class="tagline">记录 agent 做了什么，并判断做得好不好</div>
+<div class="grid">
+<div class="card"><h3>定义与标准化</h3><span class="badge new">横切层</span>
+<div class="row"><b>可观测</b>把模型调用、工具调用、检索、决策、延迟、成本、错误记录为结构化 span/trace，使坏结果可回溯到致因步骤。<b>评测</b>按 rubric/数据集/基准对输出、轨迹、环境结果打分。</div>
+<div class="row"><b>标准化</b>OTel GenAI semconv（<code>gen_ai.*</code>：invoke_agent/chat/execute_tool/plan）；OpenInference span kinds。<b class="con">截至 2026 末仍 Development 状态</b>，已移独立仓库，属性名跨版本变过——钉版本。</div>
+<div class="row"><b>轨迹评测</b>评工具调用序列与参数而非只看最终答案（答案合理但路径错误/不安全/声称成功而系统未变）。</div>
+<div class="src">OpenTelemetry GenAI · OpenInference · Anthropic《Demystifying evals》</div></div>
+<div class="card"><h3>Agent 专属指标与工具</h3>
+<div class="row"><b>指标</b>reasoning depth（156 步说明 thrashing）、backtracks（每会话 3 次正常、每次都 3 次说明计划坏）、per-tool error rate（常用工具 32% 严重）、loop count、failed subgoals、cost per span/conversation、groundedness、task completion（「返回消息」≠「完成目标」）。</div>
+<div class="row"><b>工具</b>Langfuse（MIT 核心，OTel-native，ClickHouse，CI 实验门）、LangSmith（深集成 LangChain 但框架无关，自动失败聚类）、Arize Phoenix（RAG 检索分析强）、Braintrust（eval-first）、AgentOps（会话回放/时间旅行调试）、Langtrace/Helicone/Opik/Datadog。</div>
+<div class="row"><b>多 Agent 插桩约定</b>每个 agent 自带 <code>gen_ai.agent.name</code>，且由<b>调用方</b>发出 <code>invoke_agent</code> span，才能重建调用图。</div>
+<div class="rel"><b>与三方向</b>自主任务若无评测，与「听起来正确」无法区分——评测是约束自治的反馈回路；传统 APM 抓不到语义失败。</div></div>
+</div>
+</section>
+
+<section id="ops">
+<h2>⑨ AgentOps 与持久执行</h2>
+<div class="tagline">让运行扛过崩溃、部署、重启与长时间等待</div>
+<div class="grid">
+<div class="card"><h3>定义与核心能力</h3><span class="badge new">横切层</span>
+<div class="row"><b>定义</b>运维运行时层，提供检视/取消/暂停/恢复/fork。持久执行把每步结果记入持久日志；恢复时已完成步骤从记录重放，从第一个未完成步骤继续而不重做。</div>
+<div class="row"><b>能力</b>步骤日志与确定性重放（步骤外代码须确定性）→ 持久定时器/信号/HITL（等数天不占计算）→ 重试幂等键与并发限流 → fork/rewind/branch（LangGraph checkpoint ID + <code>update_state</code>）→ 会话线程持久化 → OTel 导出。</div>
+<div class="src">Temporal / Restate / DBOS / LangGraph 持久化文档</div></div>
+<div class="card"><h3>代表项目</h3>
+<div class="row"><b>Temporal</b>事件历史由服务持有，workflow/activity/signal/timer，多语言 SDK，需自建服务与 DB，长流程最成熟。</div>
+<div class="row"><b>Restate</b>journal + 单二进制内嵌 KV，durable functions/Virtual Objects/durable RPC，称每 durable action P99 &lt;10ms；Replit Agent 迁移后跑数千 durable 步。</div>
+<div class="row"><b>DBOS</b>checkpoint 存自己的 Postgres，DB 即编排器无独立组件；集成 OpenAI Agents SDK / Pydantic AI / LlamaIndex / Google ADK / Vercel AI SDK。</div>
+<div class="row"><b>其他</b>Inngest / Trigger.dev / Hatchet / Vercel Workflow / Cloudflare Workflows；LangGraph checkpointer + Store；AWS Lambda durable functions。</div>
+<div class="rel"><b>与三方向</b>与 KV 互补（重放复用已记录输出，不要求原 KV 常驻）；编排是控制图，持久执行是其下可靠性 runtime；<b>短任务用 checkpoint，跑得比部署周期长的需要运行时级保证</b>。</div></div>
+</div>
+</section>
+
+<section id="gui">
+<h2>⑩ GUI / Computer-Use 与多模态 Agent</h2>
+<div class="tagline">没有 API 时的手和眼——最通用也最慢的动作通道</div>
+<div class="grid">
+<div class="card"><h3>定义与能力</h3><span class="badge new">新方向</span>
+<div class="row"><b>定义</b>通过截图/DOM/无障碍树/视频/音频感知并以鼠标/键盘/触摸/CDP 行动的 agent。分支：浏览器、桌面 computer-use、移动、语音、广义多模态。</div>
+<div class="row"><b>能力</b>感知（pixel grounding/OCR/ScreenSpot）→ 动作（点击/输入/滚动/拖拽/CDP/tap-swipe）→ 规划与 grounding → 安全（客户端在用户环境执行、域白名单、重大动作确认、截图注入分类器、沙箱桌面）→ 语音专属（流式 STT、轮次检测、barge-in、低延迟 TTS、全双工、通话中工具调用）。</div>
+<div class="src">OSWorld / WebArena / AndroidWorld / ScreenSpot-Pro / Full-Duplex-Bench v3</div></div>
+<div class="card"><h3>代表项目与场景</h3>
+<div class="row"><b>浏览器</b>browser-use（MIT，约 78k–120k stars，1.0 = 持久 Python REPL + 裸 CDP、模型写代码）、Browser Harness、Browserbase/Steel/Hyperbrowser/Cloudflare Browser Run。</div>
+<div class="row"><b>Computer-use 模型</b>Anthropic（17 工具、客户端执行）、OpenAI Responses API、Gemini Computer Use——<b>三家都要求应用提供并执行环境，模型本身不跑桌面</b>。</div>
+<div class="row"><b>开源栈</b>UI-TARS-1.5-7B（OSWorld 42.5%）、OpenCUA-72B（45.0%）、GUI-Owl/Mobile-Agent-v3（AndroidWorld 73.3%）、Agent S3（自报 72.6% 过人类基线 72.36%）、UFO³、Holo3。</div>
+<div class="row"><b>语音</b>级联 STT→LLM→TTS 或 speech-to-speech；Realtime/Live/Grok Voice；Pipecat/LiveKit/Vapi/Retell/ElevenLabs；Twilio/SIP。</div>
+<div class="row"><b>前沿</b>StreamingVLM（16 秒视觉窗口 KV 缓存，单 H100 8fps 无限长流）、Apple StreamBridge、MiniCPM-o 4.5 Omni-Flow（视频音频同时间轴）。</div>
+<div class="row"><b>场景</b>无 API 遗留门户、跨应用桌面工作流、登录后填表抓取、移动端任务、客服外呼、通话中浏览。</div>
+<div class="rel"><b>与三方向</b>可成为编排图中的 worker（语音 agent 委派浏览器任务）；自主任务的升级顺序<b>搜索 → API → 浏览器 → 完整 computer use</b>；视觉长上下文放大 KV/压缩成本。<b>OSWorld 2.0（2026-06 长程多应用）把静态接近饱和的分数打了回去——长程仍是短板。</b></div></div>
+</div>
+</section>
+
+<section id="pick">
+<h2>选型速查与风险提示</h2>
+<div class="tagline">想解决什么 → 去哪个方向 → 首选工具/标准</div>
+<table><thead><tr><th>想解决什么</th><th>方向</th><th>首选</th></tr></thead><tbody>
+<tr><td>把模型变成可运行 agent 的完整工作台</td><td>① Harness</td><td>Claude Agent SDK / Deep Agents / MAF HarnessAgent</td></tr>
+<tr><td>长对话/长任务上下文爆了</td><td>② 上下文</td><td>compaction + offload + 子代理隔离 + prompt caching</td></tr>
+<tr><td>跨会话记住用户与事实</td><td>③ 记忆</td><td>Letta（自编辑）/ Mem0（快叠加）/ Graphiti（时序）/ Cognee（本体）</td></tr>
+<tr><td>接工具 / 跨厂商 agent / 接 UI / 进 IDE</td><td>④ 协议</td><td>MCP / A2A / AG-UI / ACP（Zed，注意歧义）</td></tr>
+<tr><td>工具太多占满上下文</td><td>④ Tool Search</td><td><code>defer_loading</code> + BM25/regex + Code Execution with MCP</td></tr>
+<tr><td>教 agent 一类活怎么做并跨工具复用</td><td>⑤ Skills</td><td>SKILL.md + progressive disclosure（审 scripts/）</td></tr>
+<tr><td>绝不能做什么、每次调用前把关</td><td>⑥ 安全</td><td>allow/ask/deny + OPA/Cedar + gateway + 审计轨迹</td></tr>
+<tr><td>运行不可信代码、要 fork 与快照</td><td>⑦ 沙箱</td><td>E2B / Daytona / LangSmith Sandboxes / gVisor / WASM</td></tr>
+<tr><td>搞不清 agent 为什么错了</td><td>⑧ 可观测</td><td>Langfuse / Phoenix + OTel GenAI + 轨迹评测</td></tr>
+<tr><td>任务跑得比部署周期还长</td><td>⑨ 持久执行</td><td>Temporal / Restate / DBOS / LangGraph checkpointer</td></tr>
+<tr><td>没有 API，只能操作界面</td><td>⑩ GUI/多模态</td><td>browser-use / computer-use / mobile agent / voice agent</td></tr>
+</tbody></table>
+<div class="banner warn"><b>七条风险提示</b>：① MCP 最新基线 2026-07-28、A2A v1.0.1、ACP 有 5 个同名规范——落地前核对客户端支持矩阵；② OTel GenAI semconv 仍 Development，钉版本；③ 厂商自报普遍（E2B 30 亿沙箱、各 benchmark 分数）需第三方复现；④ 记忆基准漂移超过系统差距，LoCoMo 6.4% 答案键错误；⑤ 注册表不审核内容，Skill 的 scripts/ 以用户权限运行，11 个 MCP registry 中 9 个未审核接受恶意提交；⑥ 传统 APM 抓不到语义失败，需轨迹评测与 pass^k；⑦ DBOS/Restate/Temporal 许可（MIT/BSL 等）需法务核对，Dify Apache 2.0 附竞争云服务限制。</div>
+</section>
+
+<div class="empty" id="empty">没有匹配的卡片或方向，试试其他关键词。</div>
+<footer>本扩展报告与《底层架构三专题研究 v2》互补：v2 覆盖 KV Cache / 多 Agent / 自主任务，本文覆盖其十类相邻方向与去重关系。所有性能数字均为来源方在特定条件下的报告值，不可直接横向比较。生成日期：2026年12月14日。</footer>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('nav button'),secs=document.querySelectorAll('section'),q=document.getElementById('q'),emp=document.getElementById('empty');
+  function show(t){btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});secs.forEach(function(s){s.classList.toggle('on',s.id===t)})}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-t'));window.scrollTo({top:0,behavior:'smooth'})})});
+  function apply(){
+    var term=(q.value||'').toLowerCase().trim(),total=0;
+    secs.forEach(function(s){
+      if(s.id==='all'){return}
+      var cards=s.querySelectorAll('.card'),vis=0;
+      cards.forEach(function(c){var hit=!term||c.textContent.toLowerCase().indexOf(term)>=0;c.style.display=hit?'':'none';if(hit)vis++});
+      var textHit=!term||s.textContent.toLowerCase().indexOf(term)>=0;
+      s.style.display=(vis>0||textHit)?'':'none';total+=vis;
+    });
+    emp.style.display=(term&&total===0)?'block':'none';
+  }
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>

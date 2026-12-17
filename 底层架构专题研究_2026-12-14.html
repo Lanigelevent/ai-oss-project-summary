@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>底层架构三专题研究 · KV Cache / 多 Agent / 自主任务</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2230;--line:#30363d;--fg:#e6edf3;--muted:#9aa7b3;--kv:#a371f7;--ma:#39c5cf;--ag:#f0883e;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+header{padding:30px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#161b22,#1b2130)}
+h1{margin:0 0 8px;font-size:26px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px}
+.lede{margin-top:16px;padding:14px 16px;border-left:3px solid var(--kv);background:rgba(163,113,247,.08);border-radius:0 8px 8px 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;color:var(--fg)}
+.kpi span{font-size:12px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px;position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px;font-family:inherit}
+nav button:hover{color:var(--fg);border-color:#4a5565}
+nav button.on{color:#fff;border-color:transparent}
+nav button[data-t="kv"].on{background:var(--kv)}nav button[data-t="ma"].on{background:var(--ma)}nav button[data-t="ag"].on{background:var(--ag)}nav button[data-t="extra"].on{background:#57606a}
+section{display:none;animation:fade .25s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.tagline{color:var(--muted);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px)}
+.kv .card:hover{border-color:var(--kv)}.ma .card:hover{border-color:var(--ma)}.ag .card:hover{border-color:var(--ag)}
+.card h3{margin:0 0 4px;font-size:16px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.kv .tag{border-color:rgba(163,113,247,.5);color:#d2b8ff}.ma .tag{border-color:rgba(57,197,207,.5);color:#a8e6ea}.ag .tag{border-color:rgba(240,136,62,.5);color:#ffc79a}
+.row{font-size:13.5px;margin:7px 0}
+.row b{display:inline-block;min-width:56px;color:var(--muted);font-weight:600;font-size:12px;vertical-align:top}
+.pro{color:#8fd6a3}.con{color:#ffb3ad}
+.src{margin-top:10px;font-size:12px}
+.src a{color:#79c0ff;text-decoration:none;word-break:break-word}
+.src a:hover{text-decoration:underline}
+.banner{padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;margin-bottom:18px}
+.banner.warn{border-left:3px solid var(--warn)}.banner.info{border-left:3px solid var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 20px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-size:12px;font-weight:600}
+tr:last-child td{border-bottom:none}
+h4{margin:24px 0 8px;font-size:16px;color:var(--fg)}
+ol,ul{padding-left:20px}li{margin:5px 0}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#ffd9a8}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:640px){.wrap{padding:16px 12px 48px}h1{font-size:21px}nav button{padding:7px 12px;font-size:12.5px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>底层架构三专题研究</h1>
+  <div class="sub">KV Cache 机制 · 多 Agent 协作框架 · 无人值守自主任务系统 ｜ 研究日期：2026年12月14日</div>
+  <div class="lede">三大方向的系统化架构梳理：KV 缓存的显存/复用/分离/压缩，多 Agent 的五种协作范式，长程自主任务的可靠性工程。</div>
+  <div class="kpis">
+    <div class="kpi"><b>55</b><span>库内 KV 方向条目</span></div>
+    <div class="kpi"><b>97</b><span>库内多 Agent 条目</span></div>
+    <div class="kpi"><b>148</b><span>库内自主任务条目</span></div>
+    <div class="kpi"><b>6</b><span>建议补录重点项目</span></div>
+    <div class="kpi"><b>4</b><span>已通过验收门禁</span></div>
+  </div>
+</header>
+
+<nav>
+  <button class="on" data-t="kv">① KV Cache</button>
+  <button data-t="ma">② 多 Agent 协作</button>
+  <button data-t="ag">③ 自主任务系统</button>
+  <button data-t="extra">④ 补录与口径</button>
+</nav>
+
+<!-- ============ KV CACHE ============ -->
+<section class="kv on" id="kv">
+<h2>专题一：KV Cache 机制</h2>
+<div class="tagline">显存管理 · 跨请求复用 · 阶段分离 · 数据缩减 · 跨层存储传输</div>
+<div class="banner info"><b>基本面</b>：KV bytes = 2 × 层数 × KV 头数 × 头维 × 序列长 × batch × 元素字节。LLaMA-13B 单序列 KV 可达 1.7GB；序列长 512 时权重占显存约 98%，128K 时 KV 占约 84%。四类优化基本正交，可叠加。</div>
+<div class="grid">
+
+<div class="card"><h3><a href="https://github.com/vllm-project/vllm">PagedAttention / vLLM</a></h3><div class="tags"><span>显存分页</span><span>写时复制</span></div>
+<div class="row"><b>核心设计</b>借鉴 OS 虚拟内存，KV 切为固定 block、物理显存无需连续；block table 做逻辑→物理映射，引用计数 + CoW 共享前缀。</div>
+<div class="row"><b>实现</b>kernel 逐块算注意力并 online-softmax 合并；块大小权衡并行度与末尾碎片（默认常 16）。</div>
+<div class="row"><b>场景</b>变长、动态 batch 的通用 serving。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">同延迟下 ShareGPT 请求速率比 Orca 最优版高 1.7–2.7×；beam width=6 省 37.6–55.2% 显存。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">块表与分支使底层算子比 FasterTransformer 慢 20–26%；只缓存完整块；原论文 kernel 已非当前实现。</span></div>
+<div class="src">arXiv:2309.06180（SOSP 2023）· <a href="https://docs.vllm.ai/en/latest/design/paged_attention.html">官方文档</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/sgl-project/sglang">RadixAttention / SGLang</a></h3><div class="tags"><span>基数树</span><span>缓存感知调度</span></div>
+<div class="row"><b>核心设计</b>请求结束后把 prompt 与生成 KV 保留在 CPU 侧基数树，页=1 token，支持前缀搜索/复用/插入/淘汰。</div>
+<div class="row"><b>实现</b>LRU 优先淘汰叶子保护公共祖先；引用计数保护在用节点；按匹配前缀长度排序调度（离线 DFS 最优）。</div>
+<div class="row"><b>场景</b>多轮对话、few-shot 批量、self-consistency、ToT/Agent 分支。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">端到端吞吐最高 6.4×；无命中开销可忽略，默认开启。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">贪心调度可能饥饿；前缀不稳定则命中骤降；树维护成本约 0.3%。</span></div>
+<div class="src">arXiv:2312.07104（NeurIPS 2024）· <a href="https://docs.sglang.ai">docs.sglang.ai</a></div></div>
+
+<div class="card"><h3><a href="https://docs.vllm.ai/en/latest/design/automatic_prefix_caching.html">vLLM 自动前缀缓存</a></h3><div class="tags"><span>哈希表</span><span>LRU</span></div>
+<div class="row"><b>核心设计</b><code>hash(prefix tokens + block tokens) → 物理块</code>，全局哈希表 + LRU，不建树；V1 用 SHA-256 类 BlockHash，含父哈希/LoRA ID/多模态哈希。</div>
+<div class="row"><b>场景</b>system prompt 稳定、共享前缀明确；易扩展到滑窗与 attention sink。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">结构简单、常数时间淘汰；V1 即使 0% 命中也几乎无退化（V0 默认关闭）。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">块边界导致小粒度前缀不命中；任意淘汰需处理“中间空洞”的注意力 kernel。</span></div>
+<div class="src">vLLM 文档 Automatic Prefix Caching · RFC #2614 · V1 博客</div></div>
+
+<div class="card"><h3><a href="https://arxiv.org/abs/2401.09670">DistServe · PD 分离</a></h3><div class="tags"><span>TTFT/TPOT</span><span>goodput</span></div>
+<div class="row"><b>核心设计</b>把计算密集 prefill 与访存密集 decode 放不同 GPU，消除干扰；按双 SLO 为两阶段独立共优化 GPU 数与并行策略。</div>
+<div class="row"><b>实现</b>以 goodput 为目标；按集群带宽放置以最小化 KV + 首 token 传输。</div>
+<div class="row"><b>场景</b>延迟 SLO 严格、长短输入混合、多模型集群。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">论文 v1 口径 4.48× 请求或 10.2× SLO 收紧；v3 为 7.4× / 12.6×。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">官方明确不提高总吞吐，只解 TTFT/ITL 独立调优；需跨机 KV 传输。</span></div>
+<div class="src">arXiv:2401.09670（OSDI 2024）· vLLM Disaggregated Prefilling</div></div>
+
+<div class="card"><h3><a href="https://github.com/SqueezeAILab/KVQuant">KVQuant · 量化</a></h3><div class="tags"><span>per-channel Key</span><span>pre-RoPE</span></div>
+<div class="row"><b>核心设计</b>Key 在 RoPE 前有 per-channel 离群、Value 无稳定通道离群；据此做 per-channel Key + pre-RoPE 量化，Value 仍 per-token。</div>
+<div class="row"><b>实现</b>非均匀量化（敏感度加权 k-means）+ 离群 Dense-Sparse 分离 + Q-Norm + sink token 保 fp16。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">3-bit perplexity 5.76 vs fp16 5.68，缓存约 4.8× 缩减；1M 上下文可进单张 A100-80GB。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">需离线校准与专用 kernel；不同模型离群模式不一；能装下 ≠ 能有效利用。</span></div>
+<div class="src">arXiv:2401.18079</div></div>
+
+<div class="card"><h3><a href="https://github.com/FMInference/H2O">H2O · 解码驱逐</a></h3><div class="tags"><span>heavy hitter</span><span>子模保证</span></div>
+<div class="row"><b>核心设计</b>注意力高度稀疏（>95%）且幂律分布；缓存预算在 recent + heavy hitters + 初始 sink token 间动态平衡。</div>
+<div class="row"><b>场景</b>解码阶段受 KV 限制、生成长于输入。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">OPT-30B 在 20% 缓存预算下接近全缓存得分。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">对长 prompt 无效；休眠 token 问题；驱逐不可逆；按 head 保留会碎片化。</span></div>
+<div class="src">arXiv:2306.14048</div></div>
+
+<div class="card"><h3><a href="https://github.com/FasterDecoding/SnapKV">SnapKV · 长 prompt 压缩</a></h3><div class="tags"><span>观察窗口</span><span>max-pool</span></div>
+<div class="row"><b>核心设计</b>用提示尾部观察窗口的注意力为前缀位置投票，prefill 结束时一次选 top-k；压缩 KV = 选中前缀 + 观察窗口。</div>
+<div class="row"><b>实现</b>max-pool smoothing 聚类，避免只留孤立高分 token（如电话号码拆分）。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">16K 输入时生成 3.6×、内存 8.2×；单卡约 380K 上下文，Needle 下降可忽略。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">attention drift 时静态选择可能失效；未定义驱逐后 RoPE 重编号；不加速 prefill。</span></div>
+<div class="src">arXiv:2404.14469（NeurIPS 2024）</div></div>
+
+<div class="card"><h3><a href="https://github.com/mit-han-lab/streaming-llm">StreamingLLM · 无限流式</a></h3><div class="tags"><span>attention sink</span><span>位置重编号</span></div>
+<div class="row"><b>核心发现</b>初始 token 总吸收大量注意力；朴素滑窗逐出首 token 使困惑度从 9.59 飙到 3359.95。</div>
+<div class="row"><b>实现</b>Rolling KV = 4 个初始 sink + 最近 N 个；位置按缓存内位置重编号（需缓存旋转前 Key）。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">稳定处理 4M token；比滑窗+重计算最高快 22.2×。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">不扩展上下文窗口、不增强长期记忆；不适合长文任意位置检索。</span></div>
+<div class="src">arXiv:2309.17453（ICLR 2024）</div></div>
+
+<div class="card"><h3><a href="https://github.com/LMCache/LMCache">LMCache · 分层缓存</a></h3><div class="tags"><span>GPU→DRAM→NVMe→远程</span><span>KV-aware 路由</span></div>
+<div class="row"><b>核心设计</b>推理引擎与异构存储之间加一层 KV 缓存层，统一提取/重载/持久存储/跨节点传输。</div>
+<div class="row"><b>实现</b>默认 256 token chunk、LRU、NUMA 感知、零拷贝、分层流水线；Controller API 支持 lookup/clear/compress/move/pin。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">论文口径吞吐最高 15×、延迟至少降 2×；PD 场景 TTFT 降 1.53–1.84×。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">远程加载可能慢于 prefill；需引擎集成与 duplication window 调优。</span></div>
+<div class="src">arXiv:2510.09665 · <a href="https://docs.lmcache.ai">docs.lmcache.ai</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/kvcache-ai/Mooncake">Mooncake · 分布式 KV 池</a></h3><div class="tags"><span>以存换算</span><span>RDMA</span><span>预测性拒绝</span></div>
+<div class="row"><b>核心设计</b>把 KV 放进 CPU DRAM + NVMe + RDMA 组成的分布式池；Conductor 按前缀匹配长度与传输/排队/执行时间选 prefill 实例并按 SLO 早拒。</div>
+<div class="row"><b>实现</b>Transfer Engine 基于 GPUDirect RDMA 层间流式传输并与增量 prefill 重叠；分页块 + 链式哈希 + LRU；分块管道并行。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">FAST 2025 正式版：请求容量 +59%~498%；Kimi A800 比旧 vLLM 多处理 115%。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">依赖 RDMA + 大量 CPU/SSD；预测失误浪费 prefill；无共享前缀收益有限。</span></div>
+<div class="src">arXiv:2407.00079（FAST 2025 Best Paper）</div></div>
+
+<div class="card"><h3><a href="https://github.com/UChi-JCL/CacheGen">CacheGen · 传输压缩</a></h3><div class="tags"><span>算术编码</span><span>带宽自适应</span></div>
+<div class="row"><b>核心设计</b>解决远程获取 KV 的网络延迟；用 KV 分布特性（Δ 编码、层间敏感度）做量化 + 算术编码，按带宽选压缩级别或退回文本重算。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">体积 3.7–4.3× 缩减；总延迟降 2.7–3.2×，TTFT 3.1–4.7×；与 H2O 正交。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">需离线预编码多版本；未在 175B 级评测；易变上下文不适合缓存。</span></div>
+<div class="src">arXiv:2310.07240（SIGCOMM 2024）</div></div>
+
+<div class="card"><h3><a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer · 算子底座</a></h3><div class="tags"><span>JIT 特化</span><span>LSE 组合</span></div>
+<div class="row"><b>核心设计</b>为 paged / block-sparse / prefix-sharing / tree decoding 等异构 KV 布局提供可定制 attention kernel，非缓存策略。</div>
+<div class="row"><b>实现</b>JIT 按布局特化（GQA/MQA/MLA/滑窗/稀疏）；动态负载均衡兼容 CUDAGraph；log-sum-exp 组合支撑 prefix 共享与投机解码。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">ITL 降 29–69%、长上下文延迟降 28–30%、并行生成加速 13–17%（MLSys 2025 Best Paper）。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">不管理内存策略，需与 PagedAttention/RadixAttention 配合。</span></div>
+<div class="src">arXiv:2501.01005</div></div>
+</div>
+
+<h4>横向对比与组合顺序</h4>
+<table><thead><tr><th>技术</th><th>层级</th><th>最适合</th><th>主要代价</th></tr></thead><tbody>
+<tr><td>PagedAttention</td><td>显存管理</td><td>通用变长 serving</td><td>算子 20–26% 开销、块粒度</td></tr>
+<tr><td>Prefix caching</td><td>跨请求复用</td><td>system prompt / few-shot / 多轮</td><td>需前缀稳定、调度错配降命中</td></tr>
+<tr><td>PD 分离</td><td>部署形态</td><td>TTFT/TPOT 双 SLO 严格</td><td>跨机 KV 传输、不提总吞吐</td></tr>
+<tr><td>KVQuant</td><td>数据表示</td><td>单卡少卡超长上下文</td><td>校准、专用 kernel、精度风险</td></tr>
+<tr><td>H2O / SnapKV / StreamingLLM</td><td>驱逐压缩</td><td>解码 / 长 prompt / 纯流式</td><td>不可逆丢信息、静态漂移、无长期记忆</td></tr>
+<tr><td>LMCache / Mooncake / CacheGen</td><td>跨层传输</td><td>多轮、集群、远程 KV</td><td>存储与网络依赖、调优复杂</td></tr>
+<tr><td>FlashInfer</td><td>kernel 引擎</td><td>MLA / 稀疏 / 投机解码</td><td>是基建，非缓存策略</td></tr>
+</tbody></table>
+<div class="banner">组合顺序：① PagedAttention + 前缀缓存打底 → ② 双 SLO 严格则加 PD 分离与 LMCache/Mooncake → ③ 显存不足叠加量化与驱逐 → ④ 跨机传输叠加 CacheGen。每步都要在自身负载上做单变量 A/B。</div>
+</section>
+
+<!-- ============ MULTI AGENT ============ -->
+<section class="ma" id="ma">
+<h2>专题二：多 Agent 协作框架</h2>
+<div class="tagline">五种架构族：角色流水线 · 对话/事件驱动 · 图/状态机 · 任务委派 · 账本驱动自适应</div>
+<table><thead><tr><th>架构族</th><th>代表</th><th>协作第一抽象</th><th>谁决定下一步</th><th>状态落点</th></tr></thead><tbody>
+<tr><td>角色流水线</td><td>MetaGPT / ChatDev</td><td>角色 + SOP</td><td>预定义流程</td><td>结构化产物</td></tr>
+<tr><td>对话/事件驱动</td><td>AutoGen / AgentScope / CAMEL</td><td>消息</td><td>LLM 或调度器</td><td>消息池 / 事件流</td></tr>
+<tr><td>图/状态机</td><td>LangGraph</td><td>状态图</td><td>开发者显式定义</td><td>共享 State + checkpoint</td></tr>
+<tr><td>任务委派</td><td>CrewAI / OpenAI Agents SDK</td><td>任务 / handoff</td><td>经理或分诊 Agent</td><td>任务输出 / Flow</td></tr>
+<tr><td>账本驱动</td><td>Magentic-One</td><td>任务账本 + 进度账本</td><td>强 Orchestrator</td><td>双 Ledger</td></tr>
+</tbody></table>
+<div class="grid">
+
+<div class="card"><h3><a href="https://github.com/geekan/MetaGPT">MetaGPT</a></h3><div class="tags"><span>角色流水线</span><span>SOP</span></div>
+<div class="row"><b>核心设计</b><code>Code = SOP(Team)</code>：产品/架构/项目/工程/QA 按流水线作业，交换文档、图、接口等结构化产物而非自由聊天。</div>
+<div class="row"><b>实现</b>共享消息池 + 订阅；工程师生成并跑单测，据结果递归自修。</div>
+<div class="row"><b>场景</b>端到端软件工程闭环。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">HumanEval 85.9%、MBPP 87.7%（较直接 GPT-4 相对 +28.2%）。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">角色流程固定，跨领域泛化弱，不适合开放探索。</span></div>
+<div class="src">arXiv:2308.00352（ICLR 2024 Oral）</div></div>
+
+<div class="card"><h3><a href="https://github.com/OpenBMB/ChatDev">ChatDev</a></h3><div class="tags"><span>Chat Chain</span><span>去幻觉</span></div>
+<div class="row"><b>核心设计</b>虚拟软件公司沿瀑布四阶段，每阶段用 Chat Chain 拆为原子子任务，每节点两角色多轮对话。</div>
+<div class="row"><b>实现</b>Inception Prompting 定角色；Communicative Dehallucination 主动澄清/角色反转；分段记忆只传上一阶段“解决方案”。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">平均 409.84 秒 / 0.2967 美元一个软件，交叉评审修复多类漏洞。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">瀑布僵硬、依赖模型、长对话噪声。</span></div>
+<div class="src">arXiv:2307.07924</div></div>
+
+<div class="card"><h3><a href="https://github.com/microsoft/autogen">AutoGen</a></h3><div class="tags"><span>对话驱动</span><span>已归档</span></div>
+<div class="row"><b>核心设计</b>ConversableAgent + GroupChat，对话即编程；v0.4 重构为分层异步事件驱动的 actor 消息总线（Core / AgentChat / Extensions）。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">OptiGuide 代码从 430+ 行降到 100 行；多 Agent 识别不安全代码 F1 +8%（GPT-4）/35%（GPT-3.5）。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">非确定性难复现、token 爆炸、成本高。</span></div>
+<div class="banner warn" style="margin:8px 0 0">⚠ 2026-11 已归档；新项目请用 Microsoft Agent Framework，原作者另有社区分支 AG2——三者是不同项目。</div>
+<div class="src">arXiv:2308.08155 · <a href="https://learn.microsoft.com/zh-cn/agent-framework/migration-guide/from-autogen">迁移指南</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/modelscope/agentscope">AgentScope</a></h3><div class="tags"><span>消息平台</span><span>分布式容错</span></div>
+<div class="row"><b>核心设计</b>以 Message 为核心的开发者中心平台；2.0 转向 Agent/消息/事件/工作流生产级运行时。</div>
+<div class="row"><b>实现</b>多模态懒加载、MsgHub 群播、Pipeline、actor 分布式（本地/分布式同一份代码）、服务级重试与规则纠正、HITL 审批与沙箱。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">容错完整、迁移成本低、中文文档丰富。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">2.0 破坏性变更；偏平台，轻量场景偏重。</span></div>
+<div class="src">arXiv:2402.14034 · <a href="https://docs.agentscope.io/zh">文档</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/camel-ai/camel">CAMEL</a></h3><div class="tags"><span>角色扮演</span><span>数据生成</span></div>
+<div class="row"><b>核心设计</b>Role-Playing + Inception Prompting，AI User 与 AI Assistant 对话完成任务并生成对话数据。</div>
+<div class="row"><b>实现</b>启始提示固定角色/任务/说话约束防漂移；演化出 Workforce、Memory、MCP 与数据管线；社区 OASIS 做百万 Agent 社会模拟。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">轻量、规模模拟强、Apache-2.0。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">对话漂移；生产部署指引弱。</span></div>
+<div class="src">arXiv:2303.17760（NeurIPS 2023）</div></div>
+
+<div class="card"><h3><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></h3><div class="tags"><span>图/状态机</span><span>durable execution</span></div>
+<div class="row"><b>核心设计</b>工作流 = 共享 State + Node + Edge（含条件边），支持循环/分支/并行/子图；低层运行时，不强制 Agent 架构。</div>
+<div class="row"><b>实现</b>Pregel superstep 并行同步；Send fan-out、Command 携带控制流；checkpointer 每步快照、interrupt 暂停恢复、时间回溯；Supervisor/Swarm/Hierarchical 模式。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">控制粒度最高、图即设计文档、断点与 streaming 完善、MIT。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">学习曲线陡、简单流程模板代码多、通信经共享 State。</span></div>
+<div class="src"><a href="https://langchain-ai.github.io/langgraph/">官方文档</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></h3><div class="tags"><span>任务委派</span><span>Flows</span></div>
+<div class="row"><b>核心设计</b>Crew（角色/目标/工具）+ Task + Process；Flows 提供事件驱动确定性编排。</div>
+<div class="row"><b>实现</b>sequential（输出作下步上下文）与 hierarchical（经理分派验收）；`@start`/`@listen`/`@router`、状态管理、checkpoint。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">上手最直观，Flow 提供确定性骨架。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">Crew 内 handoff 靠提示驱动，显式转移弱。</span></div>
+<div class="src"><a href="https://docs.crewai.com/">docs.crewai.com</a></div></div>
+
+<div class="card"><h3><a href="https://github.com/openai/openai-agents-python">OpenAI Swarm / Agents SDK</a></h3><div class="tags"><span>handoff</span><span>Swarm 已归档</span></div>
+<div class="row"><b>核心设计</b>Agent + Handoff，Agent 可把对话移交给另一 Agent；Handoff 实现为特殊工具调用。</div>
+<div class="row"><b>实现</b>Swarm 的 <code>client.run()</code> 无状态仅教学；SDK 增加 Guardrail（tripwire 中止）、Session、默认 Tracing、Context、MCP、agents-as-tools。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">抽象极少、语义清晰、默认 tracing。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">handoff 由 LLM 决策不透明，需 max_turns 防递归；跨提供商与长时状态机弱。</span></div>
+<div class="src"><a href="https://openai.github.io/openai-agents-python/zh/">中文文档</a></div></div>
+
+<div class="card"><h3><a href="https://arxiv.org/abs/2411.04468">Magentic-One</a></h3><div class="tags"><span>双账本</span><span>停滞重规划</span></div>
+<div class="row"><b>核心设计</b>Orchestrator + WebSurfer/FileSurfer/Coder/ComputerTerminal；外层 Task Ledger（事实/计划）+ 内层 Progress Ledger（是否完成/有无进展/下一个谁）。</div>
+<div class="row"><b>实现</b>停滞计数超阈值（默认 max_stalls=3）跳出内层、反思改计划；支持异构模型分工。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">无任务特定微调：GAIA 38%、AssistantBench 27.7%、WebArena 32.8%。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">单任务数美元、数十分钟；论文记录账号暂停等安全实例；建议 Docker 隔离限权。</span></div>
+<div class="src">arXiv:2411.04468 · 微软研究院介绍页</div></div>
+</div>
+<div class="banner">选型路径：严格可控→LangGraph；快速角色团队→CrewAI；自主协商→AG2/MAF（勿用已归档 AutoGen）；企业分布式→AgentScope 2.0；分诊路由→OpenAI Agents SDK；开放式未知计划→Magentic-One 模式（务必沙箱+监督）；数据生成/社会模拟→CAMEL/OASIS。生产趋势是混合编排 + 统一 Tracing。</div>
+</section>
+
+<!-- ============ AUTONOMOUS ============ -->
+<section class="ag" id="ag">
+<h2>专题三：无人值守自主任务系统</h2>
+<div class="tagline">长程 Agent 的循环范式 · harness engineering · 项目看板 · 评测口径</div>
+<div class="banner warn"><b>核心判断</b>：长程失败的本质不是单步能力不足，而是执行过程失效——误差复合、目标漂移、过早宣告成功、上下文膨胀、副作用越权。可靠性是系统属性（harness engineering），不是模型属性。</div>
+
+<h4>六大工程要素</h4>
+<table><thead><tr><th>维度</th><th>偏好做法</th><th>代表实现</th></tr></thead><tbody>
+<tr><td>循环</td><td>ReAct + 显式计划 + 重规划；CodeAct 统一动作空间</td><td>全部；Reflexion（HumanEval 91.0%）、CodeAct（+20% 成功率）</td></tr>
+<tr><td>记忆/检查点</td><td>文件化长期记忆 + 系统级快照</td><td>Cline shadow-git（三种恢复）、Claude Code <code>/rewind</code>、Aider auto-commit、CLAUDE.md/AGENTS.md</td></tr>
+<tr><td>沙箱权限</td><td>每任务隔离容器、默认断网</td><td>Codex Cloud、Devin、Manus、OpenHands Docker；本地 <code>/sandbox</code> + hooks</td></tr>
+<tr><td>自验证</td><td>外部确定性检查挂 Stop hook</td><td>单测/lint/类型检查；风险：自写测试假阳性（MBPP 80.1→77.1）</td></tr>
+<tr><td>上下文</td><td>压缩 + 子代理隔离 + 分区加载</td><td>Claude Code compaction/subagents（5 层）、Cline <code>/smol</code>、skills 渐进披露</td></tr>
+<tr><td>失败恢复</td><td>预算上限、回滚、反思重试、人工接管</td><td>SWE-agent $4、Devin 45 分钟、Esc 中断</td></tr>
+</tbody></table>
+
+<div class="grid">
+<div class="card"><h3><a href="https://cognition.ai/blog/introducing-devin">Devin / SWE 系列</a></h3><div class="tags"><span>闭源</span><span>端到端</span></div>
+<div class="row"><b>核心设计</b>shell + 编辑器 + 浏览器 + 沙箱计算环境，端到端长期推理规划。</div>
+<div class="row"><b>实现</b>评测严谨：移除 git remote 防泄漏、限时 45 分钟、结束后重放原始测试文件防作弊；72% 通过题需 10 分钟以上。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">SWE-bench 13.86%（570 题中 79 题），远超当时最佳辅助基线 4.80%。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">闭源无权重；厂商数字混用不同 harness；SWE-2.1 训练中沙箱 canary 逃逸触发四次。</span></div>
+<div class="src"><a href="https://www.cognition.ai/blog/swe-bench-technical-report">技术报告</a></div></div>
+
+<div class="card"><h3><a href="https://swe-agent.com/1.0/background/">SWE-agent</a></h3><div class="tags"><span>ACI</span><span>NeurIPS 2024</span></div>
+<div class="row"><b>核心设计</b>Agent-Computer Interface：小而简单的动作集（查看/搜索/编辑文件）+ guardrails + 每轮简明反馈。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">SWE-bench 全量 12.47%、HumanEvalFix 约 87.7%；ACI 比 shell-only 相对 +64%；均值 $1.59/实例。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">强依赖上下文窗口（8k 的 Llama 3 表现不佳）；研究框架非产品平台。</span></div>
+<div class="src">arXiv:2405.15793</div></div>
+
+<div class="card"><h3><a href="https://docs.all-hands.dev/modules/usage/architecture/runtime">OpenHands</a></h3><div class="tags"><span>事件流</span><span>Docker runtime</span></div>
+<div class="row"><b>核心设计</b>Agent 抽象 + <b>只追加的事件流</b>（user/action/observation/反馈皆为事件，含成本与委派元数据）+ Docker Runtime（bash/IPython/Playwright）。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">事件流可复现、可审计、工程友好；内置 15 个 benchmark；MIT。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">方法创新不如 SWE-agent 集中；分数受模型/prompt/runtime 配置影响大。</span></div>
+<div class="src">arXiv:2407.16741（ICLR 2025）</div></div>
+
+<div class="card"><h3><a href="https://github.com/Significant-Gravitas/AutoGPT">AutoGPT</a></h3><div class="tags"><span>历史地位</span><span>许可警示</span></div>
+<div class="row"><b>核心设计</b>首个爆红自主 agent 循环（目标→规划→工具→迭代），把 autonomous agent 带入公众视野。</div>
+<div class="row"><b class="con">局限</b><span class="con">Classic 明确 unsupported、含已知漏洞仅供教育；Platform 是 block 图 builder，采用 PolyForm Shield 1.0（非 OSI，含竞品限制）；无官方迁移工具。</span></div>
+<div class="src">github.com/Significant-Gravitas/AutoGPT</div></div>
+
+<div class="card"><h3><a href="https://code.claude.com/docs/en/best-practices">Claude Code</a></h3><div class="tags"><span>工业级 harness</span><span>checkpoint</span></div>
+<div class="row"><b>核心设计</b>七种 steer 手段：CLAUDE.md / rules / skills / subagents / hooks / output styles / 追加 system prompt。</div>
+<div class="row"><b>实现</b>自动 compaction；每提示建 checkpoint、<code>/rewind</code> 跨 session；子代理独立上下文只回传最终消息、可嵌套 5 层；Stop hook 强制验证。</div>
+<div class="row"><b class="con">局限</b><span class="con">规则匹配工具调用而非意图；auto mode 概率判断非保证；每轮全量重发上下文成本高。</span></div>
+<div class="src"><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></div></div>
+
+<div class="card"><h3><a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">Codex</a></h3><div class="tags"><span>云端隔离</span><span>证据链</span></div>
+<div class="row"><b>核心设计</b>云端每会话独立容器、任务期间禁用互联网；CLI/IDE 默认沙箱+断网+审批。</div>
+<div class="row"><b>实现</b>AGENTS.md 多层级（个人→仓库根→子目录）；每任务提供引用、终端日志、测试输出的证据链。</div>
+<div class="row"><b class="pro">优势</b><span class="pro">隔离与可验证性强；官方称 GPT-5-Codex 可独立工作 7 小时以上。</span></div>
+<div class="row"><b class="con">局限</b><span class="con">早期云端执行中无法交互；模型能力 ≠ harness 能力。</span></div>
+<div class="src">OpenAI Codex 文档</div></div>
+
+<div class="card"><h3><a href="https://docs.cline.bot/core-workflows/plan-and-act">Cline</a></h3><div class="tags"><span>Plan/Act</span><span>shadow Git</span></div>
+<div class="row"><b>核心设计</b>Plan 只读探索、Act 保留上下文执行；可为两阶段配不同模型。</div>
+<div class="row"><b>实现</b>独立 shadow Git 每次调用提交，三种恢复；Focus Chain 每 6 条消息重注 todo；<code>/deep-planning</code> 产出计划后开干净上下文新任务。</div>
+<div class="row"><b class="con">局限</b><span class="con">超大仓库 checkpoint 开销；deep-planning 数字引自论文而非自身对照。</span></div>
+<div class="src"><a href="https://docs.cline.bot/core-workflows/checkpoints">Checkpoints 文档</a></div></div>
+
+<div class="card"><h3><a href="https://aider.chat">Aider</a></h3><div class="tags"><span>repo map</span><span>终端结对</span></div>
+<div class="row"><b>核心设计</b>code/ask/help + architect 模式（架构模型出方案、editor 模型落代码）。</div>
+<div class="row"><b>实现</b>tree-sitter repo map 按对话挑选最相关签名；每次改动自动 commit + lint/test 自修。</div>
+<div class="row"><b class="con">局限</b><span class="con">无独立沙箱/权限栈、无跨会话 checkpoint；一次一个仓库；是结对而非无人值守。</span></div>
+<div class="src">aider.chat</div></div>
+
+<div class="card"><h3><a href="https://github.com/FoundationAgents/OpenManus">OpenManus / Manus</a></h3><div class="tags"><span>开源原型</span><span>闭源通用</span></div>
+<div class="row"><b>核心设计</b>OpenManus：MIT、模型无关、PythonExecute/搜索/browser-use/terminate；Manus：每会话专属云 VM + 多代理 + CodeAct，Wide Research 可调度上百完整实例。</div>
+<div class="row"><b class="con">局限</b><span class="con">OpenManus 上下文是内存消息列表、不支持断点续传；Manus 闭源昂贵，并行是否优于串行尚无定论。</span></div>
+<div class="src"><a href="https://manus.im/blog/introducing-wide-research">Wide Research</a></div></div>
+</div>
+
+<h4>评测基准：口径与陷阱</h4>
+<table><thead><tr><th>基准</th><th>设计</th><th>现状与陷阱</th></tr></thead><tbody>
+<tr><td>SWE-bench</td><td>2294 个真实 issue–PR，fail-to-pass 测试</td><td>行业标准入门</td></tr>
+<tr><td>SWE-bench Verified</td><td>人工审校 500 题</td><td>OpenAI 已停报：审计发现 ≥59.4% 测试缺陷 + 训练污染</td></tr>
+<tr><td>SWE-bench Pro</td><td>长程挑战版</td><td>后续审计约 30% 任务有缺陷</td></tr>
+<tr><td>GAIA</td><td>466 道人类设计、答案唯一，三级难度</td><td>人类 92%，发布时插件 GPT-4 约 15%；全英文</td></tr>
+<tr><td>Terminal-Bench</td><td>容器终态自动评分；官方榜要求配置审计 + 公开轨迹</td><td>当前 4.1（2026年11月，抗 reward hack）；题少噪声大</td></tr>
+</tbody></table>
+<div class="banner warn">启示：读“是否审计 harness + 是否公开轨迹”比读百分比更有价值；生产选型应叠加自建私有任务集。</div>
+</section>
+
+<!-- ============ EXTRA ============ -->
+<section class="ma" id="extra">
+<h2>补录建议与口径风险</h2>
+<div class="tagline">与现有知识库的衔接 · 版本差异 · 项目状态 · 许可 · 评测污染 · 安全边界</div>
+
+<h4>建议补录（库内核对的 23 个重点项目中 17 个已在库）</h4>
+<table><thead><tr><th>项目</th><th>建议主码</th><th>理由</th><th>来源</th></tr></thead><tbody>
+<tr><td>UChi-JCL/CacheGen</td><td>C1 / C2</td><td>KV 网络传输压缩，现有 C2 缺传输维度</td><td>arXiv:2310.07240</td></tr>
+<tr><td>FasterDecoding/SnapKV</td><td>C2</td><td>长 prompt 压缩，补 prefill 端方案</td><td>arXiv:2404.14469</td></tr>
+<tr><td>FMInference/H2O</td><td>C2</td><td>解码驱逐经典，补缓存预算策略</td><td>arXiv:2306.14048</td></tr>
+<tr><td>mit-han-lab/streaming-llm</td><td>C2 / C5</td><td>attention sink 与流式无限生成</td><td>arXiv:2309.17453</td></tr>
+<tr><td>microsoft/Magentic-One</td><td>A10</td><td>账本驱动自适应编排，现有 A10 缺此族</td><td>arXiv:2411.04468</td></tr>
+<tr><td>Cognition/Devin</td><td>A6 / A3</td><td>长程 SWE 范式基准，记“选型参考”</td><td>技术报告</td></tr>
+</tbody></table>
+<div class="banner info">补录须走既有流水线：检索 → verify → README/evidence → 研究规格 → 硬性校验 → 生成清单 → 应用 → 全链路重建与四项验收。不得直接编辑方向文档。</div>
+
+<h4>版本口径与风险提示</h4>
+<ol>
+<li><b>数字版本差异</b>：DistServe 有 4.48×/10.2×（v1）与 7.4×/12.6×（v3）；Mooncake arXiv v1 的 525%/75% 已被 FAST 正式版 59%–498%/115%/107% 取代；vLLM PagedAttention 原始 kernel 文档已过时；V0 前缀缓存默认关、V1 默认开。</li>
+<li><b>项目状态</b>：AutoGen 已归档，Microsoft Agent Framework、AG2 是不同项目；OpenAI Swarm 已归档仅教学；AutoGPT Classic 明确不支持。</li>
+<li><b>许可边界</b>：AutoGPT Platform 为 PolyForm Shield 1.0（非 OSI，含竞品限制）；Devin / Manus 闭源。</li>
+<li><b>评测污染</b>：SWE-bench Verified 已不被 OpenAI 用于前沿报告，Pro 亦约 30% 缺陷；不要把榜单分数当能力真值。</li>
+<li><b>精度风险</b>：KV 量化/驱逐/压缩收益高度依赖模型、数据集与任务，须在当前负载做单变量 A/B。</li>
+<li><b>安全边界</b>：多 Agent 与自主任务会引入提示注入、越权副作用、沙箱逃逸（Cognition 自报训练中触发四次 canary）；生产必须把确定性验证、deny 规则、OS 沙箱、预算时限作为硬配置。</li>
+</ol>
+
+<h4>主要来源索引</h4>
+<div class="banner">KV：arXiv:2309.06180 / 2312.07104 / 2401.09670 / 2401.18079 / 2306.14048 / 2404.14469 / 2309.17453 / 2510.09665 / 2407.00079 / 2310.07240 / 2501.01005<br>
+多 Agent：arXiv:2308.00352 / 2307.07924 / 2308.08155 / 2402.14034 / 2303.17760 / 2411.04468；综述 2501.06322 / 2502.14321<br>
+自主任务：arXiv:2210.03629 / 2303.11366 / 2304.03442 / 2307.03172 / 2402.01030 / 2310.06770 / 2405.15793 / 2407.16741 / 2311.12983 / 2601.11868<br>
+官方文档：docs.vllm.ai · docs.sglang.ai · docs.lmcache.ai · langchain-ai.github.io/langgraph · docs.crewai.com · docs.agentscope.io · openai.github.io/openai-agents-python · anthropic.com/research/building-effective-agents · code.claude.com/docs · docs.cline.bot · aider.chat · tbench.ai</div>
+</section>
+
+<footer>本报告为 AI 开源项目汇总知识库的架构原理层补充，与按能力码组织的项目清单互补。所有性能数字均为来源方在特定条件下的报告值，不可直接横向比较。生成日期：2026年12月14日。</footer>
+</div>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('nav button');
+  var sections=document.querySelectorAll('section');
+  buttons.forEach(function(b){b.addEventListener('click',function(){
+    buttons.forEach(function(x){x.classList.remove('on')});
+    sections.forEach(function(s){s.classList.remove('on')});
+    b.classList.add('on');
+    var el=document.getElementById(b.getAttribute('data-t'));
+    if(el)el.classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  })});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 管理平台
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: 管理平台/package-lock.json
+      - name: 安装依赖
+        run: npm ci --no-audit --no-fund
+      - name: 服务端测试与 UI 回归
+        run: npm test
+      - name: 覆盖率门禁
+        run: node scripts/check-coverage.mjs
+      - name: ESLint
+        run: npm run lint
+      - name: 类型检查
+        run: npm run typecheck
+      - name: 版本与文档一致性
+        run: npm run check:release

@@ -1,0 +1,823 @@
+{
+  "generatedAt": "2026-12-17T07:35:17.796Z",
+  "source": "AI开源项目汇总",
+  "fileCount": 163,
+  "totalBytes": 27007934,
+  "files": [
+    {
+      "path": ".gitea/workflows/ci.yml",
+      "bytes": 2372,
+      "sha256": "a24c8bbe0aa171092ff3daf88196a32d123e9772f70002c296b3bcd2ad8e0d98"
+    },
+    {
+      "path": ".gitea/workflows/refresh-meta.yml",
+      "bytes": 1589,
+      "sha256": "dda1ed39ba4fd914e69cc668dd88c3a8627a980b55366a95481ddb6a1408cbf1"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "bytes": 1802,
+      "sha256": "5eb845dd688be339faf64e0936565a7a2d525b6466ded5f9e122f64c9975ce24"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 28,
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "bytes": 1326,
+      "sha256": "6248307306f5c0d1f1847b28fe40f3a09cb2023b4e4b2ea3c17ed18ab9d78e75"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 884,
+      "sha256": "450c639220fad6de8dc455a5ffe4915668ab89f2893d2b830595429dfe2f5776"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 909,
+      "sha256": "c68f5d9c7e531dd77f8d62ac46575c2d9d5e3d326460e50be0299e0a3015e1bc"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1139,
+      "sha256": "ab6ea5bd3ed6b6589c817f0d9ceb26d7fe98d583d795c9ad75fcdbdf8df7bce5"
+    },
+    {
+      "path": "Agent与Harness全景扩展_2026-12-14.html",
+      "bytes": 42812,
+      "sha256": "386a0048e87394c464f95d4607d45ed13de8d567a18963df6f4ecb0e80a87e48"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "bytes": 761,
+      "sha256": "ccd380a857f99ba5acc734fbd2ec93e83e964fd1577c238a7fd2241302814137"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 4736,
+      "sha256": "4f01c670711739e7a762809ce796769c024ef69897556be9b6b33877d51452f4"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11524,
+      "sha256": "ebe6263d300d5c8510c4917dc885e36af5405ecde1413019a87084a06d4c300c"
+    },
+    {
+      "path": "README.en.md",
+      "bytes": 15335,
+      "sha256": "855ad218b1a29d04385067253e5562cc8dba3c1a983646d303be798b48f4bd2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14683,
+      "sha256": "f18df5860a7d570156c28360b89c06723141a66cf5d1ab6309c6f9d5de570efb"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2059,
+      "sha256": "70de88e59a8366e63bef8ebdacb6d626dbf2d4cb31176cd09f8881ba181a516b"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 11546,
+      "sha256": "f6673af1aa7445ad076140e74223e009449f317529cfc72b272dccdc8c37f6bf"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 2149,
+      "sha256": "4f0c9dbf9981fac3f1cc8eed419058eb735026aff077f370ce4ce0c4988eb470"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "bytes": 3517,
+      "sha256": "8a50202f59931254e41645c446873ca041993851844acb2d872a20c01813379e"
+    },
+    {
+      "path": "docs/INDEX.md",
+      "bytes": 5242,
+      "sha256": "b82215356da6cee56fc9aaafd8947daeb52a4c2ff6b669c872f97c0fa8048e62"
+    },
+    {
+      "path": "docs/MIGRATION.md",
+      "bytes": 3828,
+      "sha256": "f79c1ac578049aba74d8f3ca0b44bf566ed6e29fe08a5994e4a4bf7ba168b233"
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "bytes": 7010,
+      "sha256": "1b88842be4684dce71b16e4c2ee42ea46991bfbe4dd7842de8aab01092a98329"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "bytes": 4511,
+      "sha256": "62ba3164b0c1c038eda497cd528ef07cba8ea915afc226de068b005e47823a20"
+    },
+    {
+      "path": "docs/THIRD-PARTY.md",
+      "bytes": 5462,
+      "sha256": "74b99b9a43ffccd4296e692d800755f41e82f68dcc4f0c8a50bf4dd7bab869cd"
+    },
+    {
+      "path": "docs/TROUBLESHOOTING.md",
+      "bytes": 4657,
+      "sha256": "5733c1e0f51cbc91c5c65fae16b85e91d14ac6f5094fe03ea9592f620440b5d6"
+    },
+    {
+      "path": "docs/USAGE.md",
+      "bytes": 44976,
+      "sha256": "0926ad6383557c3c0942b9a926644248b3da55a9593d0f29c8d7507997aa449e"
+    },
+    {
+      "path": "docs/adr/0002-storage-sqlite.md",
+      "bytes": 3368,
+      "sha256": "579bca4633541874fb2d9584233586891521c8e26ce13f1f41c1f64652ff1755"
+    },
+    {
+      "path": "docs/release-notes.md",
+      "bytes": 3004,
+      "sha256": "c9b1504a7f047205cd6c469719f33983dbd2123c262daacbd913fc80a3874b9b"
+    },
+    {
+      "path": "docs/screenshots/dark-overview.png",
+      "bytes": 356765,
+      "sha256": "d28fa7c3026b02e55b6c78169530434d2b991dd93b699b6d71eb9a7c746792a5"
+    },
+    {
+      "path": "docs/screenshots/light-overview.png",
+      "bytes": 310774,
+      "sha256": "c5be9f8a083f60cc27a3c8239eedfbb842ec390e289155785322bd5713d1c568"
+    },
+    {
+      "path": "docs/screenshots/light-results.png",
+      "bytes": 357197,
+      "sha256": "0e64bc468cd5cab827e8f91230d45e85a4fe44b3eabbb677229aa3eedeac5370"
+    },
+    {
+      "path": "records/TODO.md",
+      "bytes": 3363,
+      "sha256": "de3a9805ab77c1fa0b799386630f8419d7111d716cbccbdb8228ca6211fdec75"
+    },
+    {
+      "path": "底层架构专题研究_2026-12-14.html",
+      "bytes": 41845,
+      "sha256": "ebd50b1180d83e64b8920bb9fbee37717374a58622ea36a163f64e2d80040f0c"
+    },
+    {
+      "path": "底层架构专题研究_扩充版_2026-12-14.html",
+      "bytes": 87851,
+      "sha256": "bc24e0e3b699c3165c975f237c9e5a30c434e946f4b359e6255f1ce65ba9a188"
+    },
+    {
+      "path": "归档/_benchmarks_report.py",
+      "bytes": 6212,
+      "sha256": "6b483568a1860221e395401d3804d8b071e4297e8209b2559087ec6eb752596d"
+    },
+    {
+      "path": "归档/_refresh_meta.py",
+      "bytes": 12830,
+      "sha256": "7b0f6979fe42e52c6d1202199ccd9a93bdc344c47d663a8ed2d2d35d8b9f7ce0"
+    },
+    {
+      "path": "归档/_test_rag_field_sweep.py",
+      "bytes": 4548,
+      "sha256": "6d4bb5d0147b834f5a1ec50499032df0933c9e484a1742426e54f9f9f6688f46"
+    },
+    {
+      "path": "归档/_test_research_db.py",
+      "bytes": 16594,
+      "sha256": "cb5ba3344c5fff2803c8966cdd30514728537fbdacbb467b4cab63e1dd957a87"
+    },
+    {
+      "path": "归档/_test_research_db_quality.py",
+      "bytes": 11041,
+      "sha256": "234a9fe02cb4c305b9cd83af44d2b497991751e6ee06bba851fb8222f43b5c89"
+    },
+    {
+      "path": "归档/_test_research_db_rag.py",
+      "bytes": 13153,
+      "sha256": "607e4b2d6e4dde470581b51a556af9fe2bab604fcc8edf21ae3af74d4c2c9489"
+    },
+    {
+      "path": "归档/_test_research_db_round2.py",
+      "bytes": 12703,
+      "sha256": "e24bf12bea1901c95d8f5bbc7ef6a41b154787625f0f19de3b98bdf12ba3b557"
+    },
+    {
+      "path": "归档/research_db.py",
+      "bytes": 131551,
+      "sha256": "f737192c81a11aa760dc6fd61c79c221840726da1fb59c7e66734179435b0dd5"
+    },
+    {
+      "path": "归档/research_rag.py",
+      "bytes": 16180,
+      "sha256": "4ed4a9f37c2a1a0d9effd8092174de527c692098e80c4fb59a99cbb76d810b92"
+    },
+    {
+      "path": "总导航_README.md",
+      "bytes": 59196,
+      "sha256": "78cd078169d0d8cc277e809a9c0442b5f85499ced7d139fc56ca3bfc798e1b44"
+    },
+    {
+      "path": "按约束索引.md",
+      "bytes": 57402,
+      "sha256": "e852dcb538bf97f2578193a201438ee9481b274ffe35d20dc87dc3b02ed015ee"
+    },
+    {
+      "path": "研究成果总入口_2026-12-14.html",
+      "bytes": 35551,
+      "sha256": "69a7293fabab90c533eecd086b4be97e9a548a6a07f067309a59da92ee671954"
+    },
+    {
+      "path": "管理平台/CHANGELOG.md",
+      "bytes": 19012,
+      "sha256": "83dc13a03113a4449c443d476ffec7327278fcd0e66bd225843c041b5c1ab373"
+    },
+    {
+      "path": "管理平台/README.md",
+      "bytes": 6130,
+      "sha256": "63640a1537e7a574c5b5c01799d971368d15b5575971f62688e39ea5ab1df312"
+    },
+    {
+      "path": "管理平台/bench-baseline.json",
+      "bytes": 581,
+      "sha256": "da58a781e58ec2c379615e36721052cfeaee7c5a36618d131f2e5b31c48e725d"
+    },
+    {
+      "path": "管理平台/build/icon.ico",
+      "bytes": 15656,
+      "sha256": "87d6aed89838e9997f21eddc26e630699168f169eb8aa87d48a101e649e6f489"
+    },
+    {
+      "path": "管理平台/data/research/manifest.json",
+      "bytes": 327,
+      "sha256": "fa6ec9b0eedea4b29330cc62a19ba7a03dc2038404962b4a864c98345c132798"
+    },
+    {
+      "path": "管理平台/data/research/rag_index.json",
+      "bytes": 5044880,
+      "sha256": "d9472c1d19b4aff84b42402f432494d28ec69f6d4c6eff974a379981b0e711f9"
+    },
+    {
+      "path": "管理平台/data/seed/config.json",
+      "bytes": 381,
+      "sha256": "55a90f32615aabf4f21ac10cd586433035554b55cf9cb24b9c68d2bcc714dda9"
+    },
+    {
+      "path": "管理平台/data/seed/logs.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "管理平台/data/seed/model-cache.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "管理平台/data/seed/results.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "管理平台/data/seed/sources.json",
+      "bytes": 335,
+      "sha256": "4bdd6f69337b093d299b88df99f834c39c3d4e88e26ec0f5e441ad40359771c2"
+    },
+    {
+      "path": "管理平台/data/seed/state.json",
+      "bytes": 67,
+      "sha256": "24bd3be3562550fb37184260ced95c48298e8ef7be56655cb9a70148ef4fadbe"
+    },
+    {
+      "path": "管理平台/data/seed/tasks.json",
+      "bytes": 602,
+      "sha256": "18c743f9496c18b6f1b19f02627394ae5f0f167b84954aab815d46e1655132c8"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/_历史体检结论_2026-11-20.md",
+      "bytes": 8524,
+      "sha256": "42c3fc084b667a9249ee4e8b257fdabe4d3b6dc1794c14b1642610353a3cd9fc"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/_历史体检结论_按当前分组口径重归_2026-11-27.md",
+      "bytes": 13636,
+      "sha256": "9e563d1b60d47ce4fe68e87a4bff0345e4b323a04f2b209a674c116ff95b23e0"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/_归档说明.md",
+      "bytes": 99324,
+      "sha256": "2f3383cf714bdbbc2930a351ee161f3955e3c2496221d1ac53c1defe476bc2c3"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/主题研究_Agent与Harness全景扩展_2026-12-14.md",
+      "bytes": 47053,
+      "sha256": "e723eca786a6fe6eb9d23d3081270cb3f85254a11e56d5d7721a4e3614ec37dd"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/主题研究_底层架构三专题_2026-12-14.md",
+      "bytes": 43525,
+      "sha256": "27ed9575fff20ba4cbc15dd9d2d23ba4a519f2116e44aeffdf336214e6a6d1d0"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/主题研究_底层架构三专题_扩充版_2026-12-14.md",
+      "bytes": 45345,
+      "sha256": "15f1a9e7f59ef3a449d57248385b3f842e53d7f3eca40e109a97363390aa85a9"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/归档/研究成果总集成_2026-12-14.md",
+      "bytes": 24976,
+      "sha256": "7108fd39aa73bf515f5a677606b58dc4be6cd53dd48fbab54f23646e2edb125f"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/总导航_README.md",
+      "bytes": 59156,
+      "sha256": "cadad36d7fd300d79606fe6655011fc8aa51100aeea383230970b4630e2e9b7d"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/按约束索引.md",
+      "bytes": 57402,
+      "sha256": "e852dcb538bf97f2578193a201438ee9481b274ffe35d20dc87dc3b02ed015ee"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_A_Agent执行循环与工程能力.md",
+      "bytes": 418793,
+      "sha256": "b057c416669119632038e4ef1d205e2d8b80501f8eb734a22eee1eb27eb6db80"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_B_工具接入能力.md",
+      "bytes": 374885,
+      "sha256": "91e2c3b5ff927530a7f0e22b3accfb634f082aaa778d4f6e82033bdfcc1a1b05"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_C_模型服务能力.md",
+      "bytes": 253565,
+      "sha256": "919b7ce687ed6b1f4463409be804e03d70353606c69d116fcb70ef12b5aa40f1"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_D_RAG与知识能力.md",
+      "bytes": 515244,
+      "sha256": "c3d1d2685c2f0e7291b214d7a38bcee014066d314a0bf7c61f08862be93b7553"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_E_内容生成能力.md",
+      "bytes": 375882,
+      "sha256": "4fb6fef6e0d323d20023f2c890b9ba99bc6fb124e21b042678e713698ba5d9a0"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_F_应用形态能力.md",
+      "bytes": 671036,
+      "sha256": "4b14cff8326866c82e5536dcd813101447251b14faca8d46a2d4f74a5edddc4c"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_G_具身智能与科学计算.md",
+      "bytes": 199216,
+      "sha256": "9e592d1da3d9a6d4ba83d0cfe6f54e2666170fbf94439a810868c7ccbfa6bf2b"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_H_视觉基础能力.md",
+      "bytes": 100481,
+      "sha256": "99ba50b1feba571838b27fee86ae68afed38081736e3d72c44d1b0a052fd2a38"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_I_安全与合规能力.md",
+      "bytes": 99317,
+      "sha256": "d08c848002358dfc11edbc73e38fe1ec52c0181c3ba6d15d98a91543e0199d90"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_J_数据与训练基建.md",
+      "bytes": 159455,
+      "sha256": "4b5f3133d2f25eddace121ec809590b8ec6f2e1c1a258940d5d83e6fda38ebdd"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_K_学习与参考资源.md",
+      "bytes": 165986,
+      "sha256": "fb6899d0bdf9f162e821e34499415cf19daa652c5aef3ce4aa23217982697419"
+    },
+    {
+      "path": "管理平台/data/seed_workspace/能力方向_M_移动端能力.md",
+      "bytes": 174685,
+      "sha256": "004c9e2cd86e57f13e0d82738a60f09005af6f5f5a1bee1e66f5c94840f61e06"
+    },
+    {
+      "path": "管理平台/desktop/main.js",
+      "bytes": 15289,
+      "sha256": "d233bec61e4b5b73d84f2f9763f25a5671cce199d6eecbf60b26019af8ca4fc1"
+    },
+    {
+      "path": "管理平台/desktop/preload.js",
+      "bytes": 408,
+      "sha256": "3b7b4b0aaca5e0e59d4eb5a9790b1cad878f0bf87b60c7d2bd194e258f76dacc"
+    },
+    {
+      "path": "管理平台/eslint.config.mjs",
+      "bytes": 1283,
+      "sha256": "219c402cf5d51ef213d40ae151d3aeea754be0bc1e996fa33e1f5702d40f234a"
+    },
+    {
+      "path": "管理平台/jsconfig.json",
+      "bytes": 476,
+      "sha256": "df6c9064bb60b98e4c517428290d26f86996448a2326381fdf906500f93ef681"
+    },
+    {
+      "path": "管理平台/lib/backup.js",
+      "bytes": 18902,
+      "sha256": "8ecb49df6ae5fb6f497c30927f624ec139ce5798677172b40fd6d4bbfd7fa299"
+    },
+    {
+      "path": "管理平台/lib/classify.js",
+      "bytes": 8037,
+      "sha256": "d7c79043740d58b7e770552038ae0652f5cfc6e92cb9cadbdb06f030198ace19"
+    },
+    {
+      "path": "管理平台/lib/collector.js",
+      "bytes": 1386,
+      "sha256": "b2838b3cc9f8202ca257b3b62a3b394da199106dff2a5eedf9de28d664cd04a6"
+    },
+    {
+      "path": "管理平台/lib/collectors/github.js",
+      "bytes": 1607,
+      "sha256": "7aba5c82362e8b0b9453f4a9b28f43d5a6a6679173f516123301cba350b26254"
+    },
+    {
+      "path": "管理平台/lib/collectors/index.js",
+      "bytes": 653,
+      "sha256": "bc0d677c6ad428b8a782381d4547465f670817b049e118e940ccf6064609679a"
+    },
+    {
+      "path": "管理平台/lib/collectors/local.js",
+      "bytes": 5278,
+      "sha256": "3c70a1849f21b4f894ab60885a3e73a73a96414e052c5ee32cb3ad819a11401b"
+    },
+    {
+      "path": "管理平台/lib/collectors/rss.js",
+      "bytes": 1994,
+      "sha256": "5843660d2a1973d8642e3f475f723065fd27f7d46e14e7955b3a9c105bf0738d"
+    },
+    {
+      "path": "管理平台/lib/collectors/webpage.js",
+      "bytes": 1534,
+      "sha256": "88461376db4c5ec9cde9cc897e3238ac3125777ac694338618a417de683331d3"
+    },
+    {
+      "path": "管理平台/lib/db.js",
+      "bytes": 15531,
+      "sha256": "037b5c3dfc17ef45e2d95edea7e4d600350cb2383d40a14cfba4b25ea65acf6d"
+    },
+    {
+      "path": "管理平台/lib/engine.js",
+      "bytes": 18828,
+      "sha256": "0405759abc7690be458e66b8386f7dd84b5131993d1acb4ce281716fd03335ff"
+    },
+    {
+      "path": "管理平台/lib/llm.js",
+      "bytes": 13301,
+      "sha256": "d237f8198eb3d86edf75c6eae23a7b81e91502297ea14383a54ddae074a148cf"
+    },
+    {
+      "path": "管理平台/lib/model-meta.json",
+      "bytes": 136201,
+      "sha256": "d87580f09110624a514ca64754257ae7a5ff570b2b071a4b1065e8ee1ebd78c2"
+    },
+    {
+      "path": "管理平台/lib/modelmeta.js",
+      "bytes": 6813,
+      "sha256": "2b174b8cd2eed8efcb48e6389d22371c316566e88a6e1b759f423316d0133b7e"
+    },
+    {
+      "path": "管理平台/lib/providers.js",
+      "bytes": 65293,
+      "sha256": "4c0c9122c3786d6cc1ce87f734b9f121a996b40666d0bed34bfa4e69b83f7249"
+    },
+    {
+      "path": "管理平台/lib/research-search.js",
+      "bytes": 9233,
+      "sha256": "94325442abe757e15ba429d42346758bfd0d232bce4c5e3a329a839fb3e735ca"
+    },
+    {
+      "path": "管理平台/lib/secrets.js",
+      "bytes": 4551,
+      "sha256": "a79403e233a38667947a08d432ef24825ec5c85e82bbccfc1777f4202c838b56"
+    },
+    {
+      "path": "管理平台/lib/store.js",
+      "bytes": 10052,
+      "sha256": "6ae7191c017aa78773bae6e517114a582ea740e2339ee3cebaddb4059d93b652"
+    },
+    {
+      "path": "管理平台/lib/util.js",
+      "bytes": 3113,
+      "sha256": "044489000f5b9da7ca6dca86c58f3c75fe7ed33ac23efd3d87ae47e11d22af8f"
+    },
+    {
+      "path": "管理平台/package-lock.json",
+      "bytes": 161968,
+      "sha256": "b822406a81f7aa88b42e51d716f63a331b5c558c4946c7e08d67ea4ec1abec55"
+    },
+    {
+      "path": "管理平台/package.json",
+      "bytes": 1684,
+      "sha256": "68fb7a770f4d5aecb81c779e60a8f70b0e7165151e9959eb2e048ed15cd52c4f"
+    },
+    {
+      "path": "管理平台/public/app.js",
+      "bytes": 3469,
+      "sha256": "971e0b4c3f3778c4f941d4b8de6ba1baf0d40d9947dbfde843b53e0efe4253ab"
+    },
+    {
+      "path": "管理平台/public/core/api.js",
+      "bytes": 4438,
+      "sha256": "c9c2324c2f5b7cd21f534d268f13edb2007038af37a108886639af58a2ec09ee"
+    },
+    {
+      "path": "管理平台/public/core/dom.js",
+      "bytes": 286,
+      "sha256": "fcdd1a2fa42ec245c35054e96c0157315716d5dde0be8c588254400e7e58473d"
+    },
+    {
+      "path": "管理平台/public/core/poll.js",
+      "bytes": 6702,
+      "sha256": "6b073b1587593851d55b658eda39ab58189832a6bdf9cef29b6f79993308a8df"
+    },
+    {
+      "path": "管理平台/public/core/router.js",
+      "bytes": 3692,
+      "sha256": "94f063447c9ca3057a713be0b97aef9a977a8f5e302da5d93ff8fbd82ea30577"
+    },
+    {
+      "path": "管理平台/public/core/search.js",
+      "bytes": 8776,
+      "sha256": "65f468f9faa1777461bd9ec8f7fd3d22cd71450a7930709472326ff6321b5c5d"
+    },
+    {
+      "path": "管理平台/public/core/state.js",
+      "bytes": 341,
+      "sha256": "1494bf68b91a07b0d5606536ab0df9bb9cc637311c06a5972c12c2d612dd7222"
+    },
+    {
+      "path": "管理平台/public/core/theme.js",
+      "bytes": 1706,
+      "sha256": "c6b9b86d7791e4012b525c13fe14ebd88b90aa9551b3db873e6893ae6439c48b"
+    },
+    {
+      "path": "管理平台/public/core/ui.js",
+      "bytes": 850,
+      "sha256": "1a4b41b6d1173d0453d90816aab93976c92ebb41b8a225274bdf0d7f6ae93f4c"
+    },
+    {
+      "path": "管理平台/public/index.html",
+      "bytes": 37296,
+      "sha256": "aaac43b290ee0504915987ebf20f096d062caf703bd78e77545fba28dc73f713"
+    },
+    {
+      "path": "管理平台/public/research-data.js",
+      "bytes": 20013,
+      "sha256": "419ed75aa19086b744b28cf68a269435af5991a417600145b7654960d7c778e1"
+    },
+    {
+      "path": "管理平台/public/research-projects-data.js",
+      "bytes": 11559687,
+      "sha256": "20b8694ce299040e44167673c721d010ce77abc77fc0249823f52a0f1b3cf35d"
+    },
+    {
+      "path": "管理平台/public/research/专题v1.html",
+      "bytes": 41845,
+      "sha256": "ebd50b1180d83e64b8920bb9fbee37717374a58622ea36a163f64e2d80040f0c"
+    },
+    {
+      "path": "管理平台/public/research/专题v2.html",
+      "bytes": 87851,
+      "sha256": "bc24e0e3b699c3165c975f237c9e5a30c434e946f4b359e6255f1ce65ba9a188"
+    },
+    {
+      "path": "管理平台/public/research/全景扩展.html",
+      "bytes": 42812,
+      "sha256": "386a0048e87394c464f95d4607d45ed13de8d567a18963df6f4ecb0e80a87e48"
+    },
+    {
+      "path": "管理平台/public/research/总入口.html",
+      "bytes": 35551,
+      "sha256": "69a7293fabab90c533eecd086b4be97e9a548a6a07f067309a59da92ee671954"
+    },
+    {
+      "path": "管理平台/public/style.css",
+      "bytes": 98619,
+      "sha256": "033b205ac419f8fe093d9f719cf50d727c97f3509049eebdf13c5a2bc3e45957"
+    },
+    {
+      "path": "管理平台/public/views/atlas.js",
+      "bytes": 29824,
+      "sha256": "a3c927d58712afd21627f221e9af190e3668132c785c3844f57605b5fe3da99c"
+    },
+    {
+      "path": "管理平台/public/views/backups.js",
+      "bytes": 18400,
+      "sha256": "890301eddd762f7f5e38c33a02099d9b8e9db7516b105e6f33c74b266c8a68c5"
+    },
+    {
+      "path": "管理平台/public/views/config.js",
+      "bytes": 39506,
+      "sha256": "08d9a4dc7cb80f6f01210b0970706310c867f414d831e338e3b9add6837e5974"
+    },
+    {
+      "path": "管理平台/public/views/logs.js",
+      "bytes": 8399,
+      "sha256": "34df9bfd7727a7045e61fb80a0c98651cf053a5a5908de43f94aaf9668a06a00"
+    },
+    {
+      "path": "管理平台/public/views/overview.js",
+      "bytes": 6999,
+      "sha256": "4bf93fe601f34d01db8efca83e79cdc447144fda52140727ad45a2fd11d28b9b"
+    },
+    {
+      "path": "管理平台/public/views/research.js",
+      "bytes": 28304,
+      "sha256": "8473c3db29447beea5bda6cfc262df47f1a8cbc98cdbcd056e5bfde00ce9a315"
+    },
+    {
+      "path": "管理平台/public/views/results.js",
+      "bytes": 7116,
+      "sha256": "2cc36932c53f8ce745ffda650ee604c3e28f0ce8a8389885b6b57267594266c0"
+    },
+    {
+      "path": "管理平台/public/views/sources.js",
+      "bytes": 4974,
+      "sha256": "62f24945f9cbda80b3e8e268284a56c403fcfb020d622688ae8d40e0c6fb9cb0"
+    },
+    {
+      "path": "管理平台/public/views/tasks.js",
+      "bytes": 10235,
+      "sha256": "a15d8ef3cb9d0d6fe02a11548ddf1a7443e909889a187e3afdf0809b8685f4b8"
+    },
+    {
+      "path": "管理平台/scripts/align-rag.mjs",
+      "bytes": 2588,
+      "sha256": "27f5b8c5fa7616d97ad2f86b5c0664c2a0bb0aebf09ca24dac6475b2193d15ca"
+    },
+    {
+      "path": "管理平台/scripts/bench.mjs",
+      "bytes": 7875,
+      "sha256": "22b9ec16d1499432f54ff3aefb6c8a66fd6bb31e927a977069cbb93338073e14"
+    },
+    {
+      "path": "管理平台/scripts/check-coverage.mjs",
+      "bytes": 2319,
+      "sha256": "c2a961fed4954f7a20801ab083b1d7a8f8f9f9da67fc4ef937accf99426ffdf6"
+    },
+    {
+      "path": "管理平台/scripts/check-release.mjs",
+      "bytes": 3202,
+      "sha256": "e3b11faaa2236ef2f4c8f669b3c84499af55f16b8d003b0548d611e839044702"
+    },
+    {
+      "path": "管理平台/scripts/mirror-public.mjs",
+      "bytes": 12691,
+      "sha256": "1a90ccdb6ca16b6ed33b0662870eeb124f20f4c197d14b7a4d9e21fa3b34d3cb"
+    },
+    {
+      "path": "管理平台/scripts/release.mjs",
+      "bytes": 6207,
+      "sha256": "5231a84ca3c523a366a02337c513060b440dbe90cc78a923d68bcefdeff69ff1"
+    },
+    {
+      "path": "管理平台/scripts/sync-guide.mjs",
+      "bytes": 2127,
+      "sha256": "1cd894cae97f3d680ee09c1ecc4525ae2a114c160418156be128130a5fa612ec"
+    },
+    {
+      "path": "管理平台/scripts/sync-rag.mjs",
+      "bytes": 2101,
+      "sha256": "2f2d7b69798c1e91de241adae0565c383d993aff7358f310c2848e3c06847fdb"
+    },
+    {
+      "path": "管理平台/scripts/typecheck.mjs",
+      "bytes": 1841,
+      "sha256": "fce5b2a155c11426ccf7d53175141af693c8704f9cf8544be3e71d77898152d1"
+    },
+    {
+      "path": "管理平台/server.js",
+      "bytes": 33000,
+      "sha256": "ab70f863b7a0c26893299bec33182847a70dda115fca60f16f3668e7f297fff6"
+    },
+    {
+      "path": "管理平台/test/backup.test.js",
+      "bytes": 7658,
+      "sha256": "40a1c8187ab9948267091dc28ae4bf4c3dd110caaae3ab6afb10ffc993f58419"
+    },
+    {
+      "path": "管理平台/test/classify.test.js",
+      "bytes": 4219,
+      "sha256": "dc1e6d9f7a1824eb33a6db88422bc5a8d690ccaa4ccd0d1555edb1d80b0312ac"
+    },
+    {
+      "path": "管理平台/test/collector.test.js",
+      "bytes": 6069,
+      "sha256": "25db93a5c953600c8732345aebfbcddf9935662774e18e747e55bd8dcbdcdf6f"
+    },
+    {
+      "path": "管理平台/test/contract.test.js",
+      "bytes": 9381,
+      "sha256": "4804d26adc7d37305ede1afc8f49eaed9a7e2be9ca6a0b7e6199446222705b69"
+    },
+    {
+      "path": "管理平台/test/db.test.js",
+      "bytes": 7650,
+      "sha256": "9ba3c82abd93c8b8ac9c3476debfd15623c613907327e6e7efcbe5737c94dd83"
+    },
+    {
+      "path": "管理平台/test/engine.test.js",
+      "bytes": 5037,
+      "sha256": "e608068b8979dd9047a0d29d9314a4138f2c3630c37323592d3b8d269dd502ba"
+    },
+    {
+      "path": "管理平台/test/llm.test.js",
+      "bytes": 7978,
+      "sha256": "54887fe449fc7571dea4b903a1eaf9532b1c4f07ba010e36690879d596d1e70d"
+    },
+    {
+      "path": "管理平台/test/providers.test.js",
+      "bytes": 3321,
+      "sha256": "64d21f7f2248c7dfb512c8abe87068d22a9ed37b335d5f36f78c57bb0e98cf12"
+    },
+    {
+      "path": "管理平台/test/research-search.test.js",
+      "bytes": 2923,
+      "sha256": "acb517289a04f8b4ac63afadd7a2b2b07e19479ebfbf23fbfec2f459a68a729d"
+    },
+    {
+      "path": "管理平台/test/secrets.test.js",
+      "bytes": 4944,
+      "sha256": "fcc37d1b28d2f42a34ae92924ee24ff684c9a6d088c19e298a2feb43b047b98a"
+    },
+    {
+      "path": "管理平台/test/server.test.js",
+      "bytes": 11233,
+      "sha256": "d10e3b80652cd89d31b1f7a43306bdde40e2ada19ea3fff0477a89d0ac7376e6"
+    },
+    {
+      "path": "管理平台/test/ui/ui-smoke.mjs",
+      "bytes": 12468,
+      "sha256": "fc2769b70624dd80ba0a2dbd319a38ff608616c16513becf2e163b7729df2298"
+    },
+    {
+      "path": "能力方向_A_Agent执行循环与工程能力.md",
+      "bytes": 418793,
+      "sha256": "b057c416669119632038e4ef1d205e2d8b80501f8eb734a22eee1eb27eb6db80"
+    },
+    {
+      "path": "能力方向_B_工具接入能力.md",
+      "bytes": 374885,
+      "sha256": "91e2c3b5ff927530a7f0e22b3accfb634f082aaa778d4f6e82033bdfcc1a1b05"
+    },
+    {
+      "path": "能力方向_C_模型服务能力.md",
+      "bytes": 253565,
+      "sha256": "919b7ce687ed6b1f4463409be804e03d70353606c69d116fcb70ef12b5aa40f1"
+    },
+    {
+      "path": "能力方向_D_RAG与知识能力.md",
+      "bytes": 515244,
+      "sha256": "c3d1d2685c2f0e7291b214d7a38bcee014066d314a0bf7c61f08862be93b7553"
+    },
+    {
+      "path": "能力方向_E_内容生成能力.md",
+      "bytes": 375882,
+      "sha256": "4fb6fef6e0d323d20023f2c890b9ba99bc6fb124e21b042678e713698ba5d9a0"
+    },
+    {
+      "path": "能力方向_F_应用形态能力.md",
+      "bytes": 671036,
+      "sha256": "4b14cff8326866c82e5536dcd813101447251b14faca8d46a2d4f74a5edddc4c"
+    },
+    {
+      "path": "能力方向_G_具身智能与科学计算.md",
+      "bytes": 199216,
+      "sha256": "9e592d1da3d9a6d4ba83d0cfe6f54e2666170fbf94439a810868c7ccbfa6bf2b"
+    },
+    {
+      "path": "能力方向_H_视觉基础能力.md",
+      "bytes": 100481,
+      "sha256": "99ba50b1feba571838b27fee86ae68afed38081736e3d72c44d1b0a052fd2a38"
+    },
+    {
+      "path": "能力方向_I_安全与合规能力.md",
+      "bytes": 99317,
+      "sha256": "d08c848002358dfc11edbc73e38fe1ec52c0181c3ba6d15d98a91543e0199d90"
+    },
+    {
+      "path": "能力方向_J_数据与训练基建.md",
+      "bytes": 159455,
+      "sha256": "4b5f3133d2f25eddace121ec809590b8ec6f2e1c1a258940d5d83e6fda38ebdd"
+    },
+    {
+      "path": "能力方向_K_学习与参考资源.md",
+      "bytes": 165986,
+      "sha256": "fb6899d0bdf9f162e821e34499415cf19daa652c5aef3ce4aa23217982697419"
+    },
+    {
+      "path": "能力方向_M_移动端能力.md",
+      "bytes": 174685,
+      "sha256": "004c9e2cd86e57f13e0d82738a60f09005af6f5f5a1bee1e66f5c94840f61e06"
+    }
+  ]
+}

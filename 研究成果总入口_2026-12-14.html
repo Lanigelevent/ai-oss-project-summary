@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究成果总入口 · AI开源项目汇总</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2230;--line:#30363d;--fg:#e6edf3;--muted:#9aa7b3;--kv:#a371f7;--ma:#39c5cf;--ag:#f0883e;--pa:#58a6ff;--warn:#d29922}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 20px 64px}
+header{padding:30px 28px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#161b22,#1b2130)}
+h1{margin:0 0 8px;font-size:27px}
+.sub{color:var(--muted);font-size:14px}
+.lede{margin-top:16px;padding:14px 16px;border-left:3px solid var(--pa);background:rgba(88,166,255,.08);border-radius:0 8px 8px 0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px;margin-top:20px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.kpi b{display:block;font-size:21px}.kpi span{font-size:11.5px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:20px 0 14px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0}
+.toolbar input{flex:1 1 280px;min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--fg);padding:9px 16px;font-size:14px;font-family:inherit;outline:none}
+.toolbar input:focus{border-color:var(--pa)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-family:inherit}
+nav button:hover{color:var(--fg)}nav button.on{color:#fff;border-color:transparent;background:var(--pa)}
+section{display:none;animation:fade .25s ease}section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.tagline{color:var(--muted);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--pa)}
+.card h3{margin:0 0 6px;font-size:16px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin:0 5px 4px 0}
+.badge.kv{color:#d2b8ff;border-color:rgba(163,113,247,.5)}.badge.ma{color:#a8e6ea;border-color:rgba(57,197,207,.5)}.badge.ag{color:#ffc79a;border-color:rgba(240,136,62,.5)}.badge.pa{color:#a5d6ff;border-color:rgba(88,166,255,.5)}
+.row{font-size:13.4px;margin:7px 0}
+.row b{display:inline-block;min-width:48px;color:var(--muted);font-weight:600;font-size:12px;vertical-align:top}
+.rel{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:#c9d1d9}
+.rel b{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 20px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-size:12px}
+tr:last-child td{border-bottom:none}
+.banner{padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;margin-bottom:18px}
+.banner.warn{border-left:3px solid var(--warn)}.banner.info{border-left:3px solid var(--ok,#3fb950)}
+h4{margin:22px 0 8px;font-size:16px}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:12.5px;color:#b9c5d1}
+code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#ffd9a8}
+ol,ul{padding-left:20px}li{margin:5px 0}
+.empty{display:none;padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:640px){.wrap{padding:16px 12px 48px}h1{font-size:21px}.card{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>研究成果总入口</h1>
+  <div class="sub">AI 开源项目汇总 · 第十八轮数据成果 + 补录 10 项 + 三批架构研究 + 桌面管理平台 ｜ 2026年12月14日</div>
+  <div class="lede">1902 条项目库 + 三专题 69 方案 + 十方向全景 + 可点击桌面 exe，统一去重分类、跨主题关系与选型总表。本文为唯一入口；v1/v2/全景三份专题报告作为分册保留。</div>
+  <div class="kpis">
+    <div class="kpi"><b>1902</b><span>项目库条目（+10 补录）</span></div>
+    <div class="kpi"><b>1901</b><span>映射总表行数</span></div>
+    <div class="kpi"><b>670</b><span>规格条目全绿</span></div>
+    <div class="kpi"><b>69</b><span>底层架构方案</span></div>
+    <div class="kpi"><b>10</b><span>全景相邻方向</span></div>
+    <div class="kpi"><b>13</b><span>统一主题域</span></div>
+    <div class="kpi"><b>49%</b><span>环境四字段实证</span></div>
+    <div class="kpi"><b>4/4</b><span>验收门禁全绿</span></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="q" type="text" placeholder="全局搜索：MLA / Letta / MCP / SWE-bench / 沙箱 / 投机解码…">
+  <nav>
+    <button class="on" data-t="home">总览</button>
+    <button data-t="base">数据基线</button>
+    <button data-t="tax">13 域</button>
+    <button data-t="kv">KV 五层</button>
+    <button data-t="ma">多 Agent</button>
+    <button data-t="ag">自主任务</button>
+    <button data-t="full">全景十方向</button>
+    <button data-t="rel">关系去重</button>
+    <button data-t="pick">选型总表</button>
+    <button data-t="risk">口径风险</button>
+    <button data-t="new">补录与桌面版</button>
+  </nav>
+</div>
+
+<section class="on" id="home">
+<h2>总览：成果全景与版本关系</h2>
+<div class="tagline">四批成果与当前权威入口</div>
+<div class="grid">
+<div class="card"><h3>A. 数据主库</h3><span class="badge pa">权威数据</span>
+<div class="row"><b>内容</b>第十八轮广搜入库（1276→1892，+616）+ 补录 10 项 → <b>1902 条</b>，映射总表 <b>1901</b> 行。</div>
+<div class="row"><b>时间</b>2026-12-13~14</div>
+<div class="row"><b>产物</b>12 份方向文档 + 总导航 + 按约束索引；7 份备份与改动前快照。</div>
+<div class="rel"><b>门禁</b>深审计 / 可重建 / 幂等 / 条目落位四项全绿，补录后复跑仍全绿。</div></div>
+<div class="card"><h3>B. 专题 v1</h3><span class="badge">历史分册</span>
+<div class="row"><b>内容</b>KV Cache / 多 Agent / 自主任务首轮，30 方案。</div>
+<div class="row"><b>状态</b>已被 v2 完全覆盖，仅作归档，不再单独引用。</div></div>
+<div class="card"><h3>C. 专题 v2</h3><span class="badge kv">权威分册</span>
+<div class="row"><b>内容</b>三专题扩充：<b>69 方案</b>、41 arXiv；KV 30 + 多 Agent 19 + 自主任务 20。</div>
+<div class="row"><b>产物</b>Markdown + 单文件 HTML（72 卡片、搜索、筛选、矩阵、时间线）。</div></div>
+<div class="card"><h3>D. 全景扩展</h3><span class="badge ma">权威分册</span>
+<div class="row"><b>内容</b>三方向之外 <b>10 个相邻方向</b>，每方向含定义/能力/场景/代表项目/关联差异。</div>
+<div class="row"><b>产物</b>Markdown + 单文件 HTML（30 卡片、12 Tab、关系矩阵）。</div></div>
+<div class="card"><h3>E. 总集成（本文）</h3><span class="badge ag">当前入口</span>
+<div class="row"><b>内容</b>统一 13 主题域、去重规则、跨主题关系、选型总表、来源总索引。</div>
+<div class="row"><b>原则</b>一项目只在一域详述，其余交叉引用；数字必带版本与来源方。</div></div>
+<div class="card"><h3>F. 补录成果</h3><span class="badge pa">2026-12-14 新增</span>
+<div class="row"><b>内容</b>三专题 18 项建议收敛：已在库 5、不入库 3、<b>实际新增 10</b>（CacheGen / SnapKV / H2O / streaming-llm / DeepSeek-V2 / KIVI / sarathi-serve / ringattention / Agentless / mini-SWE-agent）。</div>
+<div class="row"><b>流水线</b>复核 → README 取证 → 规格 670/670 → NEW11 626 → 全链路重建 → 四项门禁。</div>
+<div class="rel"><b>详细</b>见「补录与桌面版」Tab。</div></div>
+<div class="card"><h3>G. 桌面管理平台</h3><span class="badge pa">可点击 exe</span>
+<div class="row"><b>内容</b>把本地管理平台打包为 <b>105 MB 单文件便携 exe</b>，原生窗口 + 系统托盘 + 6 视图交互面板。</div>
+<div class="row"><b>数据</b>落在 <code>~/.ai-oss-console/</code>，与 exe 分离；关闭窗口隐藏托盘，定时任务继续运行。</div>
+<div class="rel"><b>产物</b><code>管理平台/dist/AI开源项目管理平台-便携版.exe</code> 与《使用说明.txt》。</div></div>
+</div>
+</section>
+
+<section id="base">
+<h2>数据基线</h2>
+<div class="tagline">第十八轮核心数字与验收门禁</div>
+<table><thead><tr><th>指标</th><th>上一轮</th><th>本轮</th></tr></thead><tbody>
+<tr><td>文档条目总数</td><td>1892</td><td><b>1902（+10 补录）</b></td></tr>
+<tr><td>映射总表行数</td><td>1891</td><td><b>1901</b></td></tr>
+<tr><td>规格条目</td><td>660</td><td><b>670（全绿）</b></td></tr>
+<tr><td>版本要求有实证</td><td>51%</td><td><b>69%</b></td></tr>
+<tr><td>系统平台有实证</td><td>63%</td><td><b>79%</b></td></tr>
+<tr><td>依赖项有实证</td><td>56%</td><td><b>70%</b></td></tr>
+<tr><td>部署要求有实证</td><td>63%</td><td><b>90%</b></td></tr>
+<tr><td>四字段全实证</td><td>40%</td><td><b>49%</b></td></tr>
+<tr><td>无代表项目能力码</td><td>0 / 104</td><td><b>0 / 104</b></td></tr>
+<tr><td>文件级取证</td><td>—</td><td>587 候选 / <b>582 成功</b></td></tr>
+</tbody></table>
+<h4>四项验收（补录后复跑，全部通过）</h4>
+<ol>
+<li><code>_deep_audit.py</code>：A/B/C/D/E 全 0（104/104 能力码有代表项目）</li>
+<li><code>_verify_rebuild.py</code>：从 11-20 备份重建，逐行完全一致 True（1901 行；新增行落入分节后先跑 <code>_resync_snapshot.py</code> 同步并入行基准）</li>
+<li><code>_verify_idempotent.py</code>：完整链路连跑两次，18 份产物 MD5 全不变</li>
+<li><code>_verify_w3.py</code>：1902 条、NEW11 626 条全部落位、结构问题 0</li>
+</ol>
+<div class="banner warn"><b>改动必走流水线</b>：检索 → verify → README/文件取证 → 研究包 → 规格 → 硬校验 → 生成 NEW11 → 应用 → 全链路重建 → 四项验收。<b>禁止直接编辑方向文档。</b></div>
+<div class="banner info"><b>两个已修根因</b>：① 改名后并入行快照不同步（改 <code>_append_specials.py</code> + <code>_resync_snapshot.py</code>）；② 专项源旧链接致跨表对账失败（改 <code>_render_specials.py</code> + 源文件同步）。</div>
+</section>
+
+<section id="tax">
+<h2>统一分类：13 个主题域</h2>
+<div class="tagline">把三专题 69 方案与全景 10 方向合并为互不重叠的域</div>
+<table><thead><tr><th>域</th><th>主题</th><th>来源</th><th>主归类内容</th></tr></thead><tbody>
+<tr><td>A</td><td>KV 模型结构</td><td>v2</td><td>MLA / GQA / YOCO / CLA / MLKV</td></tr>
+<tr><td>B</td><td>KV 位置与内核</td><td>v2</td><td>YaRN / FlashAttention / FlashDecoding / FlashInfer</td></tr>
+<tr><td>C</td><td>KV 调度</td><td>v2</td><td>Chunked Prefill / 投机解码</td></tr>
+<tr><td>D</td><td>KV 量化与驱逐</td><td>v2</td><td>KVQuant / KIVI / H2O / SnapKV / StreamingLLM</td></tr>
+<tr><td>E</td><td>KV 存储与分布式</td><td>v2</td><td>PagedAttention / RadixAttention / 前缀缓存 / DistServe / TRT-LLM / HiCache / LMCache / Mooncake / CacheGen / FlexGen / Ring</td></tr>
+<tr><td>F</td><td>多 Agent 协作</td><td>v2</td><td>角色流水线 / 对话事件 / 图状态机 / 任务委派 / 账本驱动</td></tr>
+<tr><td>G</td><td>自主任务系统</td><td>v2</td><td>Devin / SWE-agent / OpenHands / Agentless / mini-SWE-agent / Claude Code / Codex / Cline / Aider / OpenManus</td></tr>
+<tr><td>H</td><td>评测基准</td><td>v2</td><td>SWE-bench 系 / GAIA / WebArena / OSWorld / τ-bench / BFCL / AgentBench / METR</td></tr>
+<tr><td>I</td><td>Harness 与上下文</td><td>全景</td><td>Harness 运行时 / Context Engineering</td></tr>
+<tr><td>J</td><td>记忆与协议</td><td>全景</td><td>Letta / Mem0 / Graphiti / Cognee；MCP / A2A / AG-UI / ACP / Tool Search / Gateway</td></tr>
+<tr><td>K</td><td>能力与治理</td><td>全景</td><td>Skills / Plugin / Rules；安全权限 OPA·Cedar；审计</td></tr>
+<tr><td>L</td><td>执行与运维</td><td>全景</td><td>沙箱工作区 / 可观测评测 / AgentOps 持久执行</td></tr>
+<tr><td>M</td><td>界面与动作</td><td>全景</td><td>GUI / Computer-use / 移动 / 语音 / 多模态</td></tr>
+</tbody></table>
+<div class="banner"><b>去重六规则</b>：① 一项目只在一域详述；② Letta→J；③ MAF→I；④ LangGraph checkpointer→L、编排→F；⑤ WebArena/OSWorld→H；⑥ MCP/A2A/AG-UI/ACP→J，其余域只交叉引用。</div>
+</section>
+
+<section id="kv">
+<h2>KV Cache：六层技术栈（域 A–E，30 方案）</h2>
+<div class="tagline">各层正交可叠加；能改模型就改模型，不能改就逐层叠加</div>
+<pre>模型结构(MLA/GQA/YOCO/CLA) → 位置编码(YaRN/NTK)
+  → 内核调度(Flash/Chunked Prefill/投机解码) → 量化驱逐(KIVI/KVQuant/H2O/SnapKV/StreamingLLM)
+  → 存储分层(PagedAttention/TRT-LLM/HiCache/LMCache/Mooncake/CacheGen)
+  → 分布式长序列(Ring/Striped Attention)</pre>
+<div class="grid">
+<div class="card"><h3>模型结构（域 A）</h3><span class="badge kv">MLA</span><span class="badge kv">GQA</span>
+<div class="row"><b>MLA</b>KV −93.3%、吞吐 5.76×、训练省 42.5%；需预训练期决定。TransMLA 可把 GQA 转 MLA（−68.75% 仅掉 1.65%）。</div>
+<div class="row"><b>GQA uptraining</b>组均值池化 + 5% 预训练算力；Llama 3.1 8B 32→8 组 KV 4×。</div>
+<div class="row"><b>YOCO</b>65B KV −80×、1M prefill 71.8×（需重训）。<b>CLA</b>跨层共享再省 2×，但不降解码带宽。</div>
+<div class="rel"><b>坑</b>Dynamic RoPE scaling 必须缓存 pre-RoPE KV，否则位置错乱。</div></div>
+<div class="card"><h3>内核与调度（域 B/C）</h3><span class="badge kv">Flash</span><span class="badge kv">投机解码</span>
+<div class="row"><b>FlashDecoding</b>解码期 split-KV + LSE 归约；512→64k 解码最高 8×。</div>
+<div class="row"><b>Chunked Prefill</b>stall-free batching：容量 2.6–5.6×，TBT P99 0.68→0.14s；chunk 过小重复读 KV 反降效。</div>
+<div class="row"><b>投机解码</b>分布无损 2–3×；EAGLE-3 上 <b>91.6–96.3% 验证 KV 被丢弃</b>，需 scratch buffer 回滚；草稿额外 KV 易 OOM；量化破坏接受率。</div></div>
+<div class="card"><h3>量化与驱逐（域 D）</h3><span class="badge kv">KIVI</span><span class="badge kv">SnapKV</span>
+<div class="row"><b>KIVI</b>Key 按 channel、Value 按 token 的 2-bit；内存 −2.6×、吞吐 2.35–3.47×。</div>
+<div class="row"><b>SnapKV</b>尾部观察窗口投票 + max-pool；16K 输入生成 3.6×、内存 8.2×；不加速 prefill。</div>
+<div class="row"><b>StreamingLLM</b>4 sink + 最近 N；4M token 稳定、快 22.2×；<b>无长期记忆</b>。<b>H2O</b> heavy hitter 驱逐 20% 预算近全缓存。</div>
+<div class="rel"><b>共性风险</b>收益高度依赖模型与任务，必须单变量 A/B；「装得下」≠「用得好」。</div></div>
+<div class="card"><h3>存储与分布式（域 E）</h3><span class="badge kv">Mooncake</span><span class="badge kv">PagedAttention</span>
+<div class="row"><b>PagedAttention</b>请求速率 1.7–2.7×；<b>RadixAttention</b>吞吐 6.4×；<b>vLLM 前缀缓存</b> V1 即使 0% 命中也几乎无退化。</div>
+<div class="row"><b>DistServe</b>v1 4.48×/10.2×、v3 7.4×/12.6×；<b>官方明确不提高总吞吐</b>。</div>
+<div class="row"><b>LMCache</b>吞吐 15×；<b>Mooncake</b> FAST 正式版容量 +59%~498%；<b>CacheGen</b>体积 −3.7~4.3×、TTFT 3.1–4.7×。</div>
+<div class="row"><b>FlexGen</b>单 T4 跑 OPT-175B 吞吐 >40×（4-bit 约 100×），仅离线。<b>Ring Attention</b> TPUv4-1024 达 10M 上下文。</div></div>
+</div>
+</section>
+
+<section id="ma">
+<h2>多 Agent 协作（域 F，19 框架）</h2>
+<div class="tagline">本质分歧：谁决定下一步、状态落在哪</div>
+<div class="grid">
+<div class="card"><h3>五种架构族</h3><span class="badge ma">MetaGPT</span><span class="badge ma">LangGraph</span>
+<div class="row"><b>角色流水线</b>MetaGPT（SOP，HumanEval 85.9%）/ ChatDev（Chat Chain，409.84 秒/0.2967 美元）。</div>
+<div class="row"><b>对话事件</b>AutoGen（<b>2026-11 归档</b>）/ AgentScope（actor 分布式）/ CAMEL（角色扮演与数据生成）。</div>
+<div class="row"><b>图状态机</b>LangGraph（Pregel superstep、checkpoint、interrupt）。<b>任务委派</b>CrewAI / OpenAI Agents SDK。</div>
+<div class="row"><b>账本驱动</b>Magentic-One（双 Ledger、停滞重规划；GAIA 38%）。</div></div>
+<div class="card"><h3>全景补充框架（见域 I/J/K）</h3>
+<div class="row"><b>MAF</b>AutoGen+SK 官方继任，类型化数据流取代消息广播（域 I）。</div>
+<div class="row"><b>Letta</b>状态化运行时，记忆即产品（域 J）。</div>
+<div class="row"><b>smolagents / Agno / PydanticAI / Deep Agents / Mastra / Dify</b>见域 I/K，不在此重复。</div>
+<div class="rel"><b>选型</b>严格可控→LangGraph；角色团队→CrewAI；企业图式→MAF；最小抽象→smolagents；低代码→Dify（Flowise 已 EOL）。</div></div>
+</div>
+</section>
+
+<section id="ag">
+<h2>自主任务与评测（域 G/H，20 项）</h2>
+<div class="tagline">可靠性是系统属性，不是模型属性</div>
+<div class="grid">
+<div class="card"><h3>harness engineering 六要素</h3><span class="badge ag">可靠性</span>
+<div class="row">① 记忆/检查点 ② 沙箱权限（每任务隔离、默认断网）③ 确定性自验证（外部检查挂 Stop hook）④ 上下文压缩与子代理隔离 ⑤ 预算/回滚/反思/人工接管 ⑥ 可观测证据链。</div>
+<div class="row"><b>失败真因</b>误差复合、目标漂移、过早宣告成功、上下文膨胀、副作用越权。</div>
+<div class="row"><b>代表</b>Devin（SWE-bench 13.86%，评测严谨）；Claude Code（七种 steer、checkpoint、5 层子代理）；Codex（云端隔离）；Cline（shadow Git 三种恢复）；Aider（repo map，但是结对非无人值守）。</div></div>
+<div class="card"><h3>「简单派」回归</h3><span class="badge ag">Agentless</span><span class="badge ag">mini-SWE-agent</span>
+<div class="row"><b>Agentless</b>固定三阶段 localization→repair→validation；Lite 40.7% / Verified 50.8%（Claude 3.5 Sonnet）；不探索不回溯。</div>
+<div class="row"><b>mini-SWE-agent</b>约 100 行、无状态 shell、历史线性；官方统一 harness：Claude 4.5 Opus 76.8%（$0.75）、Gemini 3 Flash 75.8%（$0.36）。</div>
+<div class="row"><b>训练环境</b>SWE-Gym（2438 真实任务，+14%）；SWE-smith（50k+ 合成实例，40.2% pass@1）。</div></div>
+<div class="card"><h3>评测换轨（域 H）</h3><span class="badge ag">METR</span>
+<div class="row"><b>停报</b>OpenAI 停报 SWE-bench Verified（≥59.4% 测试缺陷 + 污染），Pro 约 30% 缺陷。</div>
+<div class="row"><b>读榜三原则</b>① 看是否审计 harness + 公开轨迹 + 成本步数；② 同模型换脚手架可差 10–20 分；③ 自建私有集。</div>
+<div class="row"><b>METR</b>50% time horizon：原论文约每 7 个月翻倍，2026-11 更新约 3.6 个月；置信区间宽、限可自动评分领域。</div></div>
+</div>
+</section>
+
+<section id="full">
+<h2>全景十方向（域 I–M）</h2>
+<div class="tagline">三方向之外的相邻方向，与主归类标注</div>
+<div class="grid">
+<div class="card"><h3>I-① Harness 运行时</h3><span class="badge pa">域 I</span>
+<div class="row"><b>定义</b>模型之外所有代码/配置/执行逻辑；模型提出、harness 处置。九组件控制链、成熟度 L0–L5、可信控制面外置。</div>
+<div class="row"><b>代表</b>Claude Agent SDK、Deep Agents、MAF HarnessAgent、Harness²。</div>
+<div class="row"><b>关键</b>仅换 harness 使 GPT-4 SWE-bench Lite 2.7%→28.3%。</div>
+<div class="rel"><b>差异</b>执行基底；编排是其内组件。</div></div>
+<div class="card"><h3>I-② 上下文工程</h3><span class="badge pa">域 I</span>
+<div class="row">策展最优 token 集合：reduce/clear、compaction、offload、progressive、子代理隔离、prompt caching。Context Rot 是斜坡非悬崖。</div>
+<div class="row"><b>实测</b>compaction 只省约 10% 成本，入口先落盘省到约 1/5；token 用量解释 80% 多 Agent 性能差异。</div>
+<div class="rel"><b>差异</b>与 KV 互补但不同层；长程自主的前提。</div></div>
+<div class="card"><h3>J-③ 长时记忆</h3><span class="badge pa">域 J</span>
+<div class="row">CoALA 四类（工作/情景/语义/程序）+ 七问题 + 四种写入权。Letta 自编辑 / Mem0 替你写 / Graphiti 时序图 / Cognee 本体。</div>
+<div class="row"><b class="con">警告</b>同配置 26h 后 92.73%→90.52%（Δ−2.21）超过前三名差距；「直接贴对话」常赢；LoCoMo 6.4% 答案键错误。</div>
+<div class="rel"><b>差异</b>经检索进入上下文；共享块是多 Agent 协调原语。</div></div>
+<div class="card"><h3>J-④ 协议</h3><span class="badge pa">域 J</span>
+<div class="row"><b>MCP</b>2026-07-28 无状态化 + W3C Trace Context；<b>A2A</b> v1.0.1、Task 8 状态；<b>AG-UI</b> 1.0 共 31 事件；<b>ACP</b>（Zed）仿 LSP。</div>
+<div class="row"><b>Tool Search</b><code>defer_loading</code> 减 85%+；Gateway 执行每次调用，Registry 只记批准了什么。</div>
+<div class="row"><b class="con">坑</b>ACP 有 5 个同名规范；11 个 MCP registry 中 9 个未审核接受恶意提交。</div></div>
+<div class="card"><h3>K-⑤ Skills / ⑥ 安全治理</h3><span class="badge pa">域 K</span>
+<div class="row"><b>Skills</b>SKILL.md + 三层渐进披露，description 是路由器；注册表不审核内容，scripts/ 以用户权限运行。</div>
+<div class="row"><b>安全</b>OWASP ASI01–10；allow→ask→deny 顺序固定；<b>guardrails 是好检测器但不是好裁决者，OPA/Cedar 才有最终裁决权</b>；审计须不可变可溯源。</div></div>
+<div class="card"><h3>L-⑦ 沙箱 / ⑧ 可观测 / ⑨ 持久执行</h3><span class="badge pa">域 L</span>
+<div class="row"><b>沙箱</b>四层隔离（容器/gVisor/微VM/WASM），凭据经代理注入；E2B/Daytona/LangSmith Sandboxes；<b>沙箱是安全边界不是 prompt</b>。</div>
+<div class="row"><b>可观测</b>OTel GenAI semconv（仍 Development）+ 轨迹评测 + agent 专属指标；Langfuse/Phoenix/LangSmith。</div>
+<div class="row"><b>持久执行</b>Temporal/Restate/DBOS；步骤日志确定性重放、fork/rewind；让循环活过部署。</div></div>
+<div class="card"><h3>M-⑩ GUI / 多模态</h3><span class="badge pa">域 M</span>
+<div class="row">browser-use、三家 computer-use（模型不跑桌面）、UI-TARS、Mobile-Agent、语音栈 Pipecat/LiveKit/Vapi。</div>
+<div class="row"><b>升级顺序</b>搜索 → API → 浏览器 → 完整 computer use（最通用也最慢）。</div>
+<div class="row"><b class="con">短板</b>OSWorld 2.0（长程多应用）把静态接近饱和的分数打了回去。</div></div>
+</div>
+</section>
+
+<section id="rel">
+<h2>跨主题关系与去重</h2>
+<div class="tagline">四层关系图与去重执行清单</div>
+<pre>[用户/界面 M] ── 协议 J ── [能力封装 K] ── 安全治理 K(横切)
+                      │
+[Harness I] ←→ [上下文 I] ←→ [记忆 J]
+      │              │              │
+      └──── 沙箱 L ───┴──── 可观测 L ─┘
+                      ↑
+            持久执行 L（横切）</pre>
+<h4>与三专题的接口</h4>
+<ul>
+<li><b>KV（A–E）</b>只在长会话/视觉上下文/语音延迟场景下与 I/M 发生成本关联；不改变 agent 能做什么。</li>
+<li><b>多 Agent（F）</b>与 I 是包含关系，与 J 是跨边界互操作，与 K 是信任链失效面，与 L 是可靠性下层。</li>
+<li><b>自主任务（G/H）</b>与所有相邻方向相关：harness 定上界、上下文/记忆定长程、沙箱定边界、可观测定成功、持久执行定存活、GUI 定动作通道。</li>
+</ul>
+<h4>去重执行清单</h4>
+<ol>
+<li>新增项目先查 <code>_projects_dump.json</code> 与 13 域表，确认主归类。</li>
+<li>同一项目跨主题只写一次详述，其余用「见域 X」交叉引用。</li>
+<li>报告之间不复制整段；分册只写本域独有的深度内容。</li>
+<li>数字引用必须带版本与来源方（DistServe v1/v3、Mooncake FAST 版、AutoGen 归档状态）。</li>
+</ol>
+</section>
+
+<section id="pick">
+<h2>选型总表（13 域合并）</h2>
+<div class="tagline">想解决什么 → 去哪个域 → 首选 → 关键约束</div>
+<table><thead><tr><th>想解决什么</th><th>域</th><th>首选</th><th>关键约束</th></tr></thead><tbody>
+<tr><td>从头训练长上下文模型</td><td>A</td><td>MLA / YOCO / CLA + GQA</td><td>预训练期决定架构</td></tr>
+<tr><td>改造既有 MHA 模型</td><td>A</td><td>GQA uptraining / TransMLA</td><td>5% 算力，小损质量</td></tr>
+<tr><td>通用在线 serving</td><td>E</td><td>PagedAttention + 前缀缓存 + Chunked Prefill</td><td>FlashInfer 作 kernel 底座</td></tr>
+<tr><td>TTFT/TPOT 双 SLO 严格</td><td>E</td><td>PD 分离 + LMCache / HiCache</td><td>不提总吞吐</td></tr>
+<tr><td>显存不足</td><td>D</td><td>KIVI / KVQuant + H2O / SnapKV</td><td>必须单变量 A/B</td></tr>
+<tr><td>集群前缀复用</td><td>E</td><td>HiCache L3 / Mooncake + CacheGen</td><td>RDMA / 网络后端</td></tr>
+<tr><td>百万级长序列</td><td>B/E</td><td>YaRN + Ring Attention + YOCO</td><td>序列并行集群</td></tr>
+<tr><td>离线批量超大模型</td><td>E</td><td>FlexGen + 4-bit</td><td>延迟换吞吐</td></tr>
+<tr><td>严格可控多 Agent</td><td>F</td><td>LangGraph / MAF</td><td>学习曲线</td></tr>
+<tr><td>快速角色团队</td><td>F</td><td>CrewAI</td><td>handoff 靠提示</td></tr>
+<tr><td>跨会话画像</td><td>J</td><td>Letta / Mem0 / Graphiti</td><td>记忆腐化、基准漂移</td></tr>
+<tr><td>接工具 / 跨厂商 / 进 IDE</td><td>J</td><td>MCP / A2A / AG-UI / ACP</td><td>版本快变、ACP 歧义</td></tr>
+<tr><td>工具太多占上下文</td><td>J</td><td>Tool Search + Code Execution with MCP</td><td>不兼容 cache_control</td></tr>
+<tr><td>流程知识跨工具复用</td><td>K</td><td>SKILL.md + progressive disclosure</td><td>审 scripts/ 再装</td></tr>
+<tr><td>每次调用前确定性把关</td><td>K</td><td>allow/ask/deny + OPA/Cedar + gateway</td><td>guardrails 不作裁决者</td></tr>
+<tr><td>运行不可信代码</td><td>L</td><td>E2B / Daytona / gVisor / WASM</td><td>沙箱重启不保留 KV</td></tr>
+<tr><td>长程编码（可控）</td><td>G</td><td>Claude Code / Cline / Codex</td><td>checkpoint + 沙箱 + Stop hook</td></tr>
+<tr><td>公平基线 / 研究起点</td><td>G</td><td>mini-SWE-agent / Agentless</td><td>约 100 行 / 不探索</td></tr>
+<tr><td>搞不清为何错了</td><td>L/H</td><td>Langfuse / Phoenix + OTel + 轨迹评测</td><td>semconv 仍 Development</td></tr>
+<tr><td>任务跑得比部署周期长</td><td>L</td><td>Temporal / Restate / DBOS</td><td>许可需法务核对</td></tr>
+<tr><td>没有 API 只能操作界面</td><td>M</td><td>browser-use / computer-use / mobile / voice</td><td>OSWorld 2.0 长程仍短板</td></tr>
+<tr><td>判断模型/脚手架好坏</td><td>H</td><td>自建集 + Terminal-Bench + METR</td><td>榜单分数非能力真值</td></tr>
+</tbody></table>
+</section>
+
+<section id="risk">
+<h2>版本口径与风险提示</h2>
+<div class="tagline">引用前必须核对的八类问题</div>
+<ol>
+<li><b>数字版本差异</b>：DistServe v1（4.48×/10.2×）与 v3（7.4×/12.6×）；Mooncake 以 FAST 2025 正式版（59%–498%）为准；vLLM 前缀缓存 V0 默认关、V1 默认开。</li>
+<li><b>项目状态</b>：AutoGen 已归档（→ MAF / AG2 不同项目）；Swarm 归档仅教学；Flowise 2026-08 EOL；SK 维护中荐 AF；AutoGPT Classic 不支持、Platform 为 PolyForm Shield。</li>
+<li><b>协议版本</b>：MCP 最新基线 2026-07-28（无状态化），下一版 2027-03-30；A2A v1.0.1；AG-UI 1.0；ACP 有 5 个同名规范（当前指 Zed）。</li>
+<li><b>OTel GenAI semconv 仍 Development</b>，属性名跨版本变过——钉 instrumentation 版本。</li>
+<li><b>评测污染</b>：SWE-bench Verified 停报、Pro 约 30% 缺陷；记忆基准漂移超过系统差距；榜单非能力真值。</li>
+<li><b>供应链</b>：Skill 注册表不审核，scripts/ 以用户权限运行；11 个 MCP registry 中 9 个未审核接受恶意提交。</li>
+<li><b>精度与安全</b>：KV 压缩须单变量 A/B；生产把确定性验证、deny 规则、OS 沙箱、预算时限作为硬配置。</li>
+<li><b>许可</b>：DBOS/Restate/Temporal 许可与运维足迹不同需法务核对；Dify Apache 2.0 附竞争云服务限制；Devin/Manus/Amp 闭源。</li>
+</ol>
+<div class="banner info"><b>来源总索引</b>见配套 Markdown <code>归档/研究成果总集成_2026-12-14.md</code> 第 9 节：KV 25 篇 arXiv、多 Agent/自主任务 20+ 篇、全景三批官方文档与标准链接。<br><b>分册</b>：专题 v2（69 方案）、全景扩展（10 方向）的同名 HTML 与 Markdown 均已保留，可按需深入。</div>
+</section>
+
+<section id="new">
+<h2>补录成果与桌面管理平台（2026-12-14 当日新增）</h2>
+<div class="tagline">研究建议落地为主库条目，并把管理平台打包为可点击 exe</div>
+<div class="grid">
+<div class="card"><h3>补录 10 项：清单收敛</h3><span class="badge pa">已入库</span>
+<div class="row"><b>来源</b>三专题研究 v1（6 项）+ v2（12 项）共 <b>18 项建议</b>；逐项核对 canonical 名与在库状态后分流。</div>
+<div class="row"><b>已在库 5</b>letta、agent-framework、smolagents、agno、pydantic-ai——不重复收录。</div>
+<div class="row"><b>不入库 3</b>Devin（闭源，原报告注明作选型参考）；Magentic-One（独立仓 404，已并入 <code>microsoft/autogen</code>）；FlexGen（改名 FlexLLMGen 后已归档，按流水线归档闸不新增）。</div>
+<div class="rel"><b>实际新增 10</b>CacheGen · SnapKV · H2O · streaming-llm · DeepSeek-V2 · KIVI · sarathi-serve · ringattention · Agentless · mini-SWE-agent。</div></div>
+
+<div class="card"><h3>补录 10 项：质量门禁</h3><span class="badge pa">全绿</span>
+<div class="row"><b>取证</b>批量复核 12 仓（search 命中 9、core 兜底 3，命中 2 处改名）；README <b>10/10</b> 取到。</div>
+<div class="row"><b>研究</b><code>pack_supp_01</code> + <code>spec_supp_01</code>；硬校验 <b>670/670 通过</b>，evidence 全部在 README 原文逐字命中。</div>
+<div class="row"><b>落位</b>NEW11 616 → <b>626</b>；映射总表 1891 → 1901；条目 1892 → <b>1902</b>。</div>
+<div class="row"><b>根因修复</b>8 个新仓落入「五、模型 / 推理 / 量化」分节使并入行快照基准滞后，可重建验收一度报 10 行偏移；执行 <code>_resync_snapshot.py</code> 恢复 True，未绕过门禁。</div>
+<div class="rel"><b>留档</b><code>归档/_快照_补录前_2026-12-14/</code> · <code>归档/_归档说明.md</code> 第 25 节。</div></div>
+
+<div class="card"><h3>桌面管理平台：交互面板</h3><span class="badge ag">6 视图</span>
+<div class="row"><b>视图</b>总览 / 模型配置 / 数据源 / 定时任务 / 执行日志 / 成果库；深色主题、响应式卡片与表格、模态框、日志抽屉。</div>
+<div class="row"><b>交互</b>系统托盘（关闭窗口隐藏后台、双击唤回、右键菜单）、数字键 1–6 切视图、Esc 关弹窗、数据目录按钮、本地目录可视化选择、任务完成提示。</div>
+<div class="row"><b>稳定性</b>单实例锁、外部链接交系统浏览器、配置损坏自动备份重建；随机端口不与 3000 冲突。</div>
+<div class="rel"><b>数据</b>密钥仅存本地；配置与成果落在 <code>~/.ai-oss-console/</code>，与 exe 分离，升级替换 exe 不丢数据。</div></div>
+
+<div class="card"><h3>桌面管理平台：一键运行</h3><span class="badge ag">105 MB exe</span>
+<div class="row"><b>产物</b><code>管理平台/dist/AI开源项目管理平台-便携版.exe</code>（单文件）+《使用说明.txt》。</div>
+<div class="row"><b>启动</b>双击即用，无需安装、无需 Node；首次启动解压到临时目录约数秒。</div>
+<div class="row"><b>验收</b>实机启动确认原生窗口 + 内嵌服务健康 + 桌面 UI 加载；创建数据源写入用户目录验证持久化通过（验证数据已清理）。</div>
+<div class="row"><b>构建要点</b>宿主注入 <code>ELECTRON_RUN_AS_NODE=1</code> 须移除；签名资源从国内镜像预置缓存后离线构建。</div>
+<div class="rel"><b>备份</b>改造前代码存于 <code>管理平台/_backup_before_desktop/</code>。</div></div>
+</div>
+</section>
+
+<div class="empty" id="empty">没有匹配的内容，试试其他关键词。</div>
+<footer>本文为唯一权威入口；v1/v2/全景三份专题报告作为分册保留。数据基线已同步至补录后口径（1902 / 1901 / 670 / 626）；桌面管理平台产物位于 <code>管理平台/dist/</code>。所有性能数字均为来源方在特定条件下的报告值，不可直接横向比较。更新日期：2026年12月14日。</footer>
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('nav button'),secs=document.querySelectorAll('section'),q=document.getElementById('q'),emp=document.getElementById('empty');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.toggle('on',x===b)});
+    secs.forEach(function(s){s.classList.toggle('on',s.id===b.getAttribute('data-t'))});
+    window.scrollTo({top:0,behavior:'smooth'});
+  })});
+  function apply(){
+    var term=(q.value||'').toLowerCase().trim(),hits=0;
+    secs.forEach(function(s){
+      if(s.id==='home'){return}
+      var cards=s.querySelectorAll('.card'),vis=0;
+      cards.forEach(function(c){var hit=!term||c.textContent.toLowerCase().indexOf(term)>=0;c.style.display=hit?'':'none';if(hit)vis++});
+      var plain=!term||s.textContent.toLowerCase().indexOf(term)>=0;
+      var show=(vis>0||plain);s.style.display=show?'':'none';if(show&&term)hits++;
+    });
+    emp.style.display=(term&&hits===0)?'block':'none';
+  }
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>

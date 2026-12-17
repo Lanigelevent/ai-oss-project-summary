@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 开源项目 · 管理平台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- 内联 SVG 图标库：零外部资源，统一线性图标风格 -->
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="2"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="2"/><rect x="3" y="15.5" width="7.5" height="5.5" rx="2"/></symbol>
+  <symbol id="i-results" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-research" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 13.3 7.4 4.4M15.7 6.3 8.3 10.7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.6" cy="6" r="1"/><circle cx="3.6" cy="12" r="1"/><circle cx="3.6" cy="18" r="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 19h16"/></symbol>
+  <symbol id="i-rerun" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="4" rx="1.2"/><rect x="2.5" y="16" width="6" height="4" rx="1.2"/><rect x="15.5" y="16" width="6" height="4" rx="1.2"/><path d="M12 7v4M5.5 16v-2.5a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1V16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5m0 0 4 4m-4-4L8 9M4 19h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 3v6h7V3M8 21v-7h8v7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+</svg>
+
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg><use href="#i-sparkles"/></svg></div>
+      <div class="brand-text"><strong>开源项目管理台</strong><span>Collection &amp; Curation Console</span></div>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <div class="nav-group">工作区</div>
+      <button type="button" class="nav-item active" data-view="overview" title="总览 (1)"><span class="ico"><svg><use href="#i-overview"/></svg></span><span class="lbl">总览</span><span class="badge" id="navRunBadge" hidden></span></button>
+      <button type="button" class="nav-item" data-view="results" title="成果库 (2)"><span class="ico"><svg><use href="#i-results"/></svg></span><span class="lbl">成果库</span></button>
+      <button type="button" class="nav-item" data-view="research" title="研究成果 (3)"><span class="ico"><svg><use href="#i-research"/></svg></span><span class="lbl">研究成果</span></button>
+      <div class="nav-group">资源配置</div>
+      <button type="button" class="nav-item" data-view="config" title="模型配置 (4)"><span class="ico"><svg><use href="#i-settings"/></svg></span><span class="lbl">模型配置</span></button>
+      <button type="button" class="nav-item" data-view="sources" title="数据源 (5)"><span class="ico"><svg><use href="#i-database"/></svg></span><span class="lbl">数据源</span></button>
+      <div class="nav-group">自动化</div>
+      <button type="button" class="nav-item" data-view="tasks" title="定时任务 (6)"><span class="ico"><svg><use href="#i-clock"/></svg></span><span class="lbl">定时任务</span></button>
+      <button type="button" class="nav-item" data-view="logs" title="执行日志 (7)"><span class="ico"><svg><use href="#i-list"/></svg></span><span class="lbl">执行日志</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="health" id="healthBox"><span class="dot"></span><span id="healthText">连接中…</span></div>
+      <div class="foot-sub" id="footHost">localhost · <span id="footTime">--:--</span></div>
+      <div class="foot-keys"><span><kbd>1</kbd>–<kbd>7</kbd> 视图</span><span><kbd>Esc</kbd> 关闭</span><span><kbd>Ctrl K</kbd> 搜索</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn side-toggle" id="btnToggleSidebar" title="折叠 / 展开侧边栏"><svg><use href="#i-menu"/></svg></button>
+        <div class="top-title"><h1 id="viewTitle">总览</h1><p id="viewSub">平台运行状态与成果概览</p></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost search-trigger" id="btnSearch" title="全局搜索（Ctrl+K）" aria-label="打开全局搜索"><svg><use href="#i-search"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+        <button class="btn ghost desktop-only" id="btnDataDir" hidden><svg><use href="#i-folder"/></svg><span>数据目录</span></button>
+        <button class="btn ghost icon-text" id="btnTheme" title="切换深浅色主题" aria-label="切换深浅色主题"><svg><use href="#i-moon"/></svg><span>主题</span></button>
+        <button class="btn ghost icon-text" id="btnRefresh" title="刷新当前视图"><svg><use href="#i-refresh"/></svg><span>刷新</span></button>
+        <button class="btn primary" id="btnQuickTask"><svg><use href="#i-plus"/></svg><span>新建任务</span></button>
+      </div>
+    </header>
+
+    <div id="viewContainer" class="view-container">
+      <!-- 总览 -->
+      <section class="view active" data-view="overview">
+        <div class="pulse-banner" id="pulseBanner">
+          <div class="pulse-copy">
+            <div class="pulse-eyebrow"><span class="pulse-dot"></span><span id="pulseLabel">WORKSPACE PULSE</span></div>
+            <h2 id="pulseTitle">正在读取工作区状态…</h2>
+            <p id="pulseText">汇总数据源、任务与归档成果的最新状态。</p>
+          </div>
+          <button type="button" class="btn primary pulse-action" id="pulseAction"><span id="pulseActionText">查看建议</span><svg><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="grid-2 overview-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h3><svg class="h-ico"><use href="#i-chart"/></svg>成果分类分布</h3>
+              <div class="head-tools"><span class="muted" id="catDistMeta">按归档类别统计</span><button type="button" class="btn tiny ghost" id="ovViewResults">全部成果<svg><use href="#i-arrow-right"/></svg></button></div>
+            </div>
+            <div id="catChart" class="chart-bars"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3><svg class="h-ico"><use href="#i-activity"/></svg>近期执行</h3>
+              <div class="head-tools"><span class="muted">最近 6 次</span><button type="button" class="btn tiny ghost" id="ovViewLogs">全部日志<svg><use href="#i-arrow-right"/></svg></button></div>
+            </div>
+            <div id="recentLogs" class="mini-list"></div>
+          </div>
+        </div>
+        <div class="panel" id="quickPanel">
+          <div class="panel-head"><h3><svg class="h-ico"><use href="#i-zap"/></svg><span id="quickTitle">下一步</span></h3><span class="muted" id="quickSub">按当前状态给出可执行建议</span></div>
+          <div class="steps" id="quickSteps"></div>
+        </div>
+      </section>
+
+      <!-- 模型配置 -->
+      <section class="view" data-view="config">
+        <div class="cfg-wrap">
+          <div class="panel cfg-panel">
+            <div class="cfg-head">
+              <div>
+                <h3><svg class="h-ico"><use href="#i-cpu"/></svg>模型接入</h3>
+                <p class="muted">选择服务商，填写 API Key 与模型即可启用；其余参数已按推荐值预设</p>
+              </div>
+              <div class="cfg-head-right">
+                <span class="tag" id="cfgEnabledTag">未启用归纳</span>
+                <span class="muted" id="cfgUpdated"></span>
+              </div>
+            </div>
+
+            <form id="cfgForm" class="cfg-form" autocomplete="off" novalidate>
+              <!-- 1. 服务商与 API 入口 -->
+              <div class="cfg-block">
+                <div class="cfg-label"><label for="providerPickBtn">服务商与入口</label><span class="muted" id="providerCountHint"></span></div>
+                <div class="picker" id="providerPicker">
+                  <button type="button" class="picker-btn" id="providerPickBtn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="p-logo" id="providerPickLogo" style="--pc:#5b9dff">AI</span>
+                    <span class="picker-main">
+                      <span class="picker-title" id="providerPickName">选择服务商</span>
+                      <span class="picker-sub" id="providerPickSub">内置国内外常用厂商与聚合平台</span>
+                    </span>
+                    <span class="picker-side" id="providerPickSide"></span>
+                    <svg class="picker-caret"><use href="#i-chevron"/></svg>
+                  </button>
+                  <div class="picker-pop" id="providerPop" hidden>
+                    <div class="pop-head">
+                      <div class="search-wrap wide"><svg><use href="#i-search"/></svg><input id="providerSearch" placeholder="搜索服务商 / 别名 / 入口" aria-label="搜索服务商或入口" autocomplete="off" spellcheck="false"></div>
+                    </div>
+                    <div class="filter-bar compact" id="providerFilters" role="group" aria-label="服务商分类"></div>
+                    <div class="picker-list" id="providerGrid" role="listbox" aria-label="服务商列表"></div>
+                  </div>
+                </div>
+                <div class="entry-seg" id="entrySeg" role="group" aria-label="API 入口" hidden></div>
+                <div class="cfg-note" id="entryNote" role="note" hidden></div>
+              </div>
+
+              <!-- 2. 密钥与接口地址 -->
+              <div class="cfg-block">
+                <div class="cfg-grid-2">
+                  <div class="field">
+                    <div class="field-head"><label for="cfgApiKey">API Key <span class="req">*</span></label><a class="field-link" id="entryDocsLink" target="_blank" rel="noopener" hidden>获取密钥 ↗</a></div>
+                    <div class="input-with-btn">
+                      <input id="cfgApiKey" name="apiKey" type="password" placeholder="粘贴该入口对应的 API Key" autocomplete="new-password">
+                      <button type="button" class="btn tiny ghost" id="btnEye">显示</button>
+                    </div>
+                    <div class="field-hint" id="keyHint"></div>
+                  </div>
+                  <div class="field">
+                    <div class="field-head"><label for="cfgBaseUrl">接口地址</label></div>
+                    <div class="input-with-btn">
+                      <input id="cfgBaseUrl" name="baseUrl" placeholder="https://..." autocomplete="off" spellcheck="false">
+                      <button type="button" class="btn tiny ghost" id="btnResetBase" title="恢复该入口的官方默认地址">默认</button>
+                    </div>
+                    <div class="field-hint" id="baseHint"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 模型 -->
+              <div class="cfg-block">
+                <div class="cfg-label"><label for="modelPickBtn">模型 <span class="req">*</span></label><span class="mp-source" id="modelSource"></span></div>
+                <div class="picker" id="modelPicker">
+                  <button type="button" class="picker-btn" id="modelPickBtn" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="picker-main">
+                      <span class="picker-title mono placeholder" id="modelPickId">选择模型</span>
+                      <span class="picker-sub" id="modelPickMeta">从官方列表选择，或手动输入模型 ID</span>
+                    </span>
+                    <span class="picker-side" id="modelPickBadges"></span>
+                    <svg class="picker-caret"><use href="#i-chevron"/></svg>
+                  </button>
+                  <div class="picker-pop" id="modelPop" hidden>
+                    <div class="pop-head">
+                      <div class="search-wrap wide"><svg><use href="#i-search"/></svg><input id="modelSearch" placeholder="筛选模型 ID / 名称" aria-label="筛选模型" autocomplete="off" spellcheck="false"></div>
+                      <button type="button" class="btn ghost sm" id="btnFetchModels" title="重新从厂商官方接口获取模型列表"><svg><use href="#i-refresh"/></svg><span>刷新</span></button>
+                    </div>
+                    <div class="model-list" id="modelList" role="listbox" aria-label="模型列表"></div>
+                    <div class="model-manual">
+                      <input id="manualModelInput" placeholder="未找到？手动输入模型 ID（如 ep-xxx / 自定义模型名）" aria-label="手动输入模型 ID" spellcheck="false" autocomplete="off">
+                      <button type="button" class="btn tiny ghost" id="btnUseManualModel">使用</button>
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" name="model" id="cfgModelInput">
+              </div>
+
+              <!-- 4. 思考等级（仅支持的模型显示） -->
+              <div class="cfg-block" id="thinkingField" hidden>
+                <div class="cfg-label"><label>思考等级</label><span class="param-sub" id="thinkingBadge"></span></div>
+                <div class="thinking-levels" id="thinkingLevels" role="group" aria-label="思考等级"></div>
+                <div class="form-row" id="thinkingBudgetRow" hidden><label for="cfgThinkingBudget">思考预算（tokens）</label><input id="cfgThinkingBudget" name="thinkingBudget" type="number" min="0" max="128000" step="1" placeholder="留空则按思考等级自动映射"></div>
+                <div class="param-hint" id="thinkingHint"></div>
+              </div>
+
+              <!-- 5. 高级设置 -->
+              <details class="cfg-adv" id="cfgAdv">
+                <summary>
+                  <span class="adv-title"><svg class="h-ico"><use href="#i-settings"/></svg>高级设置</span>
+                  <span class="muted">上下文、输出、采样、超时与协议</span>
+                  <svg class="adv-caret"><use href="#i-chevron"/></svg>
+                </summary>
+                <div class="cfg-adv-body">
+                  <div class="cfg-grid-3">
+                    <div><label for="cfgContextWindow">上下文长度（tokens）<span class="param-sub" id="ctxBadge"></span></label><input id="cfgContextWindow" name="contextWindow" type="number" min="0" step="1" placeholder="未知（以官方为准）"></div>
+                    <div><label for="cfgMaxTokens">最大输出 Token</label><input id="cfgMaxTokens" name="maxTokens" type="number" min="0" step="256"></div>
+                    <div><label for="cfgTemperature">温度</label><input id="cfgTemperature" name="temperature" type="number" step="0.1" min="0" max="2"></div>
+                    <div><label for="cfgTimeoutMs">超时 (ms)</label><input id="cfgTimeoutMs" name="timeoutMs" type="number" min="1000" step="1000"></div>
+                    <div><label for="cfgCompat">协议适配</label><select id="cfgCompat" name="compat"><option value="openai">OpenAI 兼容</option><option value="anthropic">Anthropic 原生</option><option value="dashscope">灵积 / DashScope</option><option value="custom">自定义</option></select></div>
+                  </div>
+                  <div class="param-hint" id="ctxHint"></div>
+                </div>
+              </details>
+
+              <!-- 底部操作 -->
+              <div class="cfg-foot">
+                <label class="switch cfg-switch" title="任务执行时调用该模型进行分类、摘要与打标签">
+                  <input type="checkbox" name="enabled"><span></span>
+                  <strong class="cfg-switch-label">启用大模型归纳</strong>
+                  <em class="cfg-switch-desc">任务执行时调用所选模型进行归类与摘要</em>
+                </label>
+                <div class="cfg-foot-actions">
+                  <span class="muted" id="dirtyHint"></span>
+                  <button type="button" class="btn ghost" id="btnTestConn"><svg><use href="#i-zap"/></svg><span>测试连接</span></button>
+                  <button type="submit" class="btn primary">保存配置</button>
+                </div>
+              </div>
+              <div id="connResult" class="result-box" hidden></div>
+            </form>
+          </div>
+
+          <div class="cfg-extra">
+            <details class="panel cfg-more">
+              <summary>
+                <span class="adv-title"><svg class="h-ico"><use href="#i-settings"/></svg>通用设置</span>
+                <span class="muted">本地数据保留策略</span>
+                <svg class="adv-caret"><use href="#i-chevron"/></svg>
+              </summary>
+              <div class="cfg-more-body">
+                <p class="hint">保留条数调小并保存后会立即裁剪历史日志与成果，裁剪不可恢复，请谨慎设置；仅保存模型配置不会影响这里的设置。</p>
+                <form id="genForm" class="form">
+                  <div class="form-row three">
+                    <div><label for="genLogRetention">日志保留条数</label><input id="genLogRetention" name="logRetention" type="number" min="50" max="2000" step="10"><small>50 – 2000，超出后自动丢弃最旧日志</small></div>
+                    <div><label for="genResultRetention">成果保留条数</label><input id="genResultRetention" name="resultRetention" type="number" min="100" max="20000" step="100"><small>100 – 20000，超出后自动丢弃最旧成果</small></div>
+                    <div><label for="genPageSize">成果库每页条数</label><input id="genPageSize" name="pageSize" type="number" min="10" max="100" step="5"><small>10 – 100，影响成果库分页</small></div>
+                  </div>
+                  <div class="btn-row"><button type="submit" class="btn primary">保存通用设置</button></div>
+                </form>
+              </div>
+            </details>
+            <details class="panel cfg-more">
+              <summary>
+                <span class="adv-title"><svg class="h-ico"><use href="#i-shield"/></svg>调用与安全说明</span>
+                <span class="muted">协议、容错与密钥存储</span>
+                <svg class="adv-caret"><use href="#i-chevron"/></svg>
+              </summary>
+              <div class="cfg-more-body">
+                <ul class="doc-list">
+                  <li>OpenAI 兼容协议：<code>POST {baseUrl}/chat/completions</code>，鉴权 <code>Authorization: Bearer {apiKey}</code></li>
+                  <li>Anthropic 原生协议：<code>POST {baseUrl}/messages</code>，鉴权 <code>x-api-key</code> + <code>anthropic-version</code></li>
+                  <li>分类归纳请求 JSON 结构化输出；若模型不接受 <code>response_format</code> 或思考参数，会自动剥离可选参数重试一次</li>
+                  <li>模型列表来自厂商官方接口；订阅入口不支持 <code>/models</code> 时回退内置参考列表，也可手动输入模型 ID</li>
+                  <li>同一厂商的按量计费与 Token Plan / Coding Plan 入口相互独立，密钥按「服务商:入口」分别保存并在界面掩码显示</li>
+                  <li>思考等级按协议映射：OpenAI 使用 <code>reasoning_effort</code>，Anthropic 映射 <code>thinking.budget_tokens</code>，通义千问使用 <code>enable_thinking</code></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据源 -->
+      <section class="view" data-view="sources">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3><svg class="h-ico"><use href="#i-database"/></svg>数据源列表</h3><span class="muted" id="sourceSummary"></span></div>
+            <div class="head-tools">
+              <button class="btn ghost sm" id="btnImportBackup" title="从备份 JSON 文件导入数据源 / 任务 / 配置"><svg><use href="#i-upload"/></svg><span>导入备份</span></button>
+              <button class="btn ghost sm" id="btnExportBackup" title="导出数据源 / 任务 / 模型配置为 JSON"><svg><use href="#i-download"/></svg><span>导出备份</span></button>
+              <button class="btn primary sm" id="btnNewSource"><svg><use href="#i-plus"/></svg><span>新建数据源</span></button>
+            </div>
+          </div>
+          <div id="sourceList" class="table-wrap"></div>
+        </div>
+        <div class="panel backup-panel">
+          <div class="panel-head">
+            <div><h3><svg class="h-ico"><use href="#i-shield"/></svg>备份与恢复</h3><span class="muted" id="backupSummary">正在读取备份…</span></div>
+            <div class="head-tools">
+              <input id="backupNote" class="backup-note" maxlength="60" placeholder="备注（可选，如：更换密钥前）" autocomplete="off" aria-label="备份备注">
+              <button class="btn ghost sm" id="btnBackupNow"><svg><use href="#i-save"/></svg><span>立即备份</span></button>
+            </div>
+          </div>
+          <div id="backupList" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 定时任务 -->
+      <section class="view" data-view="tasks">
+        <div class="panel">
+          <div class="panel-head"><h3><svg class="h-ico"><use href="#i-clock"/></svg>定时任务</h3><button class="btn primary sm" id="btnNewTask"><svg><use href="#i-plus"/></svg><span>新建任务</span></button></div>
+          <div id="taskList" class="task-grid"></div>
+        </div>
+      </section>
+
+      <!-- 日志 -->
+      <section class="view" data-view="logs">
+        <div class="panel">
+          <div class="panel-head"><h3><svg class="h-ico"><use href="#i-list"/></svg>执行日志</h3><div class="head-tools"><select id="logStatusFilter" aria-label="按状态筛选日志"><option value="">全部状态</option><option value="success">成功</option><option value="partial">部分成功</option><option value="failed">失败</option><option value="running">运行中</option></select><button class="btn ghost sm" id="btnClearLogs">清空</button></div></div>
+          <div id="logList" class="log-list"></div>
+        </div>
+      </section>
+
+      <!-- 成果库 -->
+      <section class="view" data-view="results">
+        <div class="panel res-panel">
+          <div class="panel-head">
+            <div><h3><svg class="h-ico"><use href="#i-results"/></svg>整理成果</h3><div class="res-summary" id="resSummary"></div></div>
+            <div class="head-tools">
+              <div class="search-wrap"><svg><use href="#i-search"/></svg><input id="resSearch" class="search" placeholder="搜索标题 / 摘要 / 标签" aria-label="搜索成果"></div>
+              <select id="exportFmt" title="导出格式" aria-label="导出格式"><option value="md">Markdown</option><option value="json">JSON</option></select>
+              <button class="btn ghost sm" id="btnExport"><svg><use href="#i-download"/></svg><span>导出</span></button>
+            </div>
+          </div>
+          <div class="filter-bar" id="catFilter"></div>
+          <div id="resultList" class="result-list"></div>
+          <div id="resultPager" class="pager"></div>
+        </div>
+      </section>
+
+      <!-- 研究成果 -->
+      <section class="view" data-view="research">
+        <div class="research-hero">
+          <div class="hero-glow"></div>
+          <div class="hero-main">
+            <div class="hero-eyebrow"><span class="eyebrow-dot"></span>KNOWLEDGE ATLAS · 研究成果总览<span class="hero-date" id="researchUpdated">—</span></div>
+            <h2 class="hero-title">AI Agent 与 Harness <em>知识图谱</em></h2>
+            <p class="hero-desc" id="researchNote"></p>
+            <div class="hero-controls">
+              <div class="seg-tabs" id="researchTabs">
+                <button class="seg-tab active" data-tab="map"><svg><use href="#i-tree"/></svg>全景导图</button>
+                <button class="seg-tab" data-tab="lineage"><svg><use href="#i-research"/></svg>技术族谱</button>
+                <button class="seg-tab" data-tab="picks"><svg><use href="#i-zap"/></svg>选型指南</button>
+                <button class="seg-tab" data-tab="library"><svg><use href="#i-file"/></svg>分册与口径</button>
+                <button class="seg-tab" data-tab="atlas"><svg><use href="#i-database"/></svg>项目档案</button>
+              </div>
+              <div class="search-wrap hero-search"><svg><use href="#i-search"/></svg><input id="resDomainSearch" placeholder="检索主题域 / 项目 / 方案 / 约束" autocomplete="off" aria-label="检索研究成果"><button class="search-clear" id="resDomainSearchClear" type="button" title="清空检索" hidden>✕</button></div>
+            </div>
+          </div>
+          <div class="hero-kpis" id="researchKpis"></div>
+        </div>
+
+        <!-- 面板 1：全景思维导图 -->
+        <div class="research-pane active" data-pane="map">
+          <div class="map-layout">
+            <div class="panel map-panel">
+              <div class="panel-head">
+                <div><h3><svg class="h-ico"><use href="#i-tree"/></svg>全景思维导图</h3><span class="muted" id="mapSub"></span></div>
+                <div class="map-tools">
+                  <button class="btn tiny ghost" id="mapZoomOut" title="缩小">−</button>
+                  <span class="map-zoom" id="mapZoomLabel">100%</span>
+                  <button class="btn tiny ghost" id="mapZoomIn" title="放大">+</button>
+                  <button class="btn tiny ghost" id="mapReset" title="重置视图">重置</button>
+                  <button class="btn tiny ghost" id="mapExpandAll" title="展开或收起全部项目">展开全部</button>
+                </div>
+              </div>
+              <div class="mindmap-viewport" id="mindmapViewport">
+                <div class="mindmap-stage" id="mindmapStage">
+                  <svg class="mindmap-links" id="mindmapLinks"></svg>
+                  <div class="mindmap-nodes" id="mindmapNodes"></div>
+                </div>
+                <div class="map-hint">滚轮缩放 · 拖拽平移 · 点击节点查看详情</div>
+              </div>
+              <div class="map-legend" id="mapLegend"></div>
+            </div>
+            <aside class="map-side">
+              <div class="panel side-card" id="projectCard" hidden></div>
+              <div class="panel side-card" id="domainDetail"></div>
+              <div class="panel side-card" id="domainPicks"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 面板 2：技术族谱 -->
+        <div class="research-pane" data-pane="lineage">
+          <div class="lineage-intro">
+            <div class="lineage-intro-text"><span class="kicker">TECH LINEAGE</span><strong>按代际阅读技术演进</strong><span class="muted">从源头到分支逐代展开；横向滚动查看完整族谱，点击右上图例可跳转到对应板块。</span></div>
+            <div class="lineage-legend" id="lineageLegend"></div>
+          </div>
+          <div id="lineageBoards" class="lineage-boards"></div>
+        </div>
+
+        <!-- 面板 3：选型指南 -->
+        <div class="research-pane" data-pane="picks">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>选型总表</h3><span class="muted">按场景 → 域 → 首选方案 → 关键约束；点击族筛选，点击域徽标可跳转到思维导图定位</span></div>
+              <span class="muted" id="pickCount"></span>
+            </div>
+            <div class="filter-bar" id="pickFamilyFilter"></div>
+            <div id="researchPicks" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- 面板 4：分册与口径 -->
+        <div class="research-pane" data-pane="library">
+          <div class="library-grid">
+            <div class="panel">
+              <div class="panel-head"><h3><svg class="h-ico"><use href="#i-file"/></svg>分册与入口</h3><span class="muted">单文件 HTML · 应用内新窗口打开</span></div>
+              <div id="researchReports" class="reports-grid"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3><svg class="h-ico"><use href="#i-plus"/></svg>本轮补录 10 项</h3><span class="muted">18 项建议收敛</span></div>
+              <div id="researchAdded"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3><svg class="h-ico"><use href="#i-shield"/></svg>口径与风险提示</h3><span class="muted">引用前必须核对</span></div>
+            <div id="researchRisks" class="risk-grid"></div>
+          </div>
+        </div>
+        <!-- 面板 5：项目档案（由项目研究库自动同步） -->
+        <div class="research-pane" data-pane="atlas">
+          <div class="panel atlas-panel">
+            <div class="panel-head">
+              <div><h3><svg class="h-ico"><use href="#i-database"/></svg>项目研究档案库</h3><span class="muted" id="atlasMeta">正在读取研究库…</span></div>
+              <span class="muted" id="atlasCount"></span>
+            </div>
+            <div class="atlas-toolbar">
+              <div class="search-wrap"><svg><use href="#i-search"/></svg><input id="atlasSearch" class="search" placeholder="检索项目名 / 仓库 / 能力码 / 摘要 / 标签" autocomplete="off" aria-label="检索项目档案"></div>
+              <select id="atlasKind" title="档案类型" aria-label="档案类型">
+                <option value="all">全部类型</option>
+                <option value="showcase">研究方案（84）</option>
+                <option value="repo">项目仓库（1902）</option>
+              </select>
+              <select id="atlasDepth" title="研究深度" aria-label="研究深度">
+                <option value="">全部深度</option>
+                <option value="low">待深化（L1–L2）</option>
+                <option value="4">L4 专家（≥85）</option>
+                <option value="3">L3 深入（65-84）</option>
+                <option value="2">L2 结构化（42-64）</option>
+                <option value="1">L1 基础（&lt;42）</option>
+              </select>
+              <select id="atlasDomain" title="主题域 / 能力方向" aria-label="主题域或能力方向"><option value="">全部分类</option></select>
+            </div>
+            <div id="atlasStats" class="atlas-stats"></div>
+            <div id="atlasList" class="atlas-grid"></div>
+            <div id="atlasMore" class="atlas-more"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- 模态框 -->
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal" id="modal">
+    <div class="modal-head"><h2 id="modalTitle">编辑</h2><button class="icon-btn" id="btnCloseModal"><svg><use href="#i-x"/></svg></button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- 日志详情抽屉 -->
+<div class="drawer-mask" id="drawerMask" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer">
+    <div class="drawer-head"><h2 id="drawerTitle">执行详情</h2>
+      <div class="head-tools">
+        <button class="btn tiny ghost" id="btnCopyLog" title="复制本次执行轨迹文本"><svg><use href="#i-copy"/></svg><span>复制</span></button>
+        <button class="btn tiny ghost" id="btnDownLog" title="下载为 Markdown 日志文件"><svg><use href="#i-download"/></svg><span>下载</span></button>
+        <button class="btn tiny ghost" id="btnRerunLog" title="按相同配置重新执行该任务"><svg><use href="#i-rerun"/></svg><span>重新执行</span></button>
+        <button class="icon-btn" id="btnCloseDrawer" title="关闭 (Esc)"><svg><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<!-- 全局搜索 / 命令面板 -->
+<div class="modal-mask" id="searchMask" role="dialog" aria-modal="true" aria-label="全局搜索" hidden>
+  <div class="modal search-modal">
+    <div class="search-head">
+      <span class="search-ico"><svg><use href="#i-search"/></svg></span>
+      <input id="globalSearchInput" placeholder="搜索任务、数据源、成果、日志、研究成果…" autocomplete="off" spellcheck="false" aria-label="全局搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-body" id="searchResults"></div>
+  </div>
+</div>
+
+<div id="loadingBar" class="loading-bar" hidden></div>
+
+<!-- 确认对话框（替代原生 confirm，样式与操作反馈一致） -->
+<div class="modal-mask" id="confirmMask" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+  <div class="modal confirm-modal">
+    <div class="modal-head"><h2 id="confirmTitle">请确认</h2></div>
+    <div class="modal-body"><p id="confirmMsg" class="confirm-msg"></p></div>
+    <div class="modal-foot" id="confirmFoot"></div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<script src="/research-data.js"></script>
+<!-- 项目研究档案库（11 MB）改为进入研究视图时由 app.js ensureResearchDb() 按需加载，首屏不解析 -->
+<script type="module" src="/app.js"></script>
+</body>
+</html>

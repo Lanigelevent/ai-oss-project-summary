@@ -1,0 +1,11 @@
+[
+  {
+    "id": "src_demo_local",
+    "name": "演示文档源（工作区）",
+    "type": "local",
+    "config": { "path": ".", "exts": ".md,.txt,.html", "depth": 2, "limit": 20 },
+    "enabled": true,
+    "createdAt": "2026-12-14T00:00:00.000Z",
+    "description": "随包最小种子：扫描工作区内的 Markdown 文档"
+  }
+]

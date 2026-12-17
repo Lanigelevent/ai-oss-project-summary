@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  node:
+    runs-on: windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node 版本
+        run: node -v
+      - name: 安装依赖（离线优先）
+        working-directory: 管理平台
+        run: npm ci --offline --no-audit --no-fund || npm ci --no-audit --no-fund
+      - name: 服务端测试（含契约测试）
+        working-directory: 管理平台
+        run: npm test
+      - name: 覆盖率门禁（关键模块 ≥ 70%，整体 ≥ 65%）
+        working-directory: 管理平台
+        run: node scripts/check-coverage.mjs
+      - name: 性能基准（对比 bench-baseline.json，p95 退化 > 20% 告警）
+        working-directory: 管理平台
+        run: node scripts/bench.mjs
+
+  lint:
+    runs-on: windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装依赖（离线优先）
+        working-directory: 管理平台
+        run: npm ci --offline --no-audit --no-fund || npm ci --no-audit --no-fund
+      - name: ESLint
+        working-directory: 管理平台
+        run: npm run lint
+      - name: 类型检查（lib / server）
+        working-directory: 管理平台
+        run: npm run typecheck
+
+  python:
+    runs-on: windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 研究库五套自测
+        run: |
+          python 归档/_test_research_db.py
+          python 归档/_test_research_db_quality.py
+          python 归档/_test_research_db_round2.py
+          python 归档/_test_research_db_rag.py
+          python 归档/_test_rag_field_sweep.py
+      - name: 检索对齐（JS 与 Python top-5 一致）
+        working-directory: 管理平台
+        run: node scripts/align-rag.mjs
+
+  checks:
+    runs-on: windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: 版本 / CHANGELOG / 文档一致性
+        run: node 管理平台/scripts/check-release.mjs
+      - name: RAG 索引 digest 与管线一致
+        run: node 管理平台/scripts/sync-rag.mjs --check
+      - name: 公开镜像 secret 扫描（不写文件）
+        working-directory: 管理平台
+        run: node scripts/mirror-public.mjs --dry-run

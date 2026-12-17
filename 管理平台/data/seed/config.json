@@ -1,0 +1,20 @@
+{
+  "llm": {
+    "baseUrl": "https://api.openai.com/v1",
+    "apiKey": "",
+    "model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "maxTokens": 2048,
+    "timeoutMs": 60000,
+    "compat": "openai",
+    "enabled": false,
+    "entries": {}
+  },
+  "general": {
+    "pageSize": 30,
+    "logRetention": 500,
+    "resultRetention": 3000
+  },
+  "_schemaVersion": 2,
+  "updatedAt": null
+}

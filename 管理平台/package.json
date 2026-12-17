@@ -1,0 +1,65 @@
+{
+  "name": "ai-oss-console",
+  "version": "2.0.1",
+  "description": "AI 开源项目自动化管理平台 · 桌面便携版",
+  "main": "desktop/main.js",
+  "author": "Local",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test",
+    "build": "electron-builder --win portable",
+    "build:dir": "electron-builder --win dir",
+    "lint": "eslint .",
+    "typecheck": "node scripts/typecheck.mjs",
+    "bench": "node scripts/bench.mjs",
+    "ui": "node test/ui/ui-smoke.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "release": "node scripts/release.mjs"
+  },
+  "build": {
+    "appId": "com.local.aioss.console",
+    "productName": "AI开源项目管理平台",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "desktop/**/*",
+      "lib/**/*",
+      "public/**/*",
+      "data/seed/**/*",
+      "data/seed_workspace/**/*",
+      "data/research/**/*",
+      "server.js",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "AI开源项目管理平台-v${version}-便携版.${ext}"
+    },
+    "portable": {
+      "artifactName": "AI开源项目管理平台-v${version}-便携版.${ext}"
+    },
+    "compression": "maximum",
+    "asar": true
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^26.6.12",
+    "electron": "44.7.0",
+    "electron-builder": "26.18.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3"
+  }
+}

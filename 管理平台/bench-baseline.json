@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-17T06:28:37.808Z",
+  "node": "v22.23.4",
+  "storage": "sqlite",
+  "research": {
+    "bytes": 8026860,
+    "parseMs": 46.8,
+    "heapMB": 15.5
+  },
+  "sync": {
+    "logsBytes": 2173281,
+    "p50Ms": 0.885,
+    "p95Ms": 1.756,
+    "maxMs": 4.498
+  },
+  "logsList": {
+    "bytes": 21990,
+    "kb": 21.5
+  },
+  "results": {
+    "p50Ms": 1.595,
+    "p95Ms": 2.676
+  },
+  "batch200": {
+    "totalMs": 48.8,
+    "maxOpMs": 11.3,
+    "p99OpMs": 0.83,
+    "loopP99Ms": 11.97,
+    "loopMaxMs": 11.97
+  },
+  "researchSearch": {
+    "ms": 228.6,
+    "hits": 5
+  }
+}

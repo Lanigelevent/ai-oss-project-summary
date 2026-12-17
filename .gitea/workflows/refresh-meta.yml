@@ -1,0 +1,42 @@
+name: refresh-meta
+
+# 内容保鲜：每周一 02:00（UTC）刷新仓库元数据并生成「过期度报表」
+# 需要仓库 secret：GH_TOKEN（GitHub PAT，仅 public_repo 读取即可，速率 5000/h）
+# 默认只生成报表；写回研究库必须手动触发 workflow_dispatch 且 apply=true（经受控批次 + digest 留痕）
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: '是否把抓取结果经受控路径写回研究库（true/false）'
+        default: 'false'
+
+jobs:
+  refresh:
+    runs-on: windows
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python 版本
+        run: python --version
+      - name: 刷新仓库元数据（GitHub API，缺 GH_TOKEN 时跳过）
+        id: fetch
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: python 归档/_refresh_meta.py --fetch --limit 300
+      - name: 生成过期度报表（离线汇总缓存）
+        run: python 归档/_refresh_meta.py
+      - name: 写回研究库（受控路径，仅手动 apply=true）
+        if: ${{ steps.fetch.outcome == 'success' && github.event_name == 'workflow_dispatch' && github.event.inputs.apply == 'true' }}
+        run: python 归档/_refresh_meta.py --apply
+      - name: 上传报表
+        uses: actions/upload-artifact@v3
+        with:
+          name: refresh-meta-report
+          path: |
+            归档/项目研究库/reports/
+            归档/项目研究库/maintenance/meta_refresh_cache.json

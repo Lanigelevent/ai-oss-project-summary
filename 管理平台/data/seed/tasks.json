@@ -1,0 +1,17 @@
+[
+  {
+    "id": "task_demo_local",
+    "name": "演示任务：整理工作区文档",
+    "description": "随包最小种子任务：按关键词规则整理工作区文档（未配置大模型时自动降级）",
+    "enabled": false,
+    "sourceIds": ["src_demo_local"],
+    "schedule": { "type": "manual" },
+    "rules": { "maxItems": 20, "categories": ["KV Cache", "Agent 编排", "RAG 与知识库", "安全治理", "综合资料"] },
+    "status": "idle",
+    "runCount": 0,
+    "lastRunAt": null,
+    "lastStatus": null,
+    "createdAt": "2026-12-14T00:00:00.000Z",
+    "nextRunAt": null
+  }
+]

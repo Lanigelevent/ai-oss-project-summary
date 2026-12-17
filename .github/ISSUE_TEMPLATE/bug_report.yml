@@ -1,0 +1,65 @@
+name: 缺陷报告
+description: 报告可复现的问题（崩溃、错误、界面异常、性能退化）
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 Issue；安全问题请勿在此披露，按 SECURITY.md 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 便携版文件名中的版本号，或源码方式运行的 commit / tag
+      placeholder: "例如 2.0.0（v2.0.0 便携版）"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 运行方式
+      options:
+        - 便携版 exe
+        - 源码 Electron（npm start）
+        - 仅浏览器（node server.js）
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 系统与 Node 版本
+      placeholder: "例如 Windows 11 x64 / Node 22.23.4"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开…
+        2. 点击…
+        3. 观察到…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据（日志 / 截图 / 诊断导出）
+      description: 可附托盘「导出诊断日志（本地，可选）」生成的文件片段；请先移除密钥与个人信息
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 是否配置了大模型、数据源类型、成果/日志规模等
+    validations:
+      required: false

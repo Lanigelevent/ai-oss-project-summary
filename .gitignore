@@ -1,0 +1,43 @@
+# 运行时与临时产物
+.zwork/
+**/__pycache__/
+*.pyc
+*.tmp
+*.log
+管理平台/data/opencode-session.txt
+
+# 依赖与构建产物（内部仓只保留源码、种子数据与说明）
+**/node_modules/
+管理平台/dist/win-unpacked/
+管理平台/dist/*.exe
+管理平台/dist/builder-debug.yml
+
+# 验证与备份目录：仅作本机留痕，不作为项目源
+管理平台/_backup*/
+管理平台/_tmp*/
+管理平台/_review*/
+管理平台/_audit*/
+管理平台/_ver*/
+管理平台/dist_next/
+管理平台/dist_build2/
+管理平台/dist_round*/
+归档/_ver_tmp/
+归档/_audit_tmp/
+归档/_fix_tmp/
+归档/_review_tmp/
+归档/rdb*/
+归档/项目研究库/backups/
+
+# 大批量 RAG 中间产物：保留 progress/round/apply，排除提示词与原始长文本
+归档/项目研究库/inbox/**/*.prompt.md
+归档/项目研究库/inbox/**/*.raw.txt
+归档/项目研究库/inbox/**/*.raw.json
+
+# 基准报告与覆盖率产物
+管理平台/bench-report.json
+管理平台/coverage/
+管理平台/dist_round*/
+管理平台/data/model-meta-cache.json
+
+# 发布产物说明（随 exe 生成，不纳入版本控制）
+管理平台/dist/RELEASE.md
