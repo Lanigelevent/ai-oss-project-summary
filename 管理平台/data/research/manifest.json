@@ -1,13 +1,17 @@
 {
   "source": "归档/项目研究库/rag_index.json",
-  "sha256": "d9472c1d19b4aff84b42402f432494d28ec69f6d4c6eff974a379981b0e711f9",
+  "sha256": "0a09f23e75499db0a1889567bc777164ca1a9a51fafc64103719e44b304e8eca",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T15:04:44Z",
+  "builtAt": "2026-12-21T23:09:49Z",
   "counts": {
-    "doc": 3955,
-    "project": 266,
-    "spec": 670
+    "doc": 4646,
+    "project": 2163,
+    "spec": 862
   },
-  "chunks": 4891,
-  "syncedAt": "2026-12-17T06:14:43.366Z"
+  "nodes": {
+    "repos": 2079,
+    "showcase": 84
+  },
+  "chunks": 7671,
+  "syncedAt": "2026-12-21T23:10:16.246Z"
 }
