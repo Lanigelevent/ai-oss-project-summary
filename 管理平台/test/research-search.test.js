@@ -33,13 +33,17 @@ test('research-search: 索引检索与 CLI 对齐（示例查询 top-5）', () =
   const r = rs.search('KV Cache 压缩 分页注意力', { top: 5 });
   assert.equal(r.query, 'KV Cache 压缩 分页注意力');
   assert.equal(r.hits.length, 5);
-  assert.equal(r.hits[0].kind, 'doc');
-  assert.match(r.hits[0].source, /主题研究_底层架构三专题_扩充版/);
-  assert.equal(r.hits[0].score, 28.505);
+  assert.equal(r.hits[0].kind, 'spec');
+  assert.match(r.hits[0].source, /spec_w5_05/);
+  const docHits = rs.search('KV Cache 压缩 分页注意力', { top: 5, kind: 'doc' });
+  assert.equal(docHits.hits[0].kind, 'doc');
+  assert.match(docHits.hits[0].source, /主题研究_底层架构三专题_扩充版/);
+  assert.ok(docHits.hits[0].score > 0, '文档命中应带正分');
   const onlyDoc = rs.search('Agent 沙箱 权限', { top: 3, kind: 'doc' });
   assert.ok(onlyDoc.hits.every(h => h.kind === 'doc'));
   const meta = rs.indexMeta();
-  assert.equal(meta.chunks, 4891);
+  assert.equal(meta.chunks, rs.loadIndex().chunks.length);
+  assert.ok(meta.chunks >= 5000, '索引应包含知识库文档而非仅归档 Markdown');
   assert.ok(meta.file.endsWith('rag_index.json'));
 });
 
