@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-h",
+  "meta": {
+    "title": "能力方向 H. 视觉基础能力",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "实现",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/能力方向_H_视觉基础能力.md",
+      "format": "md",
+      "bytes": 105783,
+      "sha256": "0c23aaaa9c377215c129f8f88261a541202554b075458479a9f598c05321a915",
+      "mtime": "2026-12-19T11:27:12.475Z"
+    },
+    "summary": "目标检测/开放词汇检测、图像分割(SAM/SAM2)、人脸分析——是 GUI Grounding 与生成管线的地基。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 H. 视觉基础能力",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（H1–H3，共 3 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "目标检测与开放词汇定位（16 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. opencv",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. ultralytics",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. yolov5",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. supervision",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. detectron2",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. openpose",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. MMDetection",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. PaddleDetection",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. GroundingDINO",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. yolov3",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. rf-detr",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. YOLO-World",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. EfficientViT",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. InternImage",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. OmDet",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. Awesome-Open-Vocabulary-Object-Detection",
+      "anchor": "s-26"
+    },
+    {
+      "level": 2,
+      "text": "深度估计与视觉基础模型（4 项）",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "1. Depth-Anything-V2",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "2. ml-depth-pro",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "3. monodepth2",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "4. Video-Depth-Anything",
+      "anchor": "s-31"
+    },
+    {
+      "level": 2,
+      "text": "姿态估计（2 项）",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "1. AlphaPose",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "2. mmpose",
+      "anchor": "s-34"
+    },
+    {
+      "level": 2,
+      "text": "分割与 3D 重建（16 项）",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "1. segment-anything",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "2. rembg",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "3. MaskRCNN",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "4. gaussian-splatting",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "5. HivisionIDPhotos",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "6. segment-anything-2",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "7. sam3",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "8. segmentationmodels.pytorch",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "9. SuperSplat",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "10. PaddleSeg",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "11. awesome-3D-gaussian-splatting",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "12. gsplat",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "13. YOLACT",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "14. dreamgaussian",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "15. segment-geospatial",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "16. SOLO",
+      "anchor": "s-51"
+    },
+    {
+      "level": 2,
+      "text": "人脸识别与图像质量（17 项）",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "1. facerecognition",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "2. InsightFace",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "3. deepface",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "4. openface",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "5. dlib",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "6. facenet-pytorch",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "7. human",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "8. Open-Source-Face-Recognition-SDK",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "9. sphereface",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "10. Awesome-Image-Quality-Assessment",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "11. FaceAISDKAndroid",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "12. Android-FaceRecognition",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "13. ComfyUIFaceAnalysis",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "14. Linux-FaceRecognition-FaceLivenessDetection",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "15. Probabilistic-Face-Embeddings",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "16. facenetpytorch",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "17. Face-Recognition-SDK-Android",
+      "anchor": "s-69"
+    }
+  ],
+  "blocks": []
+}

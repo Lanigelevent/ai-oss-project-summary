@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-f",
+  "meta": {
+    "title": "能力方向 F. 应用形态能力",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "架构",
+      "实现",
+      "记忆",
+      "协议",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/能力方向_F_应用形态能力.md",
+      "format": "md",
+      "bytes": 726071,
+      "sha256": "5c8199009a9789b4030661558a81fc7db510c12bb2ccd877311fc5d6eacbedb7",
+      "mtime": "2026-12-19T11:27:12.350Z"
+    },
+    "summary": "成品应用形态：多模型聊天门户、工作流自动化、低代码 Agent 平台、IM 渠道、个人助理网关、PR 评审、对话式数据探索、Notebook、角色扮演、科研辅助、企业知识搜索、技能包生态、实时语音 Agent、AI 邮件、Vtuber、可穿戴。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 F. 应用形态能力",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（F1–F16，共 16 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "多模型门户与个人助理（66 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. OpenClaw",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. hermes-agent",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. Open WebUI",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. NextChat",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. lobehub",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. deer-flow",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. AppFlowy",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. AFFiNE",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. OpenManus",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. cherry-studio",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. nanobot",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. textgen",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. LibreChat",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. siyuan-note",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. chatbox",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. Folo",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "17. CopilotKit",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "18. QwenPaw",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "19. khoj",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "20. AionUi",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "21. zeroclaw",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "22. danswer/Onyx",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "23. chatbot-ui",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "24. OpenMausBot",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "25. nanoclaw",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "26. agenticSeek",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "27. openwork",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "28. AG-UI",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "29. chatbot",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "30. voyager",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "31. Suna",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "32. OWL",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "33. hermes-webui",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "34. Leon",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "35. cc-connect",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "36. answer",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "37. ChuanhuChatGPT",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "38. assistant-ui",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "39. Octop",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "40. note-gen",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "41. Crucix",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "42. ekko-studio",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "43. rakazo",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "44. chat-ui",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "45. chatGPTBox",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "46. NullClaw",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "47. openhanako",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "48. yn",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "49. nogon",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "50. agents-cli",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "51. DeepChat",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "52. Kun",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "53. obsidian-smart-connections",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "54. kelivo",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "55. pipeshub-ai",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "56. Windrecorder",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "57. surf",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "58. Pluely",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "59. Gerev",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "60. getspecstory",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "61. octo-web",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "62. chat-js",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "63. Fess",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "64. yoda",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "65. Linkit",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "66. SkyDot",
+      "anchor": "s-76"
+    },
+    {
+      "level": 2,
+      "text": "工作流、低代码与自托管平台（57 项）",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "1. n8n",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "2. Dify",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "3. langflow",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "4. Coolify",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "5. nocodb",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "6. twenty",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "7. pathway",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "8. cal.diy",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "9. jeecgboot/JeecgBoot",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "10. Airflow",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "11. postiz-app",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "12. ToolJet",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "13. appsmith",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "14. 1Panel",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "15. JobsApplierAIAgent",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "16. Kestra",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "17. Sim",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "18. budibase",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "19. onlook",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "20. nocobase",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "21. prefect",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "22. Node-RED",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "23. openui",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "24. dyad",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "25. Coze Studio",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "26. bolt.diy",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "27. taipy",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "28. Windmill",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "29. Trigger.dev",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "30. cc-haha",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "31. OpenBot",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "32. self-hosted-ai-starter-kit",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "33. botpress",
+      "anchor": "s-110"
+    },
+    {
+      "level": 3,
+      "text": "34. Encore",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "35. cloudflare-os",
+      "anchor": "s-112"
+    },
+    {
+      "level": 3,
+      "text": "36. holaOS",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "37. promptflow",
+      "anchor": "s-114"
+    },
+    {
+      "level": 3,
+      "text": "38. superplane",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "39. metaflow",
+      "anchor": "s-116"
+    },
+    {
+      "level": 3,
+      "text": "40. AutoAgent",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "41. mage-ai",
+      "anchor": "s-118"
+    },
+    {
+      "level": 3,
+      "text": "42. flowgram.ai",
+      "anchor": "s-119"
+    },
+    {
+      "level": 3,
+      "text": "43. hatchet",
+      "anchor": "s-120"
+    },
+    {
+      "level": 3,
+      "text": "44. flyte",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "45. dataease/SQLBot",
+      "anchor": "s-122"
+    },
+    {
+      "level": 3,
+      "text": "46. baserow",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "47. n8n-free-templates",
+      "anchor": "s-124"
+    },
+    {
+      "level": 3,
+      "text": "48. inngest",
+      "anchor": "s-125"
+    },
+    {
+      "level": 3,
+      "text": "49. ageerle/ruoyi-ai",
+      "anchor": "s-126"
+    },
+    {
+      "level": 3,
+      "text": "50. zenml",
+      "anchor": "s-127"
+    },
+    {
+      "level": 3,
+      "text": "51. Maestro",
+      "anchor": "s-128"
+    },
+    {
+      "level": 3,
+      "text": "52. natively-cluely",
+      "anchor": "s-129"
+    },
+    {
+      "level": 3,
+      "text": "53. UnicomAI/wanwu",
+      "anchor": "s-130"
+    },
+    {
+      "level": 3,
+      "text": "54. zhimaAi/chatwiki",
+      "anchor": "s-131"
+    },
+    {
+      "level": 3,
+      "text": "55. µTask",
+      "anchor": "s-132"
+    },
+    {
+      "level": 3,
+      "text": "56. Visual Blocks",
+      "anchor": "s-133"
+    },
+    {
+      "level": 3,
+      "text": "57. Flowpipe",
+      "anchor": "s-134"
+    },
+    {
+      "level": 2,
+      "text": "协作接入：IM 与 PR 评审（34 项）",
+      "anchor": "s-135"
+    },
+    {
+      "level": 3,
+      "text": "1. open-code-review",
+      "anchor": "s-136"
+    },
+    {
+      "level": 3,
+      "text": "2. chatgpt-on-wechat",
+      "anchor": "s-137"
+    },
+    {
+      "level": 3,
+      "text": "3. AstrBot",
+      "anchor": "s-138"
+    },
+    {
+      "level": 3,
+      "text": "4. chatwoot",
+      "anchor": "s-139"
+    },
+    {
+      "level": 3,
+      "text": "5. wechaty",
+      "anchor": "s-140"
+    },
+    {
+      "level": 3,
+      "text": "6. kirara-ai",
+      "anchor": "s-141"
+    },
+    {
+      "level": 3,
+      "text": "7. PR-Agent",
+      "anchor": "s-142"
+    },
+    {
+      "level": 3,
+      "text": "8. Horizon",
+      "anchor": "s-143"
+    },
+    {
+      "level": 3,
+      "text": "9. wechat-bot",
+      "anchor": "s-144"
+    },
+    {
+      "level": 3,
+      "text": "10. claude-code-action",
+      "anchor": "s-145"
+    },
+    {
+      "level": 3,
+      "text": "11. hunk",
+      "anchor": "s-146"
+    },
+    {
+      "level": 3,
+      "text": "12. reviewdog",
+      "anchor": "s-147"
+    },
+    {
+      "level": 3,
+      "text": "13. NoneBot2",
+      "anchor": "s-148"
+    },
+    {
+      "level": 3,
+      "text": "14. gpt-ai-assistant",
+      "anchor": "s-149"
+    },
+    {
+      "level": 3,
+      "text": "15. xiaogpt",
+      "anchor": "s-150"
+    },
+    {
+      "level": 3,
+      "text": "16. Koishi",
+      "anchor": "s-151"
+    },
+    {
+      "level": 3,
+      "text": "17. DeskcommCRM",
+      "anchor": "s-152"
+    },
+    {
+      "level": 3,
+      "text": "18. feishu-openai",
+      "anchor": "s-153"
+    },
+    {
+      "level": 3,
+      "text": "19. chatgpttelegrambot",
+      "anchor": "s-154"
+    },
+    {
+      "level": 3,
+      "text": "20. switch",
+      "anchor": "s-155"
+    },
+    {
+      "level": 3,
+      "text": "21. WeChat Selkies",
+      "anchor": "s-156"
+    },
+    {
+      "level": 3,
+      "text": "22. ChatGPT-wechat-bot",
+      "anchor": "s-157"
+    },
+    {
+      "level": 3,
+      "text": "23. ChatGPT-On-CS",
+      "anchor": "s-158"
+    },
+    {
+      "level": 3,
+      "text": "24. ChatGPT-CodeReview",
+      "anchor": "s-159"
+    },
+    {
+      "level": 3,
+      "text": "25. bot-on-anything",
+      "anchor": "s-160"
+    },
+    {
+      "level": 3,
+      "text": "26. vercel-chat",
+      "anchor": "s-161"
+    },
+    {
+      "level": 3,
+      "text": "27. sourcery",
+      "anchor": "s-162"
+    },
+    {
+      "level": 3,
+      "text": "28. MuseBot",
+      "anchor": "s-163"
+    },
+    {
+      "level": 3,
+      "text": "29. openreview",
+      "anchor": "s-164"
+    },
+    {
+      "level": 3,
+      "text": "30. kodus-ai",
+      "anchor": "s-165"
+    },
+    {
+      "level": 3,
+      "text": "31. clawpatch",
+      "anchor": "s-166"
+    },
+    {
+      "level": 3,
+      "text": "32. Code-Review-GPT-Gitlab",
+      "anchor": "s-167"
+    },
+    {
+      "level": 3,
+      "text": "33. pep8speaks",
+      "anchor": "s-168"
+    },
+    {
+      "level": 3,
+      "text": "34. ai-review",
+      "anchor": "s-169"
+    },
+    {
+      "level": 2,
+      "text": "DeepSeek Harness 专属插件生态（14 项）",
+      "anchor": "s-170"
+    },
+    {
+      "level": 3,
+      "text": "1. awesome-dsh-plugin",
+      "anchor": "s-171"
+    },
+    {
+      "level": 3,
+      "text": "2. dsh-market",
+      "anchor": "s-172"
+    },
+    {
+      "level": 3,
+      "text": "3. DeepSeek-Balance-Whale-Widget",
+      "anchor": "s-173"
+    },
+    {
+      "level": 3,
+      "text": "4. dsh-context",
+      "anchor": "s-174"
+    },
+    {
+      "level": 3,
+      "text": "5. ds-harness-remote",
+      "anchor": "s-175"
+    },
+    {
+      "level": 3,
+      "text": "6. deepseek-harness-desktop (Tauri)",
+      "anchor": "s-176"
+    },
+    {
+      "level": 3,
+      "text": "7. dsh-agent-teams",
+      "anchor": "s-177"
+    },
+    {
+      "level": 3,
+      "text": "8. cc-safety-net",
+      "anchor": "s-178"
+    },
+    {
+      "level": 3,
+      "text": "9. deepseek-design",
+      "anchor": "s-179"
+    },
+    {
+      "level": 3,
+      "text": "10. awesome-deepseek-harness",
+      "anchor": "s-180"
+    },
+    {
+      "level": 3,
+      "text": "11. deepseek-harness-desktop (Windows)",
+      "anchor": "s-181"
+    },
+    {
+      "level": 3,
+      "text": "12. dsh-union-search",
+      "anchor": "s-182"
+    },
+    {
+      "level": 3,
+      "text": "13. dsh-skills-manager",
+      "anchor": "s-183"
+    },
+    {
+      "level": 3,
+      "text": "14. dsh-collab",
+      "anchor": "s-184"
+    },
+    {
+      "level": 2,
+      "text": "插件市场与技能注册表（17 项）",
+      "anchor": "s-185"
+    },
+    {
+      "level": 3,
+      "text": "1. skills",
+      "anchor": "s-186"
+    },
+    {
+      "level": 3,
+      "text": "2. ruflo",
+      "anchor": "s-187"
+    },
+    {
+      "level": 3,
+      "text": "3. claude-plugins-official",
+      "anchor": "s-188"
+    },
+    {
+      "level": 3,
+      "text": "4. pm-skills",
+      "anchor": "s-189"
+    },
+    {
+      "level": 3,
+      "text": "5. clawhub",
+      "anchor": "s-190"
+    },
+    {
+      "level": 3,
+      "text": "6. agent-skills (tech-leads)",
+      "anchor": "s-191"
+    },
+    {
+      "level": 3,
+      "text": "7. claude-plugins-community",
+      "anchor": "s-192"
+    },
+    {
+      "level": 3,
+      "text": "8. AgenticResourceRegistry",
+      "anchor": "s-193"
+    },
+    {
+      "level": 3,
+      "text": "9. buildwithclaude",
+      "anchor": "s-194"
+    },
+    {
+      "level": 3,
+      "text": "10. agent-skills-platform",
+      "anchor": "s-195"
+    },
+    {
+      "level": 3,
+      "text": "11. superpowers-marketplace",
+      "anchor": "s-196"
+    },
+    {
+      "level": 3,
+      "text": "12. gptakuplugins",
+      "anchor": "s-197"
+    },
+    {
+      "level": 3,
+      "text": "13. binance-skills-hub",
+      "anchor": "s-198"
+    },
+    {
+      "level": 3,
+      "text": "14. power-platform-skills",
+      "anchor": "s-199"
+    },
+    {
+      "level": 3,
+      "text": "15. n-skills",
+      "anchor": "s-200"
+    },
+    {
+      "level": 3,
+      "text": "16. mcp-marketplace (Cline)",
+      "anchor": "s-201"
+    },
+    {
+      "level": 3,
+      "text": "17. cc-marketplace",
+      "anchor": "s-202"
+    },
+    {
+      "level": 2,
+      "text": "技能包与客户端扩展（64 项）",
+      "anchor": "s-203"
+    },
+    {
+      "level": 3,
+      "text": "1. rea",
+      "anchor": "s-204"
+    },
+    {
+      "level": 3,
+      "text": "2. superpowers",
+      "anchor": "s-205"
+    },
+    {
+      "level": 3,
+      "text": "3. ECC",
+      "anchor": "s-206"
+    },
+    {
+      "level": 3,
+      "text": "4. andrej-karpathy-skills",
+      "anchor": "s-207"
+    },
+    {
+      "level": 3,
+      "text": "5. ponytail",
+      "anchor": "s-208"
+    },
+    {
+      "level": 3,
+      "text": "6. agency-agents",
+      "anchor": "s-209"
+    },
+    {
+      "level": 3,
+      "text": "7. ui-ux-pro-max-skill",
+      "anchor": "s-210"
+    },
+    {
+      "level": 3,
+      "text": "8. taste-skill",
+      "anchor": "s-211"
+    },
+    {
+      "level": 3,
+      "text": "9. agent-skills (addyosmani)",
+      "anchor": "s-212"
+    },
+    {
+      "level": 3,
+      "text": "10. scientific-agent-skills",
+      "anchor": "s-213"
+    },
+    {
+      "level": 3,
+      "text": "11. agentic-awesome-skills",
+      "anchor": "s-214"
+    },
+    {
+      "level": 3,
+      "text": "12. skills (vercel-labs)",
+      "anchor": "s-215"
+    },
+    {
+      "level": 3,
+      "text": "13. agents (wshobson)",
+      "anchor": "s-216"
+    },
+    {
+      "level": 3,
+      "text": "14. oh-my-claudecode",
+      "anchor": "s-217"
+    },
+    {
+      "level": 3,
+      "text": "15. context-mode",
+      "anchor": "s-218"
+    },
+    {
+      "level": 3,
+      "text": "16. claude-code-templates",
+      "anchor": "s-219"
+    },
+    {
+      "level": 3,
+      "text": "17. huashu-design",
+      "anchor": "s-220"
+    },
+    {
+      "level": 3,
+      "text": "18. claude-skills (alirezarezvani)",
+      "anchor": "s-221"
+    },
+    {
+      "level": 3,
+      "text": "19. claude-hud",
+      "anchor": "s-222"
+    },
+    {
+      "level": 3,
+      "text": "20. text-to-cad",
+      "anchor": "s-223"
+    },
+    {
+      "level": 3,
+      "text": "21. agents.md",
+      "anchor": "s-224"
+    },
+    {
+      "level": 3,
+      "text": "22. stitch-skills",
+      "anchor": "s-225"
+    },
+    {
+      "level": 3,
+      "text": "23. ffmpeg-skill",
+      "anchor": "s-226"
+    },
+    {
+      "level": 3,
+      "text": "24. claudian",
+      "anchor": "s-227"
+    },
+    {
+      "level": 3,
+      "text": "25. context-engineering-intro",
+      "anchor": "s-228"
+    },
+    {
+      "level": 3,
+      "text": "26. Skills (MengTo)",
+      "anchor": "s-229"
+    },
+    {
+      "level": 3,
+      "text": "27. PI-Desktop (vastsa)",
+      "anchor": "s-230"
+    },
+    {
+      "level": 3,
+      "text": "28. codex-ppt-skill",
+      "anchor": "s-231"
+    },
+    {
+      "level": 3,
+      "text": "29. openpencil",
+      "anchor": "s-232"
+    },
+    {
+      "level": 3,
+      "text": "30. chinese-novelist-skill",
+      "anchor": "s-233"
+    },
+    {
+      "level": 3,
+      "text": "31. skillhub",
+      "anchor": "s-234"
+    },
+    {
+      "level": 3,
+      "text": "32. oil-ui",
+      "anchor": "s-235"
+    },
+    {
+      "level": 3,
+      "text": "33. skills (NVIDIA)",
+      "anchor": "s-236"
+    },
+    {
+      "level": 3,
+      "text": "34. cc-skills-golang",
+      "anchor": "s-237"
+    },
+    {
+      "level": 3,
+      "text": "35. skillshare",
+      "anchor": "s-238"
+    },
+    {
+      "level": 3,
+      "text": "36. ux-ui-agent-skills",
+      "anchor": "s-239"
+    },
+    {
+      "level": 3,
+      "text": "37. Qwen-MM-Plugins",
+      "anchor": "s-240"
+    },
+    {
+      "level": 3,
+      "text": "38. tons-of-skills-marketplace",
+      "anchor": "s-241"
+    },
+    {
+      "level": 3,
+      "text": "39. open-cowork",
+      "anchor": "s-242"
+    },
+    {
+      "level": 3,
+      "text": "40. claude-remotion-skill",
+      "anchor": "s-243"
+    },
+    {
+      "level": 3,
+      "text": "41. bub",
+      "anchor": "s-244"
+    },
+    {
+      "level": 3,
+      "text": "42. skills (Unity)",
+      "anchor": "s-245"
+    },
+    {
+      "level": 3,
+      "text": "43. RooFlow",
+      "anchor": "s-246"
+    },
+    {
+      "level": 3,
+      "text": "44. LightAgent",
+      "anchor": "s-247"
+    },
+    {
+      "level": 3,
+      "text": "45. superdesign-skill",
+      "anchor": "s-248"
+    },
+    {
+      "level": 3,
+      "text": "46. hol-guard",
+      "anchor": "s-249"
+    },
+    {
+      "level": 3,
+      "text": "47. power-bi-agentic-development",
+      "anchor": "s-250"
+    },
+    {
+      "level": 3,
+      "text": "48. agent-plugin (ChatCut)",
+      "anchor": "s-251"
+    },
+    {
+      "level": 3,
+      "text": "49. ClawKeeper",
+      "anchor": "s-252"
+    },
+    {
+      "level": 3,
+      "text": "50. genjutsu",
+      "anchor": "s-253"
+    },
+    {
+      "level": 3,
+      "text": "51. agent-skills (HashiCorp)",
+      "anchor": "s-254"
+    },
+    {
+      "level": 3,
+      "text": "52. gemini-cli security extension",
+      "anchor": "s-255"
+    },
+    {
+      "level": 3,
+      "text": "53. self-improving-agent",
+      "anchor": "s-256"
+    },
+    {
+      "level": 3,
+      "text": "54. claude-code-tresor",
+      "anchor": "s-257"
+    },
+    {
+      "level": 3,
+      "text": "55. design.how",
+      "anchor": "s-258"
+    },
+    {
+      "level": 3,
+      "text": "56. ui-craft",
+      "anchor": "s-259"
+    },
+    {
+      "level": 3,
+      "text": "57. extract-design-system",
+      "anchor": "s-260"
+    },
+    {
+      "level": 3,
+      "text": "58. designtaste",
+      "anchor": "s-261"
+    },
+    {
+      "level": 3,
+      "text": "59. pi-desktop (DLYZZT)",
+      "anchor": "s-262"
+    },
+    {
+      "level": 3,
+      "text": "60. Claude-skills-for-Computational-Designers",
+      "anchor": "s-263"
+    },
+    {
+      "level": 3,
+      "text": "61. design-harness",
+      "anchor": "s-264"
+    },
+    {
+      "level": 3,
+      "text": "62. claude-design-skill",
+      "anchor": "s-265"
+    },
+    {
+      "level": 3,
+      "text": "63. claude-code-plus",
+      "anchor": "s-266"
+    },
+    {
+      "level": 3,
+      "text": "64. letta-obsidian",
+      "anchor": "s-267"
+    },
+    {
+      "level": 2,
+      "text": "数据探索、科研与实时语音交互（73 项）",
+      "anchor": "s-268"
+    },
+    {
+      "level": 3,
+      "text": "1. dailystockanalysis",
+      "anchor": "s-269"
+    },
+    {
+      "level": 3,
+      "text": "2. OpenBB",
+      "anchor": "s-270"
+    },
+    {
+      "level": 3,
+      "text": "3. GPT-Academic",
+      "anchor": "s-271"
+    },
+    {
+      "level": 3,
+      "text": "4. DeepTutor",
+      "anchor": "s-272"
+    },
+    {
+      "level": 3,
+      "text": "5. TrendRadar",
+      "anchor": "s-273"
+    },
+    {
+      "level": 3,
+      "text": "6. qlib",
+      "anchor": "s-274"
+    },
+    {
+      "level": 3,
+      "text": "7. MindsDB",
+      "anchor": "s-275"
+    },
+    {
+      "level": 3,
+      "text": "8. FinceptTerminal",
+      "anchor": "s-276"
+    },
+    {
+      "level": 3,
+      "text": "9. storm",
+      "anchor": "s-277"
+    },
+    {
+      "level": 3,
+      "text": "10. gpt-researcher",
+      "anchor": "s-278"
+    },
+    {
+      "level": 3,
+      "text": "11. Chat2DB",
+      "anchor": "s-279"
+    },
+    {
+      "level": 3,
+      "text": "12. dexter",
+      "anchor": "s-280"
+    },
+    {
+      "level": 3,
+      "text": "13. pandas-ai",
+      "anchor": "s-281"
+    },
+    {
+      "level": 3,
+      "text": "14. marimo",
+      "anchor": "s-282"
+    },
+    {
+      "level": 3,
+      "text": "15. livekit",
+      "anchor": "s-283"
+    },
+    {
+      "level": 3,
+      "text": "16. teable",
+      "anchor": "s-284"
+    },
+    {
+      "level": 3,
+      "text": "17. FinGPT",
+      "anchor": "s-285"
+    },
+    {
+      "level": 3,
+      "text": "18. Tongyi DeepResearch",
+      "anchor": "s-286"
+    },
+    {
+      "level": 3,
+      "text": "19. ChatPaper",
+      "anchor": "s-287"
+    },
+    {
+      "level": 3,
+      "text": "20. deep-research",
+      "anchor": "s-288"
+    },
+    {
+      "level": 3,
+      "text": "21. Qbot",
+      "anchor": "s-289"
+    },
+    {
+      "level": 3,
+      "text": "22. DocsGPT",
+      "anchor": "s-290"
+    },
+    {
+      "level": 3,
+      "text": "23. data-formulator",
+      "anchor": "s-291"
+    },
+    {
+      "level": 3,
+      "text": "24. pipecat",
+      "anchor": "s-292"
+    },
+    {
+      "level": 3,
+      "text": "25. livekit/agents",
+      "anchor": "s-293"
+    },
+    {
+      "level": 3,
+      "text": "26. speech-to-speech",
+      "anchor": "s-294"
+    },
+    {
+      "level": 3,
+      "text": "27. nofx",
+      "anchor": "s-295"
+    },
+    {
+      "level": 3,
+      "text": "28. personaplex",
+      "anchor": "s-296"
+    },
+    {
+      "level": 3,
+      "text": "29. moshi",
+      "anchor": "s-297"
+    },
+    {
+      "level": 3,
+      "text": "30. TEN-framework",
+      "anchor": "s-298"
+    },
+    {
+      "level": 3,
+      "text": "31. RealtimeSTT",
+      "anchor": "s-299"
+    },
+    {
+      "level": 3,
+      "text": "32. feynman",
+      "anchor": "s-300"
+    },
+    {
+      "level": 3,
+      "text": "33. local-deep-research",
+      "anchor": "s-301"
+    },
+    {
+      "level": 3,
+      "text": "34. local-deep-researcher",
+      "anchor": "s-302"
+    },
+    {
+      "level": 3,
+      "text": "35. OpenResearch",
+      "anchor": "s-303"
+    },
+    {
+      "level": 3,
+      "text": "36. MiroThinker",
+      "anchor": "s-304"
+    },
+    {
+      "level": 3,
+      "text": "37. deep-searcher",
+      "anchor": "s-305"
+    },
+    {
+      "level": 3,
+      "text": "38. go-stock",
+      "anchor": "s-306"
+    },
+    {
+      "level": 3,
+      "text": "39. Agents",
+      "anchor": "s-307"
+    },
+    {
+      "level": 3,
+      "text": "40. ChatLab",
+      "anchor": "s-308"
+    },
+    {
+      "level": 3,
+      "text": "41. paper-orchestra",
+      "anchor": "s-309"
+    },
+    {
+      "level": 3,
+      "text": "42. LLM-Trading-Lab",
+      "anchor": "s-310"
+    },
+    {
+      "level": 3,
+      "text": "43. zotero-gpt",
+      "anchor": "s-311"
+    },
+    {
+      "level": 3,
+      "text": "44. Luna-Translator",
+      "anchor": "s-312"
+    },
+    {
+      "level": 3,
+      "text": "45. wukong-robot",
+      "anchor": "s-313"
+    },
+    {
+      "level": 3,
+      "text": "46. openai-realtime-agents",
+      "anchor": "s-314"
+    },
+    {
+      "level": 3,
+      "text": "47. PaperSpine",
+      "anchor": "s-315"
+    },
+    {
+      "level": 3,
+      "text": "48. dograh",
+      "anchor": "s-316"
+    },
+    {
+      "level": 3,
+      "text": "49. RealChar",
+      "anchor": "s-317"
+    },
+    {
+      "level": 3,
+      "text": "50. livebook",
+      "anchor": "s-318"
+    },
+    {
+      "level": 3,
+      "text": "51. ai-data-science-team",
+      "anchor": "s-319"
+    },
+    {
+      "level": 3,
+      "text": "52. Pluto.jl",
+      "anchor": "s-320"
+    },
+    {
+      "level": 3,
+      "text": "53. Paper2Code",
+      "anchor": "s-321"
+    },
+    {
+      "level": 3,
+      "text": "54. open-science",
+      "anchor": "s-322"
+    },
+    {
+      "level": 3,
+      "text": "55. deep-research (u14app)",
+      "anchor": "s-323"
+    },
+    {
+      "level": 3,
+      "text": "56. fastrtc",
+      "anchor": "s-324"
+    },
+    {
+      "level": 3,
+      "text": "57. ultravox",
+      "anchor": "s-325"
+    },
+    {
+      "level": 3,
+      "text": "58. jupyter-ai",
+      "anchor": "s-326"
+    },
+    {
+      "level": 3,
+      "text": "59. RealtimeTTS",
+      "anchor": "s-327"
+    },
+    {
+      "level": 3,
+      "text": "60. vocode-core",
+      "anchor": "s-328"
+    },
+    {
+      "level": 3,
+      "text": "61. whisperstreaming",
+      "anchor": "s-329"
+    },
+    {
+      "level": 3,
+      "text": "62. Dataherald",
+      "anchor": "s-330"
+    },
+    {
+      "level": 3,
+      "text": "63. HealthGPT",
+      "anchor": "s-331"
+    },
+    {
+      "level": 3,
+      "text": "64. voxtral.c",
+      "anchor": "s-332"
+    },
+    {
+      "level": 3,
+      "text": "65. ipyflow",
+      "anchor": "s-333"
+    },
+    {
+      "level": 3,
+      "text": "66. Observable Runtime",
+      "anchor": "s-334"
+    },
+    {
+      "level": 3,
+      "text": "67. Auto-Analyst",
+      "anchor": "s-335"
+    },
+    {
+      "level": 3,
+      "text": "68. Sayna",
+      "anchor": "s-336"
+    },
+    {
+      "level": 3,
+      "text": "69. apple-health-mcp-server",
+      "anchor": "s-337"
+    },
+    {
+      "level": 3,
+      "text": "70. dsh-data-agent",
+      "anchor": "s-338"
+    },
+    {
+      "level": 3,
+      "text": "71. Olive.jl",
+      "anchor": "s-339"
+    },
+    {
+      "level": 3,
+      "text": "72. jute",
+      "anchor": "s-340"
+    },
+    {
+      "level": 3,
+      "text": "73. sabela",
+      "anchor": "s-341"
+    },
+    {
+      "level": 2,
+      "text": "创作、陪伴与随身硬件（40 项）",
+      "anchor": "s-342"
+    },
+    {
+      "level": 3,
+      "text": "1. airi",
+      "anchor": "s-343"
+    },
+    {
+      "level": 3,
+      "text": "2. SillyTavern",
+      "anchor": "s-344"
+    },
+    {
+      "level": 3,
+      "text": "3. WeClone",
+      "anchor": "s-345"
+    },
+    {
+      "level": 3,
+      "text": "4. Open-LLM-VTuber",
+      "anchor": "s-346"
+    },
+    {
+      "level": 3,
+      "text": "5. omi",
+      "anchor": "s-347"
+    },
+    {
+      "level": 3,
+      "text": "6. Fay",
+      "anchor": "s-348"
+    },
+    {
+      "level": 3,
+      "text": "7. inbox-zero",
+      "anchor": "s-349"
+    },
+    {
+      "level": 3,
+      "text": "8. inkos",
+      "anchor": "s-350"
+    },
+    {
+      "level": 3,
+      "text": "9. Zero",
+      "anchor": "s-351"
+    },
+    {
+      "level": 3,
+      "text": "10. sellbird",
+      "anchor": "s-352"
+    },
+    {
+      "level": 3,
+      "text": "11. agentic-inbox",
+      "anchor": "s-353"
+    },
+    {
+      "level": 3,
+      "text": "12. MaiBot",
+      "anchor": "s-354"
+    },
+    {
+      "level": 3,
+      "text": "13. mimiclaw",
+      "anchor": "s-355"
+    },
+    {
+      "level": 3,
+      "text": "14. AI-Vtuber",
+      "anchor": "s-356"
+    },
+    {
+      "level": 3,
+      "text": "15. OpenGlass",
+      "anchor": "s-357"
+    },
+    {
+      "level": 3,
+      "text": "16. ADeus",
+      "anchor": "s-358"
+    },
+    {
+      "level": 3,
+      "text": "17. KouriChat",
+      "anchor": "s-359"
+    },
+    {
+      "level": 3,
+      "text": "18. open-wearables",
+      "anchor": "s-360"
+    },
+    {
+      "level": 3,
+      "text": "19. VisionClaw",
+      "anchor": "s-361"
+    },
+    {
+      "level": 3,
+      "text": "20. MentraOS",
+      "anchor": "s-362"
+    },
+    {
+      "level": 3,
+      "text": "21. Risuai",
+      "anchor": "s-363"
+    },
+    {
+      "level": 3,
+      "text": "22. Soul-of-Waifu",
+      "anchor": "s-364"
+    },
+    {
+      "level": 3,
+      "text": "23. OpenSourceSmartGlasses",
+      "anchor": "s-365"
+    },
+    {
+      "level": 3,
+      "text": "24. aituber-kit",
+      "anchor": "s-366"
+    },
+    {
+      "level": 3,
+      "text": "25. AI-Waifu-Vtuber",
+      "anchor": "s-367"
+    },
+    {
+      "level": 3,
+      "text": "26. AI-YinMei",
+      "anchor": "s-368"
+    },
+    {
+      "level": 3,
+      "text": "27. ZerolanLiveRobot",
+      "anchor": "s-369"
+    },
+    {
+      "level": 3,
+      "text": "28. agnai",
+      "anchor": "s-370"
+    },
+    {
+      "level": 3,
+      "text": "29. Owl (OwlAIProject)",
+      "anchor": "s-371"
+    },
+    {
+      "level": 3,
+      "text": "30. Whomane",
+      "anchor": "s-372"
+    },
+    {
+      "level": 3,
+      "text": "31. meta-wearables-dat-ios",
+      "anchor": "s-373"
+    },
+    {
+      "level": 3,
+      "text": "32. awesome-ai-vtubers",
+      "anchor": "s-374"
+    },
+    {
+      "level": 3,
+      "text": "33. thunderbird-mcp",
+      "anchor": "s-375"
+    },
+    {
+      "level": 3,
+      "text": "34. PocketRisu",
+      "anchor": "s-376"
+    },
+    {
+      "level": 3,
+      "text": "35. waidrin",
+      "anchor": "s-377"
+    },
+    {
+      "level": 3,
+      "text": "36. DispatchMail",
+      "anchor": "s-378"
+    },
+    {
+      "level": 3,
+      "text": "37. email-mcp",
+      "anchor": "s-379"
+    },
+    {
+      "level": 3,
+      "text": "38. NeatMail",
+      "anchor": "s-380"
+    },
+    {
+      "level": 3,
+      "text": "39. mailogy",
+      "anchor": "s-381"
+    },
+    {
+      "level": 3,
+      "text": "40. open-perplexity-email-assistant",
+      "anchor": "s-382"
+    },
+    {
+      "level": 2,
+      "text": "桌面 OCR 与截图取字工具（25 项）",
+      "anchor": "s-383"
+    },
+    {
+      "level": 3,
+      "text": "1. Umi-OCR",
+      "anchor": "s-384"
+    },
+    {
+      "level": 3,
+      "text": "2. tisfeng/Easydict",
+      "anchor": "s-385"
+    },
+    {
+      "level": 3,
+      "text": "3. ripperhe/Bob",
+      "anchor": "s-386"
+    },
+    {
+      "level": 3,
+      "text": "4. STranslate/STranslate",
+      "anchor": "s-387"
+    },
+    {
+      "level": 3,
+      "text": "5. xushengfeng/eSearch",
+      "anchor": "s-388"
+    },
+    {
+      "level": 3,
+      "text": "6. mg-chao/snow-shot",
+      "anchor": "s-389"
+    },
+    {
+      "level": 3,
+      "text": "7. TheJoeFin/Text-Grab",
+      "anchor": "s-390"
+    },
+    {
+      "level": 3,
+      "text": "8. InkTimeRecord/TTime",
+      "anchor": "s-391"
+    },
+    {
+      "level": 3,
+      "text": "9. hgmzhn/manga-translator-ui",
+      "anchor": "s-392"
+    },
+    {
+      "level": 3,
+      "text": "10. snapotter-hq/SnapOtter",
+      "anchor": "s-393"
+    },
+    {
+      "level": 3,
+      "text": "11. kha-white/manga-ocr",
+      "anchor": "s-394"
+    },
+    {
+      "level": 3,
+      "text": "12. dynobo/normcap",
+      "anchor": "s-395"
+    },
+    {
+      "level": 3,
+      "text": "13. riddleling/iOS-OCR-Server",
+      "anchor": "s-396"
+    },
+    {
+      "level": 3,
+      "text": "14. yjid/kensaku",
+      "anchor": "s-397"
+    },
+    {
+      "level": 3,
+      "text": "15. kmonkeyhead/MORT",
+      "anchor": "s-398"
+    },
+    {
+      "level": 3,
+      "text": "16. ciddwd/overlay-translator",
+      "anchor": "s-399"
+    },
+    {
+      "level": 3,
+      "text": "17. RajSolai/TextSnatcher",
+      "anchor": "s-400"
+    },
+    {
+      "level": 3,
+      "text": "18. adaptech-cz/Tesseract4Android",
+      "anchor": "s-401"
+    },
+    {
+      "level": 3,
+      "text": "19. th1nhhdk/localaiocr",
+      "anchor": "s-402"
+    },
+    {
+      "level": 3,
+      "text": "20. ankandrew/fast-plate-ocr",
+      "anchor": "s-403"
+    },
+    {
+      "level": 3,
+      "text": "21. readur/readur",
+      "anchor": "s-404"
+    },
+    {
+      "level": 3,
+      "text": "22. nhjydywd/SubtitleOCR",
+      "anchor": "s-405"
+    },
+    {
+      "level": 3,
+      "text": "23. jonathanpalma/react-native-tesseract-ocr",
+      "anchor": "s-406"
+    },
+    {
+      "level": 3,
+      "text": "24. vorojar/Folio-OCR",
+      "anchor": "s-407"
+    },
+    {
+      "level": 3,
+      "text": "25. konstantint/PassportEye",
+      "anchor": "s-408"
+    },
+    {
+      "level": 2,
+      "text": "其它本地工具（2 项）",
+      "anchor": "s-409"
+    },
+    {
+      "level": 3,
+      "text": "1. Reactive-Resume",
+      "anchor": "s-410"
+    },
+    {
+      "level": 3,
+      "text": "2. languagetool",
+      "anchor": "s-411"
+    }
+  ],
+  "blocks": []
+}

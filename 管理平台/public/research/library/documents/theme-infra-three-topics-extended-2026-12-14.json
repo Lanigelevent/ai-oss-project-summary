@@ -1,0 +1,2224 @@
+{
+  "schemaVersion": 1,
+  "id": "theme-infra-three-topics-extended-2026-12-14",
+  "meta": {
+    "title": "底层架构三专题研究（扩充版 v2）：KV Cache / 多 Agent 协作 / 无人值守自主任务",
+    "kind": "theme",
+    "role": "display",
+    "date": "2026-12-14",
+    "tags": [
+      "Harness",
+      "Agent",
+      "架构",
+      "实现",
+      "评测",
+      "记忆",
+      "缓存"
+    ],
+    "source": {
+      "path": "归档/主题研究_底层架构三专题_扩充版_2026-12-14.md",
+      "format": "md",
+      "bytes": 45345,
+      "sha256": "15f1a9e7f59ef3a449d57248385b3f842e53d7f3eca40e109a97363390aa85a9",
+      "mtime": "2026-12-14T12:35:53.510Z"
+    },
+    "summary": "研究日期：2026-12-14 ｜ 版本：v2 扩充版（v1 覆盖 30 个方案，v2 扩充至 69 个方案，新增 39 项）"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "总览",
+      "anchor": "s-4"
+    },
+    {
+      "level": 2,
+      "text": "1.0 基本面与分层",
+      "anchor": "s-10"
+    },
+    {
+      "level": 2,
+      "text": "1.1 模型结构级（6 项）",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "① MLA — 多头潜在注意力（DeepSeek-V2/V3/R1）",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "② GQA / MQA — 头级共享（工业默认）",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "③ YOCO — 只缓存一次（decoder-decoder）",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "④ CLA — 跨层注意力共享",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "⑤ MLKV 与其他跨层方案",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "⑥ 模型结构级选型",
+      "anchor": "s-25"
+    },
+    {
+      "level": 2,
+      "text": "1.2 位置编码（2 项）",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "⑦ YaRN / NTK / RoPE scaling",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "⑧ 位置外推与缓存正确性清单",
+      "anchor": "s-30"
+    },
+    {
+      "level": 2,
+      "text": "1.3 内核与调度（5 项）",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "⑨ FlashAttention / FlashAttention-2",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "⑩ FlashDecoding — 解码期 split-KV",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "⑪ FlashInfer — 异构 KV 布局 kernel 引擎",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "⑫ Chunked Prefill / Sarathi-Serve — 消除 TBT 尖峰",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "⑬ 投机解码及其 KV 影响",
+      "anchor": "s-41"
+    },
+    {
+      "level": 2,
+      "text": "1.4 量化与驱逐（6 项）",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "⑭ KVQuant — per-channel Key + pre-RoPE 量化",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "⑮ KIVI — 免调优 2-bit 量化",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "⑯ H2O — 解码 heavy hitter 驱逐",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "⑰ SnapKV — 长 prompt 观察窗口压缩",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "⑱ StreamingLLM — attention sink 与流式无限",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "⑲ 量化/驱逐共性风险",
+      "anchor": "s-54"
+    },
+    {
+      "level": 2,
+      "text": "1.5 跨请求复用与服务系统（9 项）",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "⑳ PagedAttention / vLLM — 显存分页",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "㉑ RadixAttention / SGLang — 基数树前缀复用",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "㉒ vLLM 自动前缀缓存 — 哈希表路线",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "㉓ DistServe — PD 分离",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "㉔ TensorRT-LLM KV Cache — 优先级驱逐与 host offload",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "㉕ SGLang HiCache — L1/L2/L3 分层",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "㉖ LMCache — 引擎外分层缓存",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "㉗ Mooncake — 以 KV 为中心的分离式架构",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "㉘ CacheGen — KV 传输压缩",
+      "anchor": "s-73"
+    },
+    {
+      "level": 2,
+      "text": "1.6 离线与分布式（2 项）",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "㉙ FlexGen — 单 GPU offload 引擎",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "㉚ Ring Attention / Striped Attention — 分布式长序列",
+      "anchor": "s-78"
+    },
+    {
+      "level": 2,
+      "text": "1.7 KV 专题选型决策",
+      "anchor": "s-80"
+    },
+    {
+      "level": 2,
+      "text": "2.1 六种架构族",
+      "anchor": "s-85"
+    },
+    {
+      "level": 2,
+      "text": "2.2 v1 已有九框架（精简复盘）",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "① MetaGPT — SOP 角色流水线",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "② ChatDev — Chat Chain 瀑布",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "③ AutoGen — 对话/事件驱动（⚠ 已归档）",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "④ AgentScope — 消息与容错平台",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "⑤ CAMEL — 角色扮演与数据生成",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "⑥ LangGraph — 图/状态机",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "⑦ CrewAI — 角色任务委派",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "⑧ OpenAI Swarm（归档）/ Agents SDK",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "⑨ Magentic-One — 账本驱动自适应",
+      "anchor": "s-104"
+    },
+    {
+      "level": 2,
+      "text": "2.3 v2 新增十框架",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "⑩ Letta（原 MemGPT）— 记忆就是产品",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "⑪ Microsoft Agent Framework — AutoGen + SK 的继任者",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "⑫ Semantic Kernel — 存量系统",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "⑬ smolagents — 代码即动作",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "⑭ Agno（原 Phidata）— 自托管多租户平台",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "⑮ PydanticAI — 类型安全 agent loop",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "⑯ LangChain Deep Agents — 长任务 harness",
+      "anchor": "s-119"
+    },
+    {
+      "level": 3,
+      "text": "⑰ Mastra — TypeScript 全家桶",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "⑱ Dify — 低代码 LLMOps",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "⑲ Flowise — ⚠ 已归档",
+      "anchor": "s-125"
+    },
+    {
+      "level": 2,
+      "text": "2.4 选型速查（2026-12）",
+      "anchor": "s-127"
+    },
+    {
+      "level": 2,
+      "text": "3.1 核心原语与六要素",
+      "anchor": "s-132"
+    },
+    {
+      "level": 2,
+      "text": "3.2 v1 已有九系统（精简复盘）",
+      "anchor": "s-135"
+    },
+    {
+      "level": 3,
+      "text": "① Devin / SWE 系列（闭源）",
+      "anchor": "s-136"
+    },
+    {
+      "level": 3,
+      "text": "② SWE-agent — ACI",
+      "anchor": "s-138"
+    },
+    {
+      "level": 3,
+      "text": "③ OpenHands（原 OpenDevin）",
+      "anchor": "s-140"
+    },
+    {
+      "level": 3,
+      "text": "④ AutoGPT — 历史地位警示",
+      "anchor": "s-142"
+    },
+    {
+      "level": 3,
+      "text": "⑤ Claude Code — 工业级 harness",
+      "anchor": "s-144"
+    },
+    {
+      "level": 3,
+      "text": "⑥ Codex — 云端隔离",
+      "anchor": "s-146"
+    },
+    {
+      "level": 3,
+      "text": "⑦ Cline — Plan/Act + shadow Git",
+      "anchor": "s-148"
+    },
+    {
+      "level": 3,
+      "text": "⑧ Aider — 终端结对",
+      "anchor": "s-150"
+    },
+    {
+      "level": 3,
+      "text": "⑨ OpenManus / Manus",
+      "anchor": "s-152"
+    },
+    {
+      "level": 2,
+      "text": "3.3 v2 新增七系统",
+      "anchor": "s-154"
+    },
+    {
+      "level": 3,
+      "text": "⑩ Agentless — 故意「不做 agent」",
+      "anchor": "s-155"
+    },
+    {
+      "level": 3,
+      "text": "⑪ mini-SWE-agent — 约 100 行复现有效基线",
+      "anchor": "s-157"
+    },
+    {
+      "level": 3,
+      "text": "⑫ SWE-Gym — 第一个面向「训练」的 SWE 环境",
+      "anchor": "s-159"
+    },
+    {
+      "level": 3,
+      "text": "⑬ SWE-smith — 合成千级缺陷任务",
+      "anchor": "s-161"
+    },
+    {
+      "level": 3,
+      "text": "⑭ SWE-bench Multimodal",
+      "anchor": "s-163"
+    },
+    {
+      "level": 3,
+      "text": "⑮ Gemini CLI",
+      "anchor": "s-165"
+    },
+    {
+      "level": 3,
+      "text": "⑯ OpenCode",
+      "anchor": "s-167"
+    },
+    {
+      "level": 3,
+      "text": "⑰ Amp（Sourcegraph）",
+      "anchor": "s-169"
+    },
+    {
+      "level": 3,
+      "text": "⑱ Kiro（AWS）",
+      "anchor": "s-171"
+    },
+    {
+      "level": 3,
+      "text": "⑲ Cursor Agent 模式",
+      "anchor": "s-173"
+    },
+    {
+      "level": 2,
+      "text": "3.4 评测基准（6 项）",
+      "anchor": "s-175"
+    },
+    {
+      "level": 3,
+      "text": "⑳ WebArena",
+      "anchor": "s-176"
+    },
+    {
+      "level": 3,
+      "text": "㉑ OSWorld",
+      "anchor": "s-178"
+    },
+    {
+      "level": 3,
+      "text": "㉒ τ-bench / τ² / τ³",
+      "anchor": "s-180"
+    },
+    {
+      "level": 3,
+      "text": "㉓ BFCL",
+      "anchor": "s-182"
+    },
+    {
+      "level": 3,
+      "text": "㉔ AgentBench",
+      "anchor": "s-184"
+    },
+    {
+      "level": 3,
+      "text": "㉕ METR 时间跨度",
+      "anchor": "s-186"
+    },
+    {
+      "level": 2,
+      "text": "3.5 评测口径总结",
+      "anchor": "s-188"
+    },
+    {
+      "level": 2,
+      "text": "主要来源索引（扩充）",
+      "anchor": "s-201"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "底层架构三专题研究（扩充版 v2）：KV Cache / 多 Agent 协作 / 无人值守自主任务",
+      "html": "底层架构三专题研究（扩充版 v2）：KV Cache / 多 Agent 协作 / 无人值守自主任务",
+      "anchor": "s-1"
+    },
+    {
+      "type": "quote",
+      "html": "<strong>研究日期</strong>：2026-12-14 ｜ <strong>版本</strong>：v2 扩充版（v1 覆盖 30 个方案，v2 扩充至 <strong>69 个方案</strong>，新增 39 项） <strong>定位</strong>：对第十八轮（1276→1892 条）项目清单的<strong>架构原理层补充</strong>，按主题聚合，不与按能力码分散的项目清单重复。 <strong>摘要（60 字内）</strong>：KV 缓存的完整技术栈、多 Agent 的协作范式与记忆架构、长程自主任务的可靠性工程与评测换轨。 <strong>口径</strong>：性能数字均为原论文/官方在特定模型、硬件、负载下的报告值；不同来源基线不可直接横比。第三方转引、厂商自报均已标注。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "总览",
+      "html": "总览",
+      "anchor": "s-4"
+    },
+    {
+      "type": "table",
+      "head": [
+        "专题",
+        "v1",
+        "v2",
+        "新增重点"
+      ],
+      "rows": [
+        [
+          "一、KV Cache 机制",
+          "12",
+          "<strong>30</strong>",
+          "MLA / GQA / YOCO / CLA / YaRN / Flash(De)coding / Chunked Prefill / 投机解码 / KIVI / Ring Attention / FlexGen / TRT-LLM / HiCache"
+        ],
+        [
+          "二、多 Agent 协作框架",
+          "9",
+          "<strong>19</strong>",
+          "Letta/MemGPT / Microsoft Agent Framework / smolagents / Agno / PydanticAI / Deep Agents / Mastra / Dify / Flowise"
+        ],
+        [
+          "三、无人值守自主任务",
+          "9",
+          "<strong>20</strong>",
+          "Agentless / mini-SWE-agent / SWE-Gym / SWE-smith / Gemini CLI / OpenCode / Amp / Kiro / Cursor + 6 个评测基准"
+        ]
+      ],
+      "cols": 4
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>跨主题三条主线</strong>："
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>KV Cache 是完整技术栈</strong>：<strong>模型结构（MLA/GQA/跨层共享）→ 位置编码（YaRN/NTK）→ 内核与调度（Flash/Chunked Prefill/投机解码）→ 访存量化（KIVI/KVQuant）→ 存储分层（PagedAttention/TRT-LLM/HiCache/Mooncake）→ 分布式长序列（Ring Attention）</strong>。能改模型就改模型，不能改就逐层叠加。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>多 Agent 的分水岭是记忆/状态架构</strong>：Letta 让 agent 自己管理记忆并有 sleep-time 异步整合；LangGraph/MAF 用 checkpoint + 类型化图保证确定性；smolagents 只管本次运行步骤日志；Agno/PydanticAI 把运行时与持久化分层。<strong>AutoGen 与 Flowise 均已归档</strong>是新立项必须知道的现状。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>长程自主任务的可靠性是系统属性</strong>：harness engineering 六要素（沙箱权限/检查点/确定性自验证/上下文压缩/预算时限/可观测）。「简单」正在回归——Agentless（固定流水线）与 mini-SWE-agent（约 100 行）以极简脚手架取得有竞争力分数。评测口径换轨：SWE-bench Verified 已被 OpenAI 停报，METR 时间跨度提供跨模型连续刻度。",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "一、KV Cache 机制（30 个方案）",
+      "html": "一、KV Cache 机制（30 个方案）",
+      "anchor": "s-9"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.0 基本面与分层",
+      "html": "1.0 基本面与分层",
+      "anchor": "s-10"
+    },
+    {
+      "type": "code",
+      "lang": "",
+      "text": "KV bytes = 2 × n_layer × n_kv_head × d_head × seq_len × batch × bytes_per_elem"
+    },
+    {
+      "type": "paragraph",
+      "html": "LLaMA-13B 单序列 KV 可达 1.7GB；序列长 512 时权重占显存约 98%，128K 时 KV 占约 84%（KVQuant 口径）。线性膨胀 → 分页与压缩；解码访存受限 → 缩减与内核融合；生命周期各异 → 复用、分离与分层。"
+    },
+    {
+      "type": "table",
+      "head": [
+        "层级",
+        "技术",
+        "是否需改模型"
+      ],
+      "rows": [
+        [
+          "模型结构",
+          "MLA / GQA / MQA / YOCO / CLA / MLKV",
+          "是"
+        ],
+        [
+          "位置编码",
+          "YaRN / NTK / Dynamic RoPE scaling",
+          "否（但影响缓存正确性）"
+        ],
+        [
+          "内核",
+          "FlashAttention / FlashDecoding / FlashInfer",
+          "否"
+        ],
+        [
+          "调度",
+          "Chunked Prefill / 投机解码 / 缓存感知调度",
+          "否"
+        ],
+        [
+          "量化与驱逐",
+          "KVQuant / KIVI / H2O / SnapKV / StreamingLLM",
+          "否"
+        ],
+        [
+          "存储与服务",
+          "PagedAttention / vLLM 前缀缓存 / TRT-LLM / HiCache / LMCache / Mooncake / CacheGen / FlexGen",
+          "否"
+        ],
+        [
+          "分布式长序列",
+          "Ring Attention / Striped Attention",
+          "否（需多卡集群）"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.1 模型结构级（6 项）",
+      "html": "1.1 模型结构级（6 项）",
+      "anchor": "s-14"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "① MLA — 多头潜在注意力（DeepSeek-V2/V3/R1）",
+      "html": "① MLA — 多头潜在注意力（DeepSeek-V2/V3/R1）",
+      "anchor": "s-15"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>核心设计</strong>：低秩 <strong>KV 联合压缩</strong>——每 token 的 K/V 压到潜向量 <code>c_t^KV = W_DKV·h_t</code>，推理只缓存 <code>c_t^KV</code> 加独立的 <strong>decoupled RoPE 共享 key</strong>；内容 key/value 的上投影可吸收进 query/output 投影，保持等价注意力，不似 GQA 牺牲表达力。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>实现</strong>：V2 旗舰 60 层、128 头、KV 压缩维 512、RoPE 头维 64；每 token cache 约 <code>4.5·d_h·l</code>，≈2.25 组 GQA。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>场景/优势</strong>：大模型长上下文、内存受限服务。相对 DeepSeek 67B <strong>KV −93.3%</strong>、最大生成吞吐 <strong>5.76×</strong>、训练成本省 42.5%。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>局限</strong>：需预训练期就采用或做适配训练；实现部署更复杂。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>相关</strong>：TransMLA（NeurIPS 2025）把 GQA 模型转为 MLA：LLaMA-2 KV −68.75% 仅掉 1.65%，93% 压缩下仍可用；转后可跑 DeepSeek 生态（vLLM 最高 10.6×）。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>来源</strong>：arXiv:2405.04434 · github.com/deepseek-ai/DeepSeek-V2 · arXiv:2502.07864",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "② GQA / MQA — 头级共享（工业默认）",
+      "html": "② GQA / MQA — 头级共享（工业默认）",
+      "anchor": "s-17"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>核心设计</strong>：MQA 所有 query 头共享 1 组 K/V；GQA 把 query 头分组、每组共享一组 K/V。KV 相对 MHA 压缩倍数 = <code>n_heads / n_kv</code>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>实现</strong>：<strong>Uptraining</strong>——把 MHA 检查点 K/V 头按组均值池化，仅用原预训练算力 <strong>5%</strong> 继续训练即接近 MHA 质量。Llama 3.1 8B：32 头→8 组，KV 压缩 4×。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>场景/优势</strong>：通用 serving、既有模型改造；实现简单生态兼容。Llama 2/3、Mistral、Granite 普遍采用。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>局限</strong>：相比 MLA 牺牲部分表达力，MQA 降质更明显。<strong>来源</strong>：arXiv:2305.13245（EMNLP 2023）",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "③ YOCO — 只缓存一次（decoder-decoder）",
+      "html": "③ YOCO — 只缓存一次（decoder-decoder）",
+      "anchor": "s-19"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>核心设计</strong>：下层 self-decoder 用高效自注意力（gated retention，恒定 KV、线性 prefill）编码全局 KV；上层 cross-decoder 用交叉注意力复用同一份 KV，整体仍表现为 decoder-only。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>场景/优势</strong>：超长上下文原生架构。65B 模型 <strong>KV 内存约 −80×</strong>；3B 模型 32K 总推理内存 −2×、1M 时 −9×；1M 上下文 prefill <strong>71.8×</strong>（512K 从 180s 降到 &lt;6s）。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>局限</strong>：需重训新架构，非即插即用。<strong>来源</strong>：arXiv:2405.05254（NeurIPS 2024）",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "④ CLA — 跨层注意力共享",
+      "html": "④ CLA — 跨层注意力共享",
+      "anchor": "s-21"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>核心设计</strong>：只在部分层算 K/V 投影，其余层复用前一层 KV；共享因子 2（CLA2）即相邻两层共享一份，<strong>KV 再省 2×</strong>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>实现</strong>：与 MQA/GQA/MHA 正交可组合（CLA+MQA 帕累托最优）；兼容张量并行，但流水并行下共享层须在同一 stage 或跨 stage 通信。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>关键澄清</strong>：<strong>不降低核心注意力解码带宽</strong>——共享层仍需各自重读 KV；主要收益是内存容量与更大 batch。<strong>来源</strong>：arXiv:2405.12981（NeurIPS 2024）",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑤ MLKV 与其他跨层方案",
+      "html": "⑤ MLKV 与其他跨层方案",
+      "anchor": "s-23"
+    },
+    {
+      "type": "paragraph",
+      "html": "跨层共享 K/V 头，KV 相比 MQA 再降最高 6×；MiniCache、LONO 同属此列。<strong>场景</strong>：KV 容量为核心瓶颈且模型可重训。<strong>来源</strong>：arXiv:2406.09297"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑥ 模型结构级选型",
+      "html": "⑥ 模型结构级选型",
+      "anchor": "s-25"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>从头训练</strong>：MLA（质量最优）或 YOCO/CLA（缓存最省），可叠加 GQA/MQA。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>改造既有模型</strong>：GQA uptraining（5% 算力）或 TransMLA。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>不能改模型</strong>：直接进入内核/调度/量化/存储层。",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.2 位置编码（2 项）",
+      "html": "1.2 位置编码（2 项）",
+      "anchor": "s-27"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑦ YaRN / NTK / RoPE scaling",
+      "html": "⑦ YaRN / NTK / RoPE scaling",
+      "anchor": "s-28"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>脉络</strong>：PI → NTK-aware（高频不缩放）→ Dynamic NTK（随序列动态调 scale）→ NTK-by-parts（按波长分段）→ <strong>YaRN = NTK-by-parts + 注意力温度缩放</strong> <code>softmax(qᵀk/(t√|D|))</code>，推荐 <code>√(1/t)=0.1·ln(s)+1</code>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>实现</strong>：可等价缩放 RoPE 复数嵌入，零额外开销，兼容 FlashAttention 2。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>效果</strong>：相比前人方法训练 token 省 <strong>10×</strong>、步数省 <strong>2.5×</strong>（&lt;原预训练 0.1% 数据）；Dynamic-YaRN 无需微调扩 &gt;2×。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>⚠ 与缓存耦合</strong>：Dynamic Scaling 每步 scale 变化会改变所有 token 的 RoPE 嵌入——<strong>必须先缓存未施加 RoPE 的 KV</strong>，否则位置错位；直接影响 MLA decoupled RoPE 与前缀复用正确性。<strong>来源</strong>：arXiv:2309.00071",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑧ 位置外推与缓存正确性清单",
+      "html": "⑧ 位置外推与缓存正确性清单",
+      "anchor": "s-30"
+    },
+    {
+      "type": "paragraph",
+      "html": "动态缩放 → 缓存 pre-RoPE Key；投机解码树 → 兄弟节点共享 position id；前缀复用 → 哈希须含位置/LoRA ID；滑窗 → <code>max_attention_window</code> 分池。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.3 内核与调度（5 项）",
+      "html": "1.3 内核与调度（5 项）",
+      "anchor": "s-32"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑨ FlashAttention / FlashAttention-2",
+      "html": "⑨ FlashAttention / FlashAttention-2",
+      "anchor": "s-33"
+    },
+    {
+      "type": "paragraph",
+      "html": "IO 感知<strong>精确</strong>注意力：HBM↔SRAM 分层 tiling + online softmax + kernel fusion + 反向重算，不物化 N×N 矩阵。HBM 访问最少数 9×，GPT-2 注意力最高 7.6×；FA-2 沿序列切分并行，A100 上 225 TFLOPs/s（约 72% MFU），较 v1 快 1.7–3×。arXiv:2205.14135 / 2307.08691"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑩ FlashDecoding — 解码期 split-KV",
+      "html": "⑩ FlashDecoding — 解码期 split-KV",
+      "anchor": "s-35"
+    },
+    {
+      "type": "paragraph",
+      "html": "解码时 query 长=1，FlashAttention 只能并行 batch×heads，小 batch 下 SM 空闲；沿 <strong>KV 序列长度切块</strong>，各块算局部 softmax，再用 <strong>log-sum-exp 归约</strong>合并。CodeLlama-34B 上 512→64k 解码最高 <strong>8×</strong>，长序列下运行时间近乎恒定。<strong>局限</strong>：归约开销与 <code>num_splits</code> 调参；短序列/大 batch 收益小。Stanford CRFM 博客 · 集成于 FA≥2.2"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑪ FlashInfer — 异构 KV 布局 kernel 引擎",
+      "html": "⑪ FlashInfer — 异构 KV 布局 kernel 引擎",
+      "anchor": "s-37"
+    },
+    {
+      "type": "paragraph",
+      "html": "为 paged / block-sparse / prefix-sharing / tree decoding 提供 JIT 特化 kernel；<code>log-sum-exp</code> 组合实现 attention composition。ITL −29–69%、长上下文延迟 −28–30%、并行生成 +13–17%（MLSys 2025 Best Paper）。<strong>局限</strong>：不管理内存策略，需与 PagedAttention/RadixAttention 配合。arXiv:2501.01005"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑫ Chunked Prefill / Sarathi-Serve — 消除 TBT 尖峰",
+      "html": "⑫ Chunked Prefill / Sarathi-Serve — 消除 TBT 尖峰",
+      "anchor": "s-39"
+    },
+    {
+      "type": "paragraph",
+      "html": "长 prompt 切成等大块；每轮<strong>先放所有在跑 decode token，再用 prefill chunk 填满 token budget</strong>（stall-free batching）。相对 vLLM：Mistral-7B 单卡容量 2.6×、Yi-34B 双卡 3.7×、Falcon-180B 5.6×；消融显示仅混合不切块 TBT P99 0.68s、联合 0.14s。<strong>局限</strong>：chunk 太小 → prefill 重复读 KV（512 块开销至多约 25%，128 块比 512 在 Yi-34B 慢约 30%）。vLLM 用 <code>max_num_batched_tokens</code>（常见 2048）。arXiv:2308.16369 / 2403.02310（OSDI'24）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑬ 投机解码及其 KV 影响",
+      "html": "⑬ 投机解码及其 KV 影响",
+      "anchor": "s-41"
+    },
+    {
+      "type": "paragraph",
+      "html": "小模型/多头/特征级草稿 + target 批量验证，严格拒绝采样<strong>分布无损</strong>（2–3×）；EAGLE LLaMA2-70B 2.7–3.5×；MTP（DeepSeek-V3）预训练自投机。 <strong>⚠ KV 四大坑</strong>：① 验证 K 个 token 写 KV，拒绝后须回滚（scratch KV buffer 先写后提交）；② 树形草稿 KV 冗余——BMV（ATC'26）报告 EAGLE-3 上 <strong>91.6–96.3% 验证 KV 最终被丢弃</strong>、89.7–94.5% 验证 FLOPs 浪费在被拒分支；③ 草稿模型额外 KV，Medusa/EAGLE 常预分配满上下文 buffer 易 OOM（SpecMemo）；④ 激进 KV 量化破坏接受率。 <strong>场景</strong>：低 batch、延迟敏感；大 batch/高熵生成收益下降。arXiv:2211.17192 / 2401.15077 / 2506.01986"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.4 量化与驱逐（6 项）",
+      "html": "1.4 量化与驱逐（6 项）",
+      "anchor": "s-43"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑭ KVQuant — per-channel Key + pre-RoPE 量化",
+      "html": "⑭ KVQuant — per-channel Key + pre-RoPE 量化",
+      "anchor": "s-44"
+    },
+    {
+      "type": "paragraph",
+      "html": "Key 在 RoPE 前有 per-channel 离群、Value 无稳定通道离群 → per-channel Key + pre-RoPE，Value 按 token；非均匀量化（敏感度加权 k-means）+ Dense-Sparse 离群分离 + Q-Norm + sink 保 fp16。3-bit perplexity 5.76 vs fp16 5.68，缓存约 <strong>4.8×</strong> 缩减；1M 上下文可进单张 A100-80GB。<strong>局限</strong>：需离线校准与专用 kernel；「装得下」≠「用得好」。arXiv:2401.18079"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑮ KIVI — 免调优 2-bit 量化",
+      "html": "⑮ KIVI — 免调优 2-bit 量化",
+      "anchor": "s-46"
+    },
+    {
+      "type": "paragraph",
+      "html": "Key 按 <strong>channel</strong> 量化（固定通道离群），Value 按 <strong>token</strong> 量化；cache 分 grouped（量化）+ residual（默认 128 高精度），residual 满再按组量化。Llama-2/Falcon/Mistral 几乎无损，峰值内存（含权重）<strong>−2.6×</strong>、batch 最高 4×、吞吐 <strong>2.35–3.47×</strong>；已集成 HF Transformers（quanto/HQQ）。<strong>局限</strong>：2-bit 在长上下文/极端压缩下精度风险。arXiv:2402.02750（ICML 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑯ H2O — 解码 heavy hitter 驱逐",
+      "html": "⑯ H2O — 解码 heavy hitter 驱逐",
+      "anchor": "s-48"
+    },
+    {
+      "type": "paragraph",
+      "html": "注意力分数高度稀疏（&gt;95%）且幂律；预算在 recent + heavy hitters + 初始 sink 间平衡，累计注意力分数作重要性，形式化为动态子模问题。OPT-30B 20% 预算接近全缓存。<strong>局限</strong>：对长 prompt 无效、休眠 token 问题、驱逐不可逆、按 head 碎片化。arXiv:2306.14048"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑰ SnapKV — 长 prompt 观察窗口压缩",
+      "html": "⑰ SnapKV — 长 prompt 观察窗口压缩",
+      "anchor": "s-50"
+    },
+    {
+      "type": "paragraph",
+      "html": "用提示<strong>尾部观察窗口</strong>的注意力为前缀位置投票，prefill 结束时一次选 top-k；max-pool smoothing 避免孤立高分 token。16K 输入生成 <strong>3.6×</strong>、内存 <strong>8.2×</strong>，单卡约 380K 上下文。<strong>局限</strong>：attention drift 时失效、未定义驱逐后 RoPE 重编号、不加速 prefill。arXiv:2404.14469（NeurIPS 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑱ StreamingLLM — attention sink 与流式无限",
+      "html": "⑱ StreamingLLM — attention sink 与流式无限",
+      "anchor": "s-52"
+    },
+    {
+      "type": "paragraph",
+      "html": "初始 token 总吸收大量注意力；朴素滑窗逐出首 token 使困惑度 9.59→3359.95。Rolling KV = 4 个 sink + 最近 N 个，位置按缓存内位置<strong>重编号</strong>（需缓存旋转前 Key）。4M token 稳定、比滑窗+重计算快 22.2×。<strong>⚠ 不扩展上下文窗口、无长期记忆</strong>。arXiv:2309.17453（ICLR 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑲ 量化/驱逐共性风险",
+      "html": "⑲ 量化/驱逐共性风险",
+      "anchor": "s-54"
+    },
+    {
+      "type": "paragraph",
+      "html": "精度收益高度依赖模型与任务，须做单变量 A/B；压缩与投机解码的数值精度冲突；驱逐不可逆。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.5 跨请求复用与服务系统（9 项）",
+      "html": "1.5 跨请求复用与服务系统（9 项）",
+      "anchor": "s-56"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑳ PagedAttention / vLLM — 显存分页",
+      "html": "⑳ PagedAttention / vLLM — 显存分页",
+      "anchor": "s-57"
+    },
+    {
+      "type": "paragraph",
+      "html": "虚拟内存思想：KV 切固定 block、物理显存无需连续、block table 映射、引用计数 + CoW。同延迟 ShareGPT 请求速率比 Orca 最优版 1.7–2.7×；beam width=6 省 37.6–55.2% 显存。<strong>局限</strong>：算子比极致优化版慢 20–26%；只缓存完整块。arXiv:2309.06180（SOSP 2023）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉑ RadixAttention / SGLang — 基数树前缀复用",
+      "html": "㉑ RadixAttention / SGLang — 基数树前缀复用",
+      "anchor": "s-59"
+    },
+    {
+      "type": "paragraph",
+      "html": "请求后 KV 保留在 CPU 侧基数树、页=1 token；LRU 优先淘汰叶子护公共祖先；缓存感知调度按匹配前缀长度排序。端到端吞吐最高 <strong>6.4×</strong>、TTFT 最多 −3.7×，生产命中率 52–74%。arXiv:2312.07104（NeurIPS 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉒ vLLM 自动前缀缓存 — 哈希表路线",
+      "html": "㉒ vLLM 自动前缀缓存 — 哈希表路线",
+      "anchor": "s-61"
+    },
+    {
+      "type": "paragraph",
+      "html": "<code>hash(prefix tokens + block tokens) → 物理块</code> + 全局哈希表 LRU；V1 含父哈希/LoRA ID/多模态哈希、<code>cache_salt</code> 租户隔离。V1 即使 0% 命中也几乎无退化；V0 因 CPU 开销默认关。<strong>局限</strong>：块边界导致小粒度前缀不命中。vLLM docs / RFC #2614"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉓ DistServe — PD 分离",
+      "html": "㉓ DistServe — PD 分离",
+      "anchor": "s-63"
+    },
+    {
+      "type": "paragraph",
+      "html": "计算密集 prefill 与访存密集 decode 分卡，按 TTFT/TPOT 双 SLO 独立共优化 GPU 数与并行策略，以 goodput 为目标。v1 4.48×/10.2×，v3 7.4×/12.6×。<strong>⚠ 官方明确不提高总吞吐</strong>，只解决 SLO 独立调优与尾延迟。arXiv:2401.09670（OSDI 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉔ TensorRT-LLM KV Cache — 优先级驱逐与 host offload",
+      "html": "㉔ TensorRT-LLM KV Cache — 优先级驱逐与 host offload",
+      "anchor": "s-65"
+    },
+    {
+      "type": "paragraph",
+      "html": "固定 token 数 block 池（每 block 打包多层，大小须为 &gt;1 的 2 幂）；按 attention window 分池；<strong>radix search tree</strong> 做跨请求前缀复用；<strong>优先级 LRU</strong>（0–100）+ <code>TokenRangeRetentionConfig</code> 给 system prompt 设高优先级；<code>host_cache_size</code> 把被驱逐块拷到主机内存仍可复用；<code>cache_salt</code> 租户隔离；KV 事件 API 支持缓存感知路由。优先级驱逐内部基准命中率约 +20%；复用 block 从 64→8 token 可使 TTFT 提约 7%；官方博客称 TTFT 最高 5×。<strong>局限</strong>：多池静态分配非最优；当前仅叶节点可驱逐。NVIDIA 官方文档"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉕ SGLang HiCache — L1/L2/L3 分层",
+      "html": "㉕ SGLang HiCache — L1/L2/L3 分层",
+      "anchor": "s-67"
+    },
+    {
+      "type": "paragraph",
+      "html": "L1=GPU HBM（实例私有）、L2=主机 DRAM（节点私有）、L3=分布式存储（文件/Mooncake/HF3FS/NIXL，跨实例共享）；<strong>HiRadixTree</strong> 记录 KV 所在层与 prefetch/write-back；三种写回策略。参数：<code>--hicache-ratio</code>/<code>--hicache-size</code>（主机池须大于设备池）、<code>--page-size</code>（大页省元数据但降命中）。<strong>局限</strong>：容量与命中率非线性；PD 分离下有一致性挑战。SGLang 官方文档"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉖ LMCache — 引擎外分层缓存",
+      "html": "㉖ LMCache — 引擎外分层缓存",
+      "anchor": "s-69"
+    },
+    {
+      "type": "paragraph",
+      "html": "GPU→CPU DRAM(pinned hot)→NVMe→远程(Redis/Mooncake) 多级；默认 256 token chunk、LRU、NUMA 感知、零拷贝；Controller API 支持 lookup/clear/compress/move/pin 与 KV-aware routing。multi-round QA 吞吐最高 <strong>15×</strong>、PD 场景 TTFT −1.53–1.84×。<strong>局限</strong>：远程加载可能慢于 prefill。arXiv:2510.09665"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉗ Mooncake — 以 KV 为中心的分离式架构",
+      "html": "㉗ Mooncake — 以 KV 为中心的分离式架构",
+      "anchor": "s-71"
+    },
+    {
+      "type": "paragraph",
+      "html": "KV 放进 CPU DRAM + NVMe + RDMA 分布式池；Conductor 按前缀匹配长度与传输/排队/执行时间选 prefill 实例并做 SLO 预测性早拒；Transfer Engine 基于 GPUDirect RDMA 与增量 prefill 重叠。<strong>FAST 2025 正式版</strong>：请求容量 +59%–498%，Kimi A800 比旧 vLLM 多处理 115%。<strong>局限</strong>：依赖 RDMA + 大量 CPU/SSD。arXiv:2407.00079（FAST 2025 Best Paper）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉘ CacheGen — KV 传输压缩",
+      "html": "㉘ CacheGen — KV 传输压缩",
+      "anchor": "s-73"
+    },
+    {
+      "type": "paragraph",
+      "html": "解决远程获取 KV 的网络延迟：Δ 编码 + 敏感度加权 + 算术编码；上下文切 chunk（默认 1.5K token）多压缩级别，按带宽选级别或退回文本重算（类视频流自适应）。体积 <strong>3.7–4.3×</strong> 缩减、总延迟 −2.7–3.2×、TTFT 3.1–4.7×，与 H2O 正交。<strong>局限</strong>：需离线预编码、易变上下文不适合。arXiv:2310.07240（SIGCOMM 2024）"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.6 离线与分布式（2 项）",
+      "html": "1.6 离线与分布式（2 项）",
+      "anchor": "s-75"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉙ FlexGen — 单 GPU offload 引擎",
+      "html": "㉙ FlexGen — 单 GPU offload 引擎",
+      "anchor": "s-76"
+    },
+    {
+      "type": "paragraph",
+      "html": "权重/激活/KV 统一放进 GPU + CPU DRAM + NVMe 三级，用<strong>线性规划</strong>搜索「张量放哪、何时搬」；4-bit 细粒度分组量化；KV 在 CPU 时把注意力计算<strong>委托给 CPU</strong> 避免搬回 GPU。单张 T4(16GB)+208GB DRAM+1.5TB SSD 跑 OPT-175B：同 5000s 延迟下有效 batch 64、吞吐比 DeepSpeed Zero-Inference 高 <strong>&gt;40×</strong>；4-bit 后 batch 144、吞吐约 <strong>100×</strong>。<strong>局限</strong>：以延迟换吞吐，仅适合<strong>离线批量</strong>，不适合交互式服务。arXiv:2303.06865（ICML 2023）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉚ Ring Attention / Striped Attention — 分布式长序列",
+      "html": "㉚ Ring Attention / Striped Attention — 分布式长序列",
+      "anchor": "s-78"
+    },
+    {
+      "type": "paragraph",
+      "html": "序列沿长度切块分到多设备成环；每设备持本地 Q 块，算 blockwise 注意力与 FFN 同时把 KV 发下一设备、从上一设备接收，<strong>通信与计算完全重叠</strong>；在线 softmax 逐块累积，无近似。长度随设备数线性扩展；TPUv4-1024 上 7B 上下文达 <strong>10M</strong>（基线 20K/40K）。Striped Attention 修复因果掩码负载不均，A100 端到端 1.45×@256k。<strong>局限</strong>：需序列并行集群；掩盖通信需块大小 <code>c ≥ F/B</code>。arXiv:2310.01889 / 2311.09431"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.7 KV 专题选型决策",
+      "html": "1.7 KV 专题选型决策",
+      "anchor": "s-80"
+    },
+    {
+      "type": "table",
+      "head": [
+        "处境",
+        "首选方案",
+        "补充"
+      ],
+      "rows": [
+        [
+          "从头训练大模型",
+          "MLA 或 YOCO/CLA",
+          "叠加 GQA"
+        ],
+        [
+          "改造既有 MHA 模型",
+          "GQA uptraining（5% 算力）/ TransMLA",
+          "—"
+        ],
+        [
+          "通用在线 serving",
+          "PagedAttention + 自动前缀缓存 + Chunked Prefill",
+          "FlashInfer"
+        ],
+        [
+          "双 SLO 严格（TTFT/TPOT）",
+          "PD 分离 + LMCache/HiCache",
+          "—"
+        ],
+        [
+          "显存不足",
+          "KIVI / KVQuant",
+          "叠加 H2O/SnapKV"
+        ],
+        [
+          "纯流式对话",
+          "StreamingLLM",
+          "注意无长期记忆"
+        ],
+        [
+          "多实例集群前缀复用",
+          "HiCache L3 / Mooncake",
+          "CacheGen 传输压缩"
+        ],
+        [
+          "低延迟交互",
+          "投机解码（EAGLE）+ FlashDecoding",
+          "管理树 KV 回滚"
+        ],
+        [
+          "百万级长序列",
+          "YaRN/NTK + Ring Attention + YOCO",
+          "FlashDecoding"
+        ],
+        [
+          "离线批量超大模型",
+          "FlexGen",
+          "4-bit 量化"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>易踩的坑</strong>：Dynamic RoPE scaling 必须缓存 pre-RoPE KV；投机解码要管理 KV 回滚与草稿 buffer；前缀复用要考虑优先级与租户隔离；chunked prefill chunk 过小反而降效；KV 量化与投机草稿精度冲突。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "二、多 Agent 协作框架（19 个）",
+      "html": "二、多 Agent 协作框架（19 个）",
+      "anchor": "s-84"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.1 六种架构族",
+      "html": "2.1 六种架构族",
+      "anchor": "s-85"
+    },
+    {
+      "type": "table",
+      "head": [
+        "架构族",
+        "代表",
+        "第一抽象",
+        "谁决定下一步",
+        "状态落点"
+      ],
+      "rows": [
+        [
+          "角色流水线",
+          "MetaGPT / ChatDev",
+          "角色 + SOP",
+          "预定义流程",
+          "结构化产物"
+        ],
+        [
+          "对话/事件驱动",
+          "AutoGen / AgentScope / CAMEL",
+          "消息",
+          "LLM 或调度器",
+          "消息池/事件流"
+        ],
+        [
+          "图/状态机",
+          "LangGraph / MAF Workflow",
+          "状态图/类型化图",
+          "开发者显式定义",
+          "共享 State + checkpoint"
+        ],
+        [
+          "任务委派",
+          "CrewAI / OpenAI Agents SDK",
+          "任务/handoff",
+          "经理或分诊 Agent",
+          "任务输出/Flow"
+        ],
+        [
+          "账本驱动",
+          "Magentic-One",
+          "任务+进度账本",
+          "强 Orchestrator",
+          "双 Ledger"
+        ],
+        [
+          "状态化运行时",
+          "Letta / Agno / PydanticAI / Mastra",
+          "记忆块/会话表",
+          "Agent 自主或工作流",
+          "数据库/笔记本"
+        ]
+      ],
+      "cols": 5
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.2 v1 已有九框架（精简复盘）",
+      "html": "2.2 v1 已有九框架（精简复盘）",
+      "anchor": "s-87"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "① MetaGPT — SOP 角色流水线",
+      "html": "① MetaGPT — SOP 角色流水线",
+      "anchor": "s-88"
+    },
+    {
+      "type": "paragraph",
+      "html": "<code>Code = SOP(Team)</code>，产品/架构/项目/工程/QA 按流水线交换结构化产物；共享消息池 + 订阅；工程师跑单测递归自修。HumanEval 85.9%、MBPP 87.7%（较直接 GPT-4 相对 +28.2%）。局限：角色流程固定、泛化弱。arXiv:2308.00352（ICLR 2024 Oral）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "② ChatDev — Chat Chain 瀑布",
+      "html": "② ChatDev — Chat Chain 瀑布",
+      "anchor": "s-90"
+    },
+    {
+      "type": "paragraph",
+      "html": "设计/编码/测试/文档四阶段，每阶段拆原子子任务、每节点两角色对话；Communicative Dehallucination + 分段记忆。平均 409.84 秒 / 0.2967 美元一个软件。局限：瀑布僵硬。arXiv:2307.07924"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "③ AutoGen — 对话/事件驱动（⚠ 已归档）",
+      "html": "③ AutoGen — 对话/事件驱动（⚠ 已归档）",
+      "anchor": "s-92"
+    },
+    {
+      "type": "paragraph",
+      "html": "ConversableAgent + GroupChat；v0.4 重构为 actor 事件总线（Core/AgentChat/Extensions）。OptiGuide 代码 430+→100 行；多 Agent 识别不安全代码 F1 +8%/+35%。<strong>2026-11 已归档</strong>，新项目用 Microsoft Agent Framework 或 AG2 分支。arXiv:2308.08155"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "④ AgentScope — 消息与容错平台",
+      "html": "④ AgentScope — 消息与容错平台",
+      "anchor": "s-94"
+    },
+    {
+      "type": "paragraph",
+      "html": "Message 为核心、MsgHub 群播、Pipeline、actor 分布式（本地/分布式同一份代码）、服务级重试与规则纠正；2.0 加类型化事件流、权限 HITL、沙箱。局限：2.0 破坏性变更。arXiv:2402.14034"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑤ CAMEL — 角色扮演与数据生成",
+      "html": "⑤ CAMEL — 角色扮演与数据生成",
+      "anchor": "s-96"
+    },
+    {
+      "type": "paragraph",
+      "html": "Role-Playing + Inception Prompting；演化出 Workforce/Memory/Toolkit/MCP；社区 OASIS 做百万 Agent 社会模拟。局限：对话漂移、生产指引弱。arXiv:2303.17760（NeurIPS 2023）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑥ LangGraph — 图/状态机",
+      "html": "⑥ LangGraph — 图/状态机",
+      "anchor": "s-98"
+    },
+    {
+      "type": "paragraph",
+      "html": "State + Node + Edge；Pregel superstep 并行同步；Send fan-out、Command 携带控制流；checkpointer 每步快照、interrupt 暂停恢复、时间回溯、durable execution；Supervisor/Swarm/Hierarchical。控制粒度最高但学习曲线陡。github.com/langchain-ai/langgraph"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑦ CrewAI — 角色任务委派",
+      "html": "⑦ CrewAI — 角色任务委派",
+      "anchor": "s-100"
+    },
+    {
+      "type": "paragraph",
+      "html": "Crew（角色/工具）+ Task + Process（sequential/hierarchical）；Flows 提供 <code>@start</code>/<code>@listen</code>/<code>@router</code> 事件驱动。局限：Crew 内 handoff 靠提示驱动。docs.crewai.com"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑧ OpenAI Swarm（归档）/ Agents SDK",
+      "html": "⑧ OpenAI Swarm（归档）/ Agents SDK",
+      "anchor": "s-102"
+    },
+    {
+      "type": "paragraph",
+      "html": "Agent + Handoff（实现为特殊工具调用）；SDK 增加 Guardrail（tripwire）、Session、默认 Tracing、MCP、agents-as-tools、Sandbox agents。局限：handoff 由 LLM 决策不透明，需 max_turns。Swarm 仅教学。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑨ Magentic-One — 账本驱动自适应",
+      "html": "⑨ Magentic-One — 账本驱动自适应",
+      "anchor": "s-104"
+    },
+    {
+      "type": "paragraph",
+      "html": "Orchestrator + WebSurfer/FileSurfer/Coder/ComputerTerminal；Task Ledger + Progress Ledger 双循环，<code>max_stalls=3</code> 停滞重规划。GAIA 38%、AssistantBench 27.7%、WebArena 32.8%。局限：单任务数美元数十分钟、安全风险实例、建议 Docker 隔离。arXiv:2411.04468"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.3 v2 新增十框架",
+      "html": "2.3 v2 新增十框架",
+      "anchor": "s-106"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑩ Letta（原 MemGPT）— 记忆就是产品",
+      "html": "⑩ Letta（原 MemGPT）— 记忆就是产品",
+      "anchor": "s-107"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>核心设计</strong>：把上下文窗口当 RAM、外部存储当磁盘（arXiv:2310.08560）。三层：<strong>core memory blocks</strong>（常驻 system prompt、agent 可自编辑、可共享做协调原语）/ <strong>recall</strong>（对话历史）/ <strong>archival</strong>（向量库，按需读写）。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>实现</strong>：状态落 PostgreSQL + pgvector 或 SQLite；REST + Python/TS SDK；模型无关，跨会话/跨模型/跨重启连续。块结构含 label/description/value/limit，<code>description</code> 决定 agent 会不会用它；可设 <code>read_only</code>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>Sleep-time compute</strong>：后台第二个 agent 在关键路径外编辑主 agent 记忆块，可用更强模型。论文 arXiv:2504.13171 报告同精度减少约 <strong>5×</strong> 测试期算力，增预算还提升准确率 13–18%；查询可预测性高时收益大。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>局限</strong>：记忆腐化（矛盾事实、块膨胀、silent drift）、token 成本；2026-03 版本移除块字符上限校验，成本控制需自理；archival 不会自动因溢出填充、与 blocks 不自动同步。<strong>来源</strong>：docs.letta.com · github.com/letta-ai/letta",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑪ Microsoft Agent Framework — AutoGen + SK 的继任者",
+      "html": "⑪ Microsoft Agent Framework — AutoGen + SK 的继任者",
+      "anchor": "s-109"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>定位</strong>：2026-04-02 发 1.0，官方称 AutoGen 与 Semantic Kernel 的直接继任者；AutoGen 挂维护横幅，SK README 指向 AF。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>三大支柱</strong>：Agents（单 agent loop）+ Harness（长任务：计划/待办、上下文压缩、文件与记忆）+ Workflows（类型化图：顺序/并发/handoff/group chat，支持 checkpoint、streaming、HITL、time-travel、OpenTelemetry）。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>状态</strong>：<code>AgentSession</code> 承担多轮状态；context providers（Mem0/Redis/Neo4j）；Foundry 提供服务器端持久会话历史（生产推荐）。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>与 AutoGen 核心差异</strong>：<strong>数据流而非消息广播</strong>——显式、类型安全、无广播。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>局限</strong>：.NET 生态最好，Python 端部分集成仍为预览；分布式运行时支持口径不一，需按版本核验。learn.microsoft.com/agent-framework",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑫ Semantic Kernel — 存量系统",
+      "html": "⑫ Semantic Kernel — 存量系统",
+      "anchor": "s-111"
+    },
+    {
+      "type": "paragraph",
+      "html": "Kernel（服务注册/插件调度/依赖注入）+ Plugin（<code>KernelFunction</code>）+ 过滤器/遥测。Memory 已剥离为插件（ADR-0013，<code>TextMemoryPlugin</code> + <code>IMemoryStore</code>）。官方口径：存量继续用并规划迁移 AF，<strong>新项目推荐 AF</strong>。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑬ smolagents — 代码即动作",
+      "html": "⑬ smolagents — 代码即动作",
+      "anchor": "s-113"
+    },
+    {
+      "type": "paragraph",
+      "html": "约 1000 行：<code>MultiStepAgent</code> 模板方法，<code>CodeAgent</code>（LLM 写 Python 动作并 exec）与 <code>ToolCallingAgent</code>。内存是<strong>步骤日志</strong>（SystemPromptStep/TaskStep/ActionStep/PlanningStep/FinalAnswerStep），支持 <code>memory.replay()</code>；<strong>无跨会话记忆原语</strong>。执行器可选 local(AST)/Docker/E2B/Modal，默认禁 unsafe import。表达力强，代价是语法错误与必须沙箱。huggingface.co/docs/smolagents"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑭ Agno（原 Phidata）— 自托管多租户平台",
+      "html": "⑭ Agno（原 Phidata）— 自托管多租户平台",
+      "anchor": "s-115"
+    },
+    {
+      "type": "paragraph",
+      "html": "三层：SDK（agents/teams/workflows + 100+ 工具包）+ AgentOS 运行时（FastAPI + MCP，80+ 端点、持久队列、OTel）+ Control Plane。存储表 <code>agno_sessions/agno_runs/agno_memories/...</code>，后端可选 Postgres/SQLite/Mongo/Redis。<strong>v3.0</strong>：runs 从 sessions blob 拆表（会话写入常量成本）、工具结果与媒体卸载上下文（113KB 图片从约 15.1 万字符降到约 2900）、持久队列先落库、按用户隔离。局限：平台耦合重、Python-only、v3 需迁移。docs.agno.com"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑮ PydanticAI — 类型安全 agent loop",
+      "html": "⑮ PydanticAI — 类型安全 agent loop",
+      "anchor": "s-117"
+    },
+    {
+      "type": "paragraph",
+      "html": "内部基于 <code>pydantic-graph</code> 的 4 节点图；对外 <code>Agent</code> + <code>RunContext</code> 依赖注入 + Pydantic 校验输出。<strong>Harness 分层</strong>：会话存储 → StepPersistence（每次工具调用边界快照，可恢复/分叉）→ Memory（Markdown 笔记本 <code>MEMORY.md</code>，仅变化时注入以保持 prompt 前缀缓存，<code>namespace</code> 由应用代码解析）→ 持久执行（Temporal/DBOS 等）。<strong>不内置语义检索</strong>（字面文本搜索）。局限：Harness 仍 0.x、API 变动。ai.pydantic.dev"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑯ LangChain Deep Agents — 长任务 harness",
+      "html": "⑯ LangChain Deep Agents — 长任务 harness",
+      "anchor": "s-119"
+    },
+    {
+      "type": "paragraph",
+      "html": "基于 LangGraph 的 batteries-included harness（2026-03 发布，MIT，1.0 前 API 可变）。上下文工程四件套：<strong>输入上下文 / 压缩（大输出落盘）/ 隔离（子 agent 只回传最终）/ 长期记忆（虚拟文件系统跨线程）</strong>。中间件栈：Filesystem / SubAgent / Summarization / AnthropicPromptCaching / PatchToolCalls（TodoList 自 v0.7 需显式启用）。局限：抽象厚，低层控制需回退 LangGraph。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑰ Mastra — TypeScript 全家桶",
+      "html": "⑰ Mastra — TypeScript 全家桶",
+      "anchor": "s-121"
+    },
+    {
+      "type": "paragraph",
+      "html": "Agents + Workflows（typed <code>.then/.commit</code>、重试分支）+ Server + Studio + scorers/tracing。记忆四类：Message history / Working memory（Markdown 便签或 Zod schema，<strong>默认 resource 作用域跨线程共享</strong>）/ Semantic recall / Observational memory（后台 agent 压缩旧消息，需存储适配器否则静默关闭）。支持 <code>scopes</code>（org:/resource:/thread:）。mastra.ai"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑱ Dify — 低代码 LLMOps",
+      "html": "⑱ Dify — 低代码 LLMOps",
+      "anchor": "s-123"
+    },
+    {
+      "type": "paragraph",
+      "html": "多服务容器编排（Flask API + Celery + Next.js + Postgres/Redis/向量库）；新版拆出 <code>dify-agent</code>（FastAPI+pydantic-ai）与 <code>dify-agent-runtime</code>（Go，landlock 沙箱）。记忆：Chatflow 多轮 + 会话变量 + <code>TokenBufferMemory</code>；Workflow 无内置记忆。优点 RAG/知识库开箱，代价多容器运维、自定义粒度受限。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑲ Flowise — ⚠ 已归档",
+      "html": "⑲ Flowise — ⚠ 已归档",
+      "anchor": "s-125"
+    },
+    {
+      "type": "paragraph",
+      "html": "LangChain.js 节点可视化包装，Agentflow v2 支持多 agent 图/HITL/MCP。<strong>2026-08 仓库归档、2026-08-31 EOL</strong>，核心团队退出，代码留作 Apache 2.0 供 fork；官方解释「开发者转向编码 agent，刚性低代码工作流触复杂度上限」。归档前版本有 CVE-2025-59528（CVSS 10.0，需 ≥3.0.6）。<strong>新建项目不要选</strong>。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.4 选型速查（2026-12）",
+      "html": "2.4 选型速查（2026-12）",
+      "anchor": "s-127"
+    },
+    {
+      "type": "table",
+      "head": [
+        "需求",
+        "首选",
+        "备选"
+      ],
+      "rows": [
+        [
+          "记忆就是产品 / 跨会话画像",
+          "Letta",
+          "Mastra observational memory"
+        ],
+        [
+          "企业合规、图式确定性",
+          "Microsoft Agent Framework",
+          "LangGraph"
+        ],
+        [
+          "旧 AutoGen 项目迁移",
+          "AF（官方继任）",
+          "AG2（社区谱系）"
+        ],
+        [
+          "最小抽象 / 代码即动作",
+          "smolagents（配沙箱）",
+          "—"
+        ],
+        [
+          "自托管多租户",
+          "Agno AgentOS",
+          "Dify"
+        ],
+        [
+          "TypeScript 产品",
+          "Mastra",
+          "—"
+        ],
+        [
+          "OpenAI 前沿模型 + 沙盒工作区",
+          "OpenAI Agents SDK（锁版本）",
+          "—"
+        ],
+        [
+          "深度研究/编码长任务",
+          "Deep Agents",
+          "LangGraph"
+        ],
+        [
+          "低代码可视化",
+          "Dify",
+          "Flowise 仅存量/fork"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>版本号警示</strong>：AF 分布式运行时口径不一；PydanticAI Harness 0.x、Deep Agents 未发 1.0、Agno 3.x 均在变动期；引用前看仓库 tag。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "三、无人值守自主任务系统（20 项）",
+      "html": "三、无人值守自主任务系统（20 项）",
+      "anchor": "s-131"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.1 核心原语与六要素",
+      "html": "3.1 核心原语与六要素",
+      "anchor": "s-132"
+    },
+    {
+      "type": "table",
+      "head": [
+        "范式",
+        "机制",
+        "代表"
+      ],
+      "rows": [
+        [
+          "ReAct",
+          "Thought→Action→Observation",
+          "所有现代 agent 默认循环"
+        ],
+        [
+          "Plan-Execute-Replan",
+          "子任务队列 + 反馈重排",
+          "通用长程"
+        ],
+        [
+          "Reflexion",
+          "Actor/Evaluator/Self-Reflection + episodic memory",
+          "arXiv:2303.11366，HumanEval 91.0%"
+        ],
+        [
+          "CodeAct",
+          "可执行代码统一动作空间",
+          "arXiv:2402.01030，+20% 成功率、少约 30% 动作"
+        ],
+        [
+          "ACI",
+          "为 LM 专设命令与反馈格式",
+          "SWE-agent，比 shell-only +64%"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>harness engineering 六要素</strong>：① 记忆/检查点；② 沙箱权限（每任务隔离容器、默认断网）；③ 自验证（外部确定性检查挂 Stop hook）；④ 上下文（压缩 + 子代理隔离 + 分区加载）；⑤ 失败恢复（预算/回滚/反思/人工接管）；⑥ 可观测（引用、日志、测试输出作证据链）。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.2 v1 已有九系统（精简复盘）",
+      "html": "3.2 v1 已有九系统（精简复盘）",
+      "anchor": "s-135"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "① Devin / SWE 系列（闭源）",
+      "html": "① Devin / SWE 系列（闭源）",
+      "anchor": "s-136"
+    },
+    {
+      "type": "paragraph",
+      "html": "shell+编辑器+浏览器+沙箱；评测严谨（移除 git remote、限时 45 分钟、结束重放原始测试防作弊），SWE-bench 13.86%，72% 通过题需 10 分钟以上。<strong>局限</strong>：闭源、厂商数字混用 harness；SWE-2.1 训练中沙箱 canary 逃逸触发四次。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "② SWE-agent — ACI",
+      "html": "② SWE-agent — ACI",
+      "anchor": "s-138"
+    },
+    {
+      "type": "paragraph",
+      "html": "小而简单的动作集 + guardrails + 每轮简明反馈；GPT-4 Turbo 全量 12.47%、HumanEvalFix 约 87.7%；ACI 比 shell-only 相对 +64%；均值 $1.59/实例。arXiv:2405.15793"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "③ OpenHands（原 OpenDevin）",
+      "html": "③ OpenHands（原 OpenDevin）",
+      "anchor": "s-140"
+    },
+    {
+      "type": "paragraph",
+      "html": "Agent 抽象 + <strong>只追加事件流</strong>（含累计成本与委派元数据）+ Docker Runtime。事件流可复现可审计；内置 15 个 benchmark。arXiv:2407.16741（ICLR 2025）"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "④ AutoGPT — 历史地位警示",
+      "html": "④ AutoGPT — 历史地位警示",
+      "anchor": "s-142"
+    },
+    {
+      "type": "paragraph",
+      "html": "Classic 明确 unsupported、含已知漏洞仅供教育；Platform 是 block 图 builder，PolyForm Shield 1.0（非 OSI、含竞品限制）；无官方迁移工具。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑤ Claude Code — 工业级 harness",
+      "html": "⑤ Claude Code — 工业级 harness",
+      "anchor": "s-144"
+    },
+    {
+      "type": "paragraph",
+      "html": "七种 steer（CLAUDE.md/rules/skills/subagents/hooks/output styles/system prompt）；自动 compaction、每提示 checkpoint、<code>/rewind</code> 跨 session；子代理独立上下文只回传最终结果、可嵌套 5 层；Stop hook 强制验证（连续阻断 8 次强制结束）。<strong>局限</strong>：规则匹配工具调用而非意图；每轮全量重发上下文成本高。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑥ Codex — 云端隔离",
+      "html": "⑥ Codex — 云端隔离",
+      "anchor": "s-146"
+    },
+    {
+      "type": "paragraph",
+      "html": "每会话独立容器、任务期间禁网；AGENTS.md 多层级；每任务提供引用/日志/测试输出证据链；官方称 GPT-5-Codex 可独立工作 7 小时以上。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑦ Cline — Plan/Act + shadow Git",
+      "html": "⑦ Cline — Plan/Act + shadow Git",
+      "anchor": "s-148"
+    },
+    {
+      "type": "paragraph",
+      "html": "Plan 只读探索、Act 保留上下文；独立 shadow Git 每次调用提交、三种恢复；Focus Chain 每 6 条重注 todo；<code>/deep-planning</code> 产出计划后开干净上下文新任务。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑧ Aider — 终端结对",
+      "html": "⑧ Aider — 终端结对",
+      "anchor": "s-150"
+    },
+    {
+      "type": "paragraph",
+      "html": "code/ask/help + architect 模式；tree-sitter repo map 按对话挑签名；每次改动自动 commit + lint/test。<strong>局限</strong>：无沙箱/权限栈、无跨会话 checkpoint、一次一仓，是结对非无人值守。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑨ OpenManus / Manus",
+      "html": "⑨ OpenManus / Manus",
+      "anchor": "s-152"
+    },
+    {
+      "type": "paragraph",
+      "html": "OpenManus：MIT、模型无关、工具含 PythonExecute/搜索/browser-use；<strong>不支持断点续传</strong>。Manus：闭源、每会话专属云 VM、多代理 + CodeAct，Wide Research 可调度上百完整实例。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.3 v2 新增七系统",
+      "html": "3.3 v2 新增七系统",
+      "anchor": "s-154"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑩ Agentless — 故意「不做 agent」",
+      "html": "⑩ Agentless — 故意「不做 agent」",
+      "anchor": "s-155"
+    },
+    {
+      "type": "paragraph",
+      "html": "固定三阶段——<strong>localization</strong>（层级：文件→类/函数→编辑位置，LLM + 经典 IR）→ <strong>repair</strong>（生成多个候选 diff）→ <strong>patch validation</strong>（回归测试 + 生成复现测试筛选重排）。作者指出 agent 三类问题：工具抽象复杂、规划失控（常 30–40 轮）、自我反思弱。SWE-bench Lite 原论文 GPT-4o <strong>27.33%</strong>（82 修复，$0.34/issue）；2024-12 接 Claude 3.5 Sonnet 后 Lite <strong>40.7% / Verified 50.8%</strong>。<strong>局限</strong>：不探索不回溯，难处理需探索性问题；作者发现 Lite 存在金标准 patch 藏在描述（4.3%）、缺关键信息（10%）、误导解法（5%），提出过滤版 Lite-S。arXiv:2407.01489"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑪ mini-SWE-agent — 约 100 行复现有效基线",
+      "html": "⑪ mini-SWE-agent — 约 100 行复现有效基线",
+      "anchor": "s-157"
+    },
+    {
+      "type": "paragraph",
+      "html": "约 100 行 Python（+env/model/script 共约 200 行），<code>subprocess.run</code> 让每个动作互相独立（不保持有状态 shell），历史完全线性便于调试；支持 local/docker/podman/singularity/apptainer。官网称 &gt;74% SWE-bench Verified；SWE-bench 官方现用其作统一 harness：Claude 4.5 Opus (high) 76.8%（$0.75）、Gemini 3 Flash 75.8%（$0.36）、MiniMax M2.5 75.8%（$0.07）。<strong>局限</strong>：无状态 shell 弱于 SWE-agent 专用 ACI；价值在于<strong>公平基线与可复制性</strong>。mini-agent.ai"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑫ SWE-Gym — 第一个面向「训练」的 SWE 环境",
+      "html": "⑫ SWE-Gym — 第一个面向「训练」的 SWE 环境",
+      "anchor": "s-159"
+    },
+    {
+      "type": "paragraph",
+      "html": "2,438 个真实任务实例（11 个 Python 仓库，含可执行环境、单测、自然语言任务），另 Lite 234 / Raw 64,689；GPT-4o 与 Claude 3.5 Sonnet 采样轨迹做拒绝采样微调，训 ORM 做 best-of-n。&lt;500 条轨迹微调 +14% 绝对提升；配合 best-of-16 verifier 达 <strong>Verified 32.0% / Lite 26.0%</strong>（当时开源 SOTA）。<strong>局限</strong>：限 11 个 Python 仓库；标签来自专家轨迹而非 on-policy RL。ICML 2025 · arXiv:2412.21139"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑬ SWE-smith — 合成千级缺陷任务",
+      "html": "⑬ SWE-smith — 合成千级缺陷任务",
+      "anchor": "s-161"
+    },
+    {
+      "type": "paragraph",
+      "html": "把任意 Python 仓库做成 Docker 环境，用四种策略（程序实体/程序化修改/组合缺陷/PR 反向合并）合成破坏测试的任务，LM 生成 issue 风格描述；共享执行环境降存储。<strong>50k+ 实例、128 个仓库</strong>；SWE-agent-LM-32B 达 <strong>40.2% pass@1</strong>。NeurIPS 2025 D&amp;B Spotlight · arXiv:2504.21798。局限：合成 bug 与真实缺陷分布有差异、仅 Python。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑭ SWE-bench Multimodal",
+      "html": "⑭ SWE-bench Multimodal",
+      "anchor": "s-163"
+    },
+    {
+      "type": "paragraph",
+      "html": "517 个含视觉元素的真实 issue（截图/设计稿/示意图/视觉报错），多为 JS 前端；v2 保留 480 条可复现。ICLR 2025。初期最好 o3 GUIRepair 约 36%；2026 第三方普遍 43–46%，厂商自报更高需标注。局限：集小、噪声高、issue id 可能泄露 PR 号（部分评测禁网）。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑮ Gemini CLI",
+      "html": "⑮ Gemini CLI",
+      "anchor": "s-165"
+    },
+    {
+      "type": "paragraph",
+      "html": "Apache 2.0 开源终端 agent；Gemini 3、1M 上下文、多模态、Google Search grounding、MCP；GEMINI.md、checkpointing、hooks、Plan 模式、subagents、headless。<strong>免费额度 60 req/min、1000 req/day</strong>。局限：主要对接 Gemini，安全基于工具确认+信任文件夹+沙箱，长期无人值守需额外封装。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑯ OpenCode",
+      "html": "⑯ OpenCode",
+      "anchor": "s-167"
+    },
+    {
+      "type": "paragraph",
+      "html": "MIT 开源编码 agent，桌面/TUI/移动端/SDK 四入口；经 Models.dev 接入 <strong>200+ 供应商</strong>（含本地模型）；多会话并行、插件、MCP、自定义 agent、SKILL.md、<code>/undo</code>。模型中立性强；代价是默认配置较重、需自选模型。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑰ Amp（Sourcegraph）",
+      "html": "⑰ Amp（Sourcegraph）",
+      "anchor": "s-169"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>有观点的设计</strong>：不做模型选择器，只给 Smart（Claude Opus 4.5 + 完整 sub-agent）与 Rush（快省）两模式；专用 <strong>Finder</strong> sub-agent（基于十年 code search 经验）与 <strong>Oracle</strong>（深度推理外包，创始人称约八成问题直接解决）；Orbs（每线程一远程机器，关笔记本仍继续）、Portals、Multiplayer、Linear/CI/schedule 触发。局限：控制权换简单性、云端数据外流依赖；案例接近宣传。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑱ Kiro（AWS）",
+      "html": "⑱ Kiro（AWS）",
+      "anchor": "s-171"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>Spec-driven Development</strong>：提示→requirements（EARS 表示法）→design→tasks→并行 agent 实现；自动化推理检查需求矛盾，property-based tests 查边界；steering 规则、hooks、MCP、ACP 协议、多端。优势结构化可评审；代价「比直接写代码慢」但质量与文档更好；credit 计费需预期管理。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑲ Cursor Agent 模式",
+      "html": "⑲ Cursor Agent 模式",
+      "anchor": "s-173"
+    },
+    {
+      "type": "paragraph",
+      "html": "读写代码/搜索/调用 MCP/终端/联网，递归执行工具至完成；Yolo 模式、guardrails 允许拒绝清单、Rules、Skills、TDD/Git PR 工作流、浏览器截图自测。⚠ 历史上 agent 有<strong>最多 25 次工具调用</strong>上限，达到需手动 Continue；长对话易偏题，官方建议适时新开对话。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.4 评测基准（6 项）",
+      "html": "3.4 评测基准（6 项）",
+      "anchor": "s-175"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "⑳ WebArena",
+      "html": "⑳ WebArena",
+      "anchor": "s-176"
+    },
+    {
+      "type": "paragraph",
+      "html": "自托管可复现网页环境（Docker，9 万商品/12.7 万帖子/300 仓库），文本 DOM + 截图两种观测，<strong>812 个模板任务</strong>，按<strong>功能正确性</strong>评分而非动作序列。原论文 GPT-4 CoT 11.70%（去不可完成提示后 14.41%），人类 78.24%；WebArena-Verified 2026 已有 Kimi K3 71.6% 等（多为自报）。局限：环境重、模板变体难度差异大。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉑ OSWorld",
+      "html": "㉑ OSWorld",
+      "anchor": "s-178"
+    },
+    {
+      "type": "paragraph",
+      "html": "真实计算机环境（Ubuntu/Windows/macOS），<strong>369 个任务</strong> + 43 Windows 任务，134 个执行式评测函数。原论文人类 &gt;72.36%，最好模型仅 12.24%；OSWorld-Verified 2026 前列约 86%，但不同步数上限不可比。OSWorld-G 的 grounding 改善可把成绩从 23% 提到 51%。局限：虚拟机环境脆弱；2026-06 宣布 OSWorld 2.0。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉒ τ-bench / τ² / τ³",
+      "html": "㉒ τ-bench / τ² / τ³",
+      "anchor": "s-180"
+    },
+    {
+      "type": "paragraph",
+      "html": "语言模型模拟用户与 agent 动态对话，agent 持领域 API 与政策指南；按对话结束时的<strong>数据库状态</strong>评分；提出 <strong>pass^k</strong> 衡量一致性。原论文 GPT-4o 成功率 &lt;50%、零售域 pass^8 &lt;25%。τ² 加双控制与电信域；τ³ 加全双工语音 τ-voice、知识检索 τ-knowledge、银行业。局限：高度依赖用户模拟器与判定协议。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉓ BFCL",
+      "html": "㉓ BFCL",
+      "anchor": "s-182"
+    },
+    {
+      "type": "paragraph",
+      "html": "Berkeley Function Calling Leaderboard：AST 评测（v1）→ 企业函数（v2）→ 多轮（v3）→ agentic 整体（v4）；区分原生 FC 与 Prompt 模式，评幻觉/相关性/格式/延迟/成本。2026-04 Overall 前五：Claude Opus 4.5 (FC) 77.47%。局限：不是开放式自主行动评测，自报与独立运行混合，FC 与 Prompt 不可混比。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉔ AgentBench",
+      "html": "㉔ AgentBench",
+      "anchor": "s-184"
+    },
+    {
+      "type": "paragraph",
+      "html": "8 个交互环境多轮评测（ICLR 2024）；GPT-4 总分 4.41，开源 chatglm2 仅 1.31；主要失败是步数上限 TLE 而非上下文长度。现多作历史基线。"
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "㉕ METR 时间跨度",
+      "html": "㉕ METR 时间跨度",
+      "anchor": "s-186"
+    },
+    {
+      "type": "paragraph",
+      "html": "指标是 <strong>50% time horizon</strong>——agent 以 50% 概率能独立完成的任务对应的人类专家耗时；拟合成功率随人类时长的逻辑回归曲线，每任务跑 6 次，人工检查 reward hack。原论文约<strong>每 7 个月翻倍</strong>，2026-11 更新为约 <strong>3.6 个月</strong>；GPT-5.1-Codex-Max 50% 约 2h40m，第三方榜 Claude Opus 4.6 约 11h59m。<strong>局限</strong>：置信区间宽常重叠；&gt;16 小时测量不可靠；任务限软件/ML/安全可自动评分领域；视觉计算机操作时间跨度比软件短 40–100 倍。arXiv:2503.14499"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.5 评测口径总结",
+      "html": "3.5 评测口径总结",
+      "anchor": "s-188"
+    },
+    {
+      "type": "table",
+      "head": [
+        "基准",
+        "测什么",
+        "陷阱"
+      ],
+      "rows": [
+        [
+          "SWE-bench / Verified",
+          "真实 issue 修复",
+          "Verified 已被 OpenAI 停报（≥59.4% 测试缺陷 + 污染）；Pro 约 30% 缺陷"
+        ],
+        [
+          "SWE-bench Multimodal",
+          "视觉软件任务",
+          "集小、噪声高"
+        ],
+        [
+          "OSWorld",
+          "桌面跨应用操作",
+          "环境脆弱、步数上限不可比"
+        ],
+        [
+          "WebArena",
+          "网页操作",
+          "模板变体难度差大"
+        ],
+        [
+          "τ-bench",
+          "工具+用户对话+规则",
+          "协议差异导致同模型分数差异明显"
+        ],
+        [
+          "BFCL",
+          "函数调用 API",
+          "非开放式自主行动"
+        ],
+        [
+          "AgentBench",
+          "多环境（历史基线）",
+          "任务偏老"
+        ],
+        [
+          "METR",
+          "长周期连续刻度",
+          "CI 宽、领域受限"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>三条读榜原则</strong>：① 系统 + 脚手架决定分数——同模型换 harness 可差 10–20 个百分点；② 优先看「是否审计 harness + 是否公开轨迹 + 成本与步数」而非单一百分比；③ 生产选型叠加自建私有任务集。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "四、与知识库的衔接与补录建议",
+      "html": "四、与知识库的衔接与补录建议",
+      "anchor": "s-192"
+    },
+    {
+      "type": "paragraph",
+      "html": "库内相关条目按能力码分散：KV 55 条（C1 23 / C2 14 / C3 8 / C4 14 / C10 11）；多 Agent 97 条（A10 53 / A2 29 / A5 19）；自主任务 148 条（A3 19 / A6 26 / A7 34 / B5 17 / F10 27 / F5 34）。"
+    },
+    {
+      "type": "paragraph",
+      "html": "v1 已列 6 个补录建议；v2 新增建议如下（均须走既有流水线，不得直接编辑方向文档）："
+    },
+    {
+      "type": "table",
+      "head": [
+        "项目",
+        "建议主码",
+        "理由",
+        "来源"
+      ],
+      "rows": [
+        [
+          "deepseek-ai/DeepSeek-V2（MLA）",
+          "C2 / C1",
+          "模型级 KV 压缩，C2 缺模型结构维度",
+          "arXiv:2405.04434"
+        ],
+        [
+          "jy-yuan/KIVI",
+          "C4 / C2",
+          "2-bit KV 量化，补 KVQuant 之外的免调优方案",
+          "arXiv:2402.02750"
+        ],
+        [
+          "microsoft/sarathi-serve",
+          "C1 / C2",
+          "chunked prefill 经典，补调度维度",
+          "arXiv:2403.02310"
+        ],
+        [
+          "FMInference/FlexGen",
+          "C1 / C5",
+          "单 GPU offload，补离线批量场景",
+          "arXiv:2303.06865"
+        ],
+        [
+          "lhao499/llm_large_context（Ring Attention）",
+          "C3",
+          "分布式长序列",
+          "arXiv:2310.01889"
+        ],
+        [
+          "letta-ai/letta",
+          "A8 / A2",
+          "状态化 agent 与记忆块、sleep-time",
+          "arXiv:2310.08560 / 2504.13171"
+        ],
+        [
+          "microsoft/agent-framework",
+          "A10",
+          "AutoGen/SK 官方继任",
+          "learn.microsoft.com"
+        ],
+        [
+          "huggingface/smolagents",
+          "A1 / F12",
+          "代码即动作、最小抽象",
+          "huggingface.co/docs/smolagents"
+        ],
+        [
+          "agno-agi/agno",
+          "A10 / F3",
+          "自托管多租户运行时",
+          "docs.agno.com"
+        ],
+        [
+          "pydantic/pydantic-ai",
+          "A9 / A5",
+          "类型安全 + StepPersistence",
+          "ai.pydantic.dev"
+        ],
+        [
+          "OpenAutoCoder/Agentless",
+          "A3 / A13",
+          "「不做 agent」的固定流水线基线",
+          "arXiv:2407.01489"
+        ],
+        [
+          "swe-agent/mini-swe-agent",
+          "A3 / A13",
+          "约 100 行的公平基线",
+          "mini-agent.ai"
+        ]
+      ],
+      "cols": 4
+    },
+    {
+      "type": "quote",
+      "html": "补录流程：检索 → verify → README/evidence → <code>_research11</code> 规格 → <code>_gap_spec_check11.py</code> → <code>_gen_new11.py</code> → <code>_apply_additions.py</code> → 全链路重建 → 四项验收（深审计/可重建/幂等/条目落位）。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "五、版本口径与风险提示（扩充）",
+      "html": "五、版本口径与风险提示（扩充）",
+      "anchor": "s-198"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        {
+          "level": 0,
+          "html": "<strong>数字版本差异</strong>：DistServe v1（4.48×/10.2×）与 v3（7.4×/12.6×）；Mooncake 以 FAST 2025 正式版（59%–498%）为准，非 arXiv v1 的 525%/75%；vLLM PagedAttention 原始 kernel 文档已过时；前缀缓存 V0 默认关、V1 默认开。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>项目状态</strong>：AutoGen 已归档 → MAF / AG2 是不同项目；Swarm 已归档仅教学；<strong>Flowise 2026-08 归档 EOL</strong>；AutoGPT Classic 不支持、Platform 为 PolyForm Shield（非 OSI）；Semantic Kernel 进入维护、官方荐 AF。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>许可边界</strong>：Dify Apache 2.0 附「不得用源码搭竞争云服务」限制；Devin / Manus / Amp 闭源或部分闭源。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>评测污染</strong>：SWE-bench Verified 已被 OpenAI 停报、Pro 约 30% 缺陷；榜单分数非能力真值，需连版本与评测方一起引用。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>精度与安全</strong>：KV 压缩/驱逐收益须在自身负载做单变量 A/B；多 Agent 与自主任务引入提示注入、越权副作用、沙箱逃逸（Cognition 自报四次 canary）；生产必须把确定性验证、deny 规则、OS 沙箱、预算时限作为硬配置。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>状态架构风险</strong>：Letta 记忆腐化与 silent drift；PydanticAI Harness 0.x / Deep Agents 未 1.0 / Agno 3.x API 变动；AF 分布式运行时口径不一。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<strong>证据缺口声明</strong>：FlashDecoding、TRT-LLM 优先级驱逐基准、HiCache 具体 benchmark 主要来自官方工程博客而非同行评审；Letta sleep-time 的第三方「会话扩展」数字为转引，以原论文为准。",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "主要来源索引（扩充）",
+      "html": "主要来源索引（扩充）",
+      "anchor": "s-201"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>KV Cache 论文</strong>：2205.14135 / 2307.08691（FA）/ 2303.06865（FlexGen）/ 2305.13245（GQA）/ 2308.16369 + 2403.02310（Sarathi）/ 2309.00071（YaRN）/ 2309.06180（PagedAttention）/ 2309.17453（StreamingLLM）/ 2310.01889 + 2311.09431（Ring/Striped）/ 2310.07240（CacheGen）/ 2312.07104（SGLang）/ 2401.09670（DistServe）/ 2401.18079（KVQuant）/ 2402.02750（KIVI）/ 2404.14469（SnapKV）/ 2405.04434（MLA）/ 2405.05254（YOCO）/ 2405.12981（CLA）/ 2406.09297（MLKV）/ 2407.00079（Mooncake）/ 2501.01005（FlashInfer）/ 2502.07864（TransMLA）/ 2510.09665（LMCache）"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>多 Agent 论文</strong>：2303.17760 / 2307.07924 / 2308.00352 / 2308.08155 / 2310.08560（MemGPT）/ 2402.14034 / 2411.04468 / 2504.13171（Sleep-time）；综述 2501.06322 / 2502.14321"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>自主任务论文</strong>：2210.03629 / 2303.11366 / 2304.03442 / 2307.03172 / 2310.06770 / 2402.01030 / 2405.15793 / 2407.01489（Agentless）/ 2407.16741 / 2410.03859（SWE-MM）/ 2412.21139（SWE-Gym）/ 2503.14499（METR）/ 2504.21798（SWE-smith）"
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>官方文档</strong>：docs.vllm.ai · docs.sglang.ai · nvidia.github.io/TensorRT-LLM · docs.lmcache.ai · langchain-ai.github.io/langgraph · docs.crewai.com · docs.agentscope.io · docs.letta.com · learn.microsoft.com/agent-framework · huggingface.co/docs/smolagents · docs.agno.com · ai.pydantic.dev · mastra.ai · docs.dify.ai · openai.github.io/openai-agents-python · anthropic.com/research/building-effective-agents · code.claude.com/docs · docs.cline.bot · aider.chat · tbench.ai · taubench.com · gorilla.cs.berkeley.edu · os-world.github.io · webarena.dev · metr.org/time-horizons"
+    }
+  ]
+}

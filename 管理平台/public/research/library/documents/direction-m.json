@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-m",
+  "meta": {
+    "title": "能力方向 M. 移动端能力（M1-M9）",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "架构",
+      "治理",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/能力方向_M_移动端能力.md",
+      "format": "md",
+      "bytes": 177978,
+      "sha256": "b4daa36a5b70422c465a73419accab8fd3b66896dc9d8ad225ff472a21e380b1",
+      "mtime": "2026-12-19T11:27:12.719Z"
+    },
+    "summary": "端侧推理引擎、移动 App、手机 GUI Agent、端侧语音、移动架构/集成、浏览器端 WebGPU、隐私生态/相册/家庭语音、车载与 TinyML。机制拆解见原《移动端专项》。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 M. 移动端能力（M1-M9）",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（M1–M9，共 9 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "端侧推理引擎与浏览器端推理（22 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. MediaPipe",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. ncnn",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. WebLLM",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. Transformers.js",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. tfjs-models",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. PowerInfer",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. jetson-inference",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. Nexa SDK",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. Paddle-Lite",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. gemma.cpp",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. LiteRT-LM",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. engine",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. coremltools",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. jetson-containers",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. LiteRT",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. optimum",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "17. wllama",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "18. ai-edge-torch",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "19. pooled",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "20. crabml",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "21. diffusers.js",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "22. ONNX Runtime",
+      "anchor": "s-32"
+    },
+    {
+      "level": 2,
+      "text": "移动应用与手机 GUI Agent（38 项）",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "1. Termux",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "2. DSH Go",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "3. Open-AutoGLM",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "4. AI Edge Gallery",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "5. artemis",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "6. cactus",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "7. Mika",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "8. mobile-mcp",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "9. RTranslator",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "10. Moondream",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "11. Operit",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "12. droidrun",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "13. PocketPal AI",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "14. rikkahub",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "15. Mobile-Agent",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "16. FIRERPA",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "17. phone-harness",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "18. AppAgent",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "19. esp32-iphone-agent",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "20. Enchanted",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "21. AidLearning-FrameWork",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "22. iPhone-use",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "23. andee",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "24. mobile-agent-testers",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "25. local-dream",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "26. OGAM",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "27. DSHA",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "28. LLMFarm",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "29. ollama-app",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "30. MobileLLM",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "31. UI-Venus",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "32. androidworld",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "33. EdgeTAM",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "34. mobile-vision",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "35. mobilegym",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "36. MobiLlama",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "37. android-agent",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "38. SmolVLM 家族",
+      "anchor": "s-71"
+    },
+    {
+      "level": 2,
+      "text": "端侧语音与隐私生态（19 项）",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "1. Immich",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "2. RuView",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "3. Home Assistant",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "4. PhotoPrism",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "5. frigate",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "6. ente",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "7. sherpa-onnx",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "8. Vosk",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "9. Moonshine",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "10. librephotos",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "11. argmax-oss-swift",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "12. porcupine",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "13. lap",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "14. fugleramme",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "15. openWakeWord",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "16. Transcribro",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "17. Wyoming",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "18. Arion",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "19. tinyasr",
+      "anchor": "s-91"
+    },
+    {
+      "level": 2,
+      "text": "移动 SDK、车载与 TinyML（15 项）",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "1. openpilot",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "2. apollo",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "3. runanywhere-sdks",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "4. tflite-micro",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "5. MLX Swift",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "6. uTensor",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "7. autowareuniverse",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "8. react-native-executorch",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "9. react-native-ai",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "10. TinyMaix",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "11. emlearn",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "12. alan-sdk-reactnative",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "13. askui-python-sdk",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "14. CMSIS-NN",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "15. fluttergemma",
+      "anchor": "s-107"
+    }
+  ],
+  "blocks": []
+}

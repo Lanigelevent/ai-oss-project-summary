@@ -43,6 +43,7 @@ const IDS = {
   '归档/主题研究_底层架构三专题_2026-12-14.md': 'theme-infra-three-topics-2026-12-14',
   '归档/主题研究_底层架构三专题_扩充版_2026-12-14.md': 'theme-infra-three-topics-extended-2026-12-14',
   '归档/研究成果总集成_2026-12-14.md': 'theme-research-integration-2026-12-14',
+  '归档/Agent工程化研究-最终版.md': 'report-agent-engineering-final-2026-12-22',
   '归档/_wave3_themes.md': 'working-wave3-themes',
   '归档/_历史体检结论_2026-11-20.md': 'legacy-audit-2026-11-20',
   '归档/_历史体检结论_按当前分组口径重归_2026-11-27.md': 'legacy-audit-regrouped-2026-11-27',
@@ -58,6 +59,8 @@ const IDS = {
   '管理平台/public/research/知识库.html': 'html-knowledge-assets',
   '管理平台/public/research/知识库文档.html': 'html-knowledge-docs'
 };
+
+const AGENT_ENGINEERING_SUMMARY = '以 2023-12 至 2026-12 的 143 期技术媒体清单（749 条记录、691 个项目、13 个门类）为样本，结合 bootstrap、Hill 估计与工程实测，归纳信息、动作、真值、回归四条失效边界，给出 29 条可证伪预测、MRA 落地蓝图与 f·L 治理阈值；核心结论：Agent 工程化是把不可判定判断外置到可判定系统组件。';
 
 const ROOT_TO_APP = {
   '研究展示/底层架构专题研究_2026-12-14.html': '管理平台/public/research/专题v1.html',
@@ -400,6 +403,7 @@ addTextAsset('归档/_历史体检结论_按当前分组口径重归_2026-11-27.
 addTextAsset('归档/_归档说明.md', 'guide', 'guide', { fullText: false });
 // 专项报告
 for (const f of filesIn('归档/项目研究库/reports', /\.md$/)) addTextAsset(f, 'report', 'display', { fullText: true });
+addTextAsset('归档/Agent工程化研究-最终版.md', 'report', 'display', { fullText: true, summary: AGENT_ENGINEERING_SUMMARY });
 // 方向文档（大纲）
 for (const f of filesIn('知识库', /^能力方向_[A-M]_.+\.md$/)) addTextAsset(f, 'direction', 'display', { fullText: false });
 // 索引（大纲）

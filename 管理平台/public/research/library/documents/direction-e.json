@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-e",
+  "meta": {
+    "title": "能力方向 E. 内容生成能力",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/能力方向_E_内容生成能力.md",
+      "format": "md",
+      "bytes": 388661,
+      "sha256": "51ccd3503fec4f0b0c8a8b7bb6c0df5f82f1ccb8bf1781431c77536f8c1b9ee6",
+      "mtime": "2026-12-19T11:27:12.233Z"
+    },
+    "summary": "图像/视频/TTS/语音克隆/变声/ASR/数字人/歌曲/3D/版面保持翻译/自动成片/字幕/身份保持/图像修复。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 E. 内容生成能力",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（E1–E14，共 14 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "图像生成、修复与身份保持（44 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. A1111 webui",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. ComfyUI",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. Fooocus",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. Upscayl",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. tldraw",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. GFPGAN",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. Real-ESRGAN",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. diffusers",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. InvokeAI",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. generative-models",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. flux",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. pytorch-CycleGAN-and-pix2pix",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. IOPaint",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. video2x",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. CodeFormer",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. ml-stable-diffusion",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "17. ComfyUI-Manager",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "18. stable-diffusion-webui-colab",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "19. DiffSynth-Studio",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "20. stable-diffusion-webui-forge",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "21. InstantID",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "22. infinite-canvas",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "23. krita-ai-diffusion",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "24. denoising-diffusion-pytorch",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "25. easydiffusion",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "26. PhotoMaker",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "27. Sana",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "28. VAR",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "29. IC-Light",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "30. Qwen-Image",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "31. deep-image-prior",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "32. Final2x",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "33. ProPainter",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "34. Veyra-NRVideo",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "35. SwinIR",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "36. SimSwap",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "37. Kolors",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "38. DiffBIR",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "39. PuLID",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "40. NAFNet",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "41. ConsistentID",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "42. ConsisID",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "43. Stand-In",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "44. SenseNova U1.6 (商汤)",
+      "anchor": "s-54"
+    },
+    {
+      "level": 2,
+      "text": "视频生成与自动成片（35 项）",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "1. MoneyPrinterTurbo",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "2. HyperFrames",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "3. OpenMontage",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "4. Recordly",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "5. hypit",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "6. Pixelle-Video",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "7. Open-Sora",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "8. Toonflow-app",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "9. autoclip",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "10. openmotion",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "11. Wan2.2",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "12. FramePack",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "13. waoowaoo",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "14. palmier-pro",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "15. MoneyPrinter",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "16. ViMax",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "17. CogVideo",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "18. HunyuanVideo",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "19. Open-Sora-Plan",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "20. NarratoAI",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "21. LTX-Video",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "22. LTX-2",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "23. ShortGPT",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "24. SkyReels-V2",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "25. podcastfy",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "26. ComfyUI-WanVideoWrapper",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "27. FunClip",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "28. auto-editor",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "29. VideoCrafter",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "30. FastVideo",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "31. stable-diffusion-videos",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "32. TiktokAutoUploader",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "33. ViralCutter",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "34. AIEVv2",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "35. MAGI-2 (Sand.ai 视频)",
+      "anchor": "s-90"
+    },
+    {
+      "level": 2,
+      "text": "语音生成、克隆与歌声转换（54 项）",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "1. VoiceStudio",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "2. GPT-SoVITS",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "3. voicebox",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "4. Real-Time-Voice-Cloning",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "5. VibeVoice",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "6. coqui-ai/TTS",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "7. VoxCPM",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "8. ChatTTS",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "9. RVC",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "10. OpenVoice",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "11. MockingBird",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "12. fish-speech",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "13. spleeter",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "14. chatterbox",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "15. so-vits-svc",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "16. UVR",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "17. index-tts",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "18. CosyVoice",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "19. audiocraft",
+      "anchor": "s-110"
+    },
+    {
+      "level": 3,
+      "text": "20. voice-changer",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "21. ebook2audiobook",
+      "anchor": "s-112"
+    },
+    {
+      "level": 3,
+      "text": "22. dia",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "23. OmniVoice",
+      "anchor": "s-114"
+    },
+    {
+      "level": 3,
+      "text": "24. ACE-Step-1.5",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "25. F5-TTS",
+      "anchor": "s-116"
+    },
+    {
+      "level": 3,
+      "text": "26. Qwen3-TTS",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "27. csm",
+      "anchor": "s-118"
+    },
+    {
+      "level": 3,
+      "text": "28. YuE",
+      "anchor": "s-119"
+    },
+    {
+      "level": 3,
+      "text": "29. voice-pro",
+      "anchor": "s-120"
+    },
+    {
+      "level": 3,
+      "text": "30. kokoro",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "31. Amphion",
+      "anchor": "s-122"
+    },
+    {
+      "level": 3,
+      "text": "32. EmotiVoice",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "33. mlx-audio",
+      "anchor": "s-124"
+    },
+    {
+      "level": 3,
+      "text": "34. ChatTTS-ui",
+      "anchor": "s-125"
+    },
+    {
+      "level": 3,
+      "text": "35. Zonos",
+      "anchor": "s-126"
+    },
+    {
+      "level": 3,
+      "text": "36. espeak-ng",
+      "anchor": "s-127"
+    },
+    {
+      "level": 3,
+      "text": "37. neutts",
+      "anchor": "s-128"
+    },
+    {
+      "level": 3,
+      "text": "38. LuxTTS",
+      "anchor": "s-129"
+    },
+    {
+      "level": 3,
+      "text": "39. ace-step-ui",
+      "anchor": "s-130"
+    },
+    {
+      "level": 3,
+      "text": "40. ACE-Step",
+      "anchor": "s-131"
+    },
+    {
+      "level": 3,
+      "text": "41. DiffSinger",
+      "anchor": "s-132"
+    },
+    {
+      "level": 3,
+      "text": "42. Kimi-Audio",
+      "anchor": "s-133"
+    },
+    {
+      "level": 3,
+      "text": "43. OpenUtau",
+      "anchor": "s-134"
+    },
+    {
+      "level": 3,
+      "text": "44. Applio",
+      "anchor": "s-135"
+    },
+    {
+      "level": 3,
+      "text": "45. stable-audio-tools",
+      "anchor": "s-136"
+    },
+    {
+      "level": 3,
+      "text": "46. seed-vc",
+      "anchor": "s-137"
+    },
+    {
+      "level": 3,
+      "text": "47. DDSP-SVC",
+      "anchor": "s-138"
+    },
+    {
+      "level": 3,
+      "text": "48. diff-svc",
+      "anchor": "s-139"
+    },
+    {
+      "level": 3,
+      "text": "49. NotaGen",
+      "anchor": "s-140"
+    },
+    {
+      "level": 3,
+      "text": "50. awesome-ai-voice",
+      "anchor": "s-141"
+    },
+    {
+      "level": 3,
+      "text": "51. scenema-audio",
+      "anchor": "s-142"
+    },
+    {
+      "level": 3,
+      "text": "52. MuLaCover",
+      "anchor": "s-143"
+    },
+    {
+      "level": 3,
+      "text": "53. EmoSphere++",
+      "anchor": "s-144"
+    },
+    {
+      "level": 3,
+      "text": "54. UtaiSynthesizer",
+      "anchor": "s-145"
+    },
+    {
+      "level": 2,
+      "text": "语音识别、对口型与数字人（33 项）",
+      "anchor": "s-146"
+    },
+    {
+      "level": 3,
+      "text": "1. whisper",
+      "anchor": "s-147"
+    },
+    {
+      "level": 3,
+      "text": "2. Deep-Live-Cam",
+      "anchor": "s-148"
+    },
+    {
+      "level": 3,
+      "text": "3. faceswap",
+      "anchor": "s-149"
+    },
+    {
+      "level": 3,
+      "text": "4. whisper.cpp",
+      "anchor": "s-150"
+    },
+    {
+      "level": 3,
+      "text": "5. meetily",
+      "anchor": "s-151"
+    },
+    {
+      "level": 3,
+      "text": "6. faster-whisper",
+      "anchor": "s-152"
+    },
+    {
+      "level": 3,
+      "text": "7. whisperX",
+      "anchor": "s-153"
+    },
+    {
+      "level": 3,
+      "text": "8. buzz",
+      "anchor": "s-154"
+    },
+    {
+      "level": 3,
+      "text": "9. FunASR",
+      "anchor": "s-155"
+    },
+    {
+      "level": 3,
+      "text": "10. LivePortrait",
+      "anchor": "s-156"
+    },
+    {
+      "level": 3,
+      "text": "11. NeMo",
+      "anchor": "s-157"
+    },
+    {
+      "level": 3,
+      "text": "12. HeyGem.ai",
+      "anchor": "s-158"
+    },
+    {
+      "level": 3,
+      "text": "13. SadTalker",
+      "anchor": "s-159"
+    },
+    {
+      "level": 3,
+      "text": "14. FluidVoice",
+      "anchor": "s-160"
+    },
+    {
+      "level": 3,
+      "text": "15. Wav2Lip",
+      "anchor": "s-161"
+    },
+    {
+      "level": 3,
+      "text": "16. openwhispr",
+      "anchor": "s-162"
+    },
+    {
+      "level": 3,
+      "text": "17. PaddleSpeech",
+      "anchor": "s-163"
+    },
+    {
+      "level": 3,
+      "text": "18. speechbrain",
+      "anchor": "s-164"
+    },
+    {
+      "level": 3,
+      "text": "19. seamlesscommunication",
+      "anchor": "s-165"
+    },
+    {
+      "level": 3,
+      "text": "20. WhisperLiveKit",
+      "anchor": "s-166"
+    },
+    {
+      "level": 3,
+      "text": "21. LiveTalking",
+      "anchor": "s-167"
+    },
+    {
+      "level": 3,
+      "text": "22. pyannote-audio",
+      "anchor": "s-168"
+    },
+    {
+      "level": 3,
+      "text": "23. Whisper (Const-me)",
+      "anchor": "s-169"
+    },
+    {
+      "level": 3,
+      "text": "24. espnet",
+      "anchor": "s-170"
+    },
+    {
+      "level": 3,
+      "text": "25. SenseVoice",
+      "anchor": "s-171"
+    },
+    {
+      "level": 3,
+      "text": "26. InfiniteTalk",
+      "anchor": "s-172"
+    },
+    {
+      "level": 3,
+      "text": "27. duix.ai",
+      "anchor": "s-173"
+    },
+    {
+      "level": 3,
+      "text": "28. MuseTalk",
+      "anchor": "s-174"
+    },
+    {
+      "level": 3,
+      "text": "29. LatentSync",
+      "anchor": "s-175"
+    },
+    {
+      "level": 3,
+      "text": "30. DeepFilterNet",
+      "anchor": "s-176"
+    },
+    {
+      "level": 3,
+      "text": "31. ClearerVoice-Studio",
+      "anchor": "s-177"
+    },
+    {
+      "level": 3,
+      "text": "32. EchoMimic",
+      "anchor": "s-178"
+    },
+    {
+      "level": 3,
+      "text": "33. Linly-Talker",
+      "anchor": "s-179"
+    },
+    {
+      "level": 2,
+      "text": "3D 生成、版面翻译与字幕工程（46 项）",
+      "anchor": "s-180"
+    },
+    {
+      "level": 3,
+      "text": "1. PDFMathTranslate",
+      "anchor": "s-181"
+    },
+    {
+      "level": 3,
+      "text": "2. openai-translator",
+      "anchor": "s-182"
+    },
+    {
+      "level": 3,
+      "text": "3. img2threejs",
+      "anchor": "s-183"
+    },
+    {
+      "level": 3,
+      "text": "4. sculta",
+      "anchor": "s-184"
+    },
+    {
+      "level": 3,
+      "text": "5. immersive-translate",
+      "anchor": "s-185"
+    },
+    {
+      "level": 3,
+      "text": "6. pyvideotrans",
+      "anchor": "s-186"
+    },
+    {
+      "level": 3,
+      "text": "7. lingbot-map",
+      "anchor": "s-187"
+    },
+    {
+      "level": 3,
+      "text": "8. VideoLingo",
+      "anchor": "s-188"
+    },
+    {
+      "level": 3,
+      "text": "9. pot-desktop",
+      "anchor": "s-189"
+    },
+    {
+      "level": 3,
+      "text": "10. LibreTranslate",
+      "anchor": "s-190"
+    },
+    {
+      "level": 3,
+      "text": "11. instant-ngp",
+      "anchor": "s-191"
+    },
+    {
+      "level": 3,
+      "text": "12. VideoCaptioner",
+      "anchor": "s-192"
+    },
+    {
+      "level": 3,
+      "text": "13. Hunyuan3D-2",
+      "anchor": "s-193"
+    },
+    {
+      "level": 3,
+      "text": "14. vggt",
+      "anchor": "s-194"
+    },
+    {
+      "level": 3,
+      "text": "15. KlicStudio",
+      "anchor": "s-195"
+    },
+    {
+      "level": 3,
+      "text": "16. TRELLIS",
+      "anchor": "s-196"
+    },
+    {
+      "level": 3,
+      "text": "17. TRELLIS.2",
+      "anchor": "s-197"
+    },
+    {
+      "level": 3,
+      "text": "18. zotero-pdf-translate",
+      "anchor": "s-198"
+    },
+    {
+      "level": 3,
+      "text": "19. nerfstudio",
+      "anchor": "s-199"
+    },
+    {
+      "level": 3,
+      "text": "20. manga-image-translator",
+      "anchor": "s-200"
+    },
+    {
+      "level": 3,
+      "text": "21. read-frog",
+      "anchor": "s-201"
+    },
+    {
+      "level": 3,
+      "text": "22. bilingualbookmaker",
+      "anchor": "s-202"
+    },
+    {
+      "level": 3,
+      "text": "23. video-subtitle-extractor",
+      "anchor": "s-203"
+    },
+    {
+      "level": 3,
+      "text": "24. ml-sharp",
+      "anchor": "s-204"
+    },
+    {
+      "level": 3,
+      "text": "25. modly",
+      "anchor": "s-205"
+    },
+    {
+      "level": 3,
+      "text": "26. TripoSR",
+      "anchor": "s-206"
+    },
+    {
+      "level": 3,
+      "text": "27. koharu",
+      "anchor": "s-207"
+    },
+    {
+      "level": 3,
+      "text": "28. argos-translate",
+      "anchor": "s-208"
+    },
+    {
+      "level": 3,
+      "text": "29. AiNiee",
+      "anchor": "s-209"
+    },
+    {
+      "level": 3,
+      "text": "30. SmartSub",
+      "anchor": "s-210"
+    },
+    {
+      "level": 3,
+      "text": "31. SpatialLM",
+      "anchor": "s-211"
+    },
+    {
+      "level": 3,
+      "text": "32. LLPlayer",
+      "anchor": "s-212"
+    },
+    {
+      "level": 3,
+      "text": "33. DashPlayer",
+      "anchor": "s-213"
+    },
+    {
+      "level": 3,
+      "text": "34. auto-subs",
+      "anchor": "s-214"
+    },
+    {
+      "level": 3,
+      "text": "35. cicada",
+      "anchor": "s-215"
+    },
+    {
+      "level": 3,
+      "text": "36. stable-ts",
+      "anchor": "s-216"
+    },
+    {
+      "level": 3,
+      "text": "37. Step1X-3D",
+      "anchor": "s-217"
+    },
+    {
+      "level": 3,
+      "text": "38. MioSub",
+      "anchor": "s-218"
+    },
+    {
+      "level": 3,
+      "text": "39. Hunyuan3D-Omni",
+      "anchor": "s-219"
+    },
+    {
+      "level": 3,
+      "text": "40. AniGen",
+      "anchor": "s-220"
+    },
+    {
+      "level": 3,
+      "text": "41. subtitle",
+      "anchor": "s-221"
+    },
+    {
+      "level": 3,
+      "text": "42. whisper-subs",
+      "anchor": "s-222"
+    },
+    {
+      "level": 3,
+      "text": "43. Hy-MT3 (腾讯混元翻译)",
+      "anchor": "s-223"
+    },
+    {
+      "level": 3,
+      "text": "44. pdf-translate",
+      "anchor": "s-224"
+    },
+    {
+      "level": 3,
+      "text": "45. XLTranslator",
+      "anchor": "s-225"
+    },
+    {
+      "level": 3,
+      "text": "46. vscode-pdf-translate",
+      "anchor": "s-226"
+    }
+  ],
+  "blocks": []
+}

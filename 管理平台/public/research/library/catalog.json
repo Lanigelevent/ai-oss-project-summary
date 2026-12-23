@@ -1,0 +1,2657 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "1.0.0",
+  "generatedAt": "2026-12-23T13:25:29.876Z",
+  "counts": {
+    "total": 55,
+    "byKind": {
+      "theme": 6,
+      "working": 1,
+      "legacy": 2,
+      "guide": 1,
+      "report": 16,
+      "direction": 12,
+      "index": 2,
+      "atlas": 1,
+      "handbook": 1,
+      "html": 6,
+      "dataset": 6,
+      "inbox": 1
+    },
+    "fullText": 22,
+    "documents": 40
+  },
+  "assets": [
+    {
+      "id": "html-ai-stack-2026-12-18",
+      "kind": "atlas",
+      "role": "display",
+      "title": "AI 全栈生态全景 2026-12-18 · 2074 个项目 / 104 个能力码",
+      "summary": "AI 全栈生态全景：2074 个项目、2158 条 L4 研究档案、20 个技术层、104 个能力码，覆盖推理、网关、检索、协议、身份、支付、评测、训练、安全、沙箱、媒体、语音、机器人、视觉与应用生态。",
+      "date": "2026-12-18",
+      "tags": [
+        "评测",
+        "协议",
+        "治理",
+        "RAG"
+      ],
+      "source": {
+        "path": "研究展示/AI全栈生态全景_2026-12-18.html",
+        "format": "html",
+        "bytes": 2124590,
+        "sha256": "e18a13a4c4c9f9fd391a6b960ada9e45ef2c86910e0c95af56bc80ff51db8b86",
+        "mtime": "2026-12-19T11:20:27.757Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "研究展示/ 下的单文件；应用未打包该文件，阅读器仅展示元数据。"
+      },
+      "stats": {
+        "chars": 1668288,
+        "sections": 7,
+        "tables": 1,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "L4",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11"
+        ],
+        "projects": [
+          "repo:anomalyco/opencode",
+          "repo:anthropics/claude-code",
+          "repo:openai/codex",
+          "repo:earendil-works/pi",
+          "repo:google-gemini/gemini-cli",
+          "repo:openhands/openhands",
+          "repo:aaif-goose/goose",
+          "repo:aider-ai/aider"
+        ]
+      }
+    },
+    {
+      "id": "dataset-research-specs",
+      "kind": "dataset",
+      "role": "canonical",
+      "title": "研究方案包（_research11/spec_*.json）",
+      "summary": "方案规格文件 47 个，条目 862 条；供研究库构建与方案档案使用。",
+      "date": "2026-12-23",
+      "tags": [
+        "方案",
+        "规格"
+      ],
+      "source": {
+        "path": "归档/_research11",
+        "format": "dir",
+        "bytes": 6456606,
+        "sha256": "43a5ea5343f62e069e21e4c77a81f648903ba62a9a5f1ba4e9e9a57d3a75e344",
+        "mtime": ""
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "构建期数据源，不直接展示。"
+      },
+      "stats": {
+        "chars": 6456606,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "specs",
+        "entries": 862,
+        "files": 165
+      }
+    },
+    {
+      "id": "dataset-rag-index",
+      "kind": "dataset",
+      "role": "derived",
+      "title": "本地 RAG 索引（rag_index.json）",
+      "summary": "BM25 检索索引：7671 片段（doc 4646 / project 2163 / spec 862）。",
+      "date": "2026-12-21",
+      "tags": [
+        "检索",
+        "BM25",
+        "RAG"
+      ],
+      "source": {
+        "path": "归档/项目研究库/rag_index.json",
+        "format": "json",
+        "bytes": 10050640,
+        "sha256": "0a09f23e75499db0a1889567bc777164ca1a9a51fafc64103719e44b304e8eca",
+        "mtime": "2026-12-21T23:09:49.884Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "服务端复制到 data/research/rag_index.json 后由 /api/research/search 使用。"
+      },
+      "stats": {
+        "chars": 10050640,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "rag-index",
+        "chunks": 7671,
+        "counts": {
+          "doc": 4646,
+          "project": 2163,
+          "spec": 862
+        },
+        "builtAt": "2026-12-21T23:09:49Z"
+      }
+    },
+    {
+      "id": "dataset-revisions",
+      "kind": "dataset",
+      "role": "canonical",
+      "title": "研究库变更留痕（revisions.jsonl）",
+      "summary": "追加式变更记录：542 条。",
+      "date": "2026-12-19",
+      "tags": [
+        "审计",
+        "变更"
+      ],
+      "source": {
+        "path": "归档/项目研究库/revisions.jsonl",
+        "format": "jsonl",
+        "bytes": 1255171,
+        "sha256": "f3b055cdbf25f6922faf1cfbe5014187ca175c135a7800d67a64cac629d62ae7",
+        "mtime": "2026-12-19T11:14:10.128Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "由应用现有数据链路读取（research-projects-data.js / API）"
+      },
+      "stats": {
+        "chars": 1255171,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "revisions",
+        "lines": 542
+      }
+    },
+    {
+      "id": "dataset-env-final",
+      "kind": "dataset",
+      "role": "canonical",
+      "title": "运行环境快照（_env_final.json）",
+      "summary": "项目运行环境与依赖数据：2079 条。",
+      "date": "2026-12-19",
+      "tags": [
+        "环境",
+        "依赖"
+      ],
+      "source": {
+        "path": "归档/_env_final.json",
+        "format": "json",
+        "bytes": 4648374,
+        "sha256": "174237ff14513d42578ed6d1e5f3cc35b6390362eb1c18db2f98ca6d630357d4",
+        "mtime": "2026-12-19T11:27:11.179Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "由应用现有数据链路读取（research-projects-data.js / API）"
+      },
+      "stats": {
+        "chars": 4648374,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "env",
+        "rows": 2079
+      }
+    },
+    {
+      "id": "dataset-projects-dump",
+      "kind": "dataset",
+      "role": "canonical",
+      "title": "项目索引快照（_projects_dump.json）",
+      "summary": "12 方向项目索引：2079 条；供方向文档生成器与研究库重建使用。",
+      "date": "2026-12-19",
+      "tags": [
+        "项目索引",
+        "生成器"
+      ],
+      "source": {
+        "path": "归档/_projects_dump.json",
+        "format": "json",
+        "bytes": 1691999,
+        "sha256": "eb3ddbd473ca3ec9ccd4cf18cfd7e43c7fba31466986e6308a957d8d0a300709",
+        "mtime": "2026-12-19T11:27:10.074Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "由应用现有数据链路读取（research-projects-data.js / API）"
+      },
+      "stats": {
+        "chars": 1691999,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "projects-dump",
+        "rows": 2079
+      }
+    },
+    {
+      "id": "dataset-research-db",
+      "kind": "dataset",
+      "role": "canonical",
+      "title": "项目研究库（research_db.json）",
+      "summary": "研究档案权威库 v538：2079 仓库 + 84 方案 = 2163 条档案。",
+      "date": "2026-12-19",
+      "tags": [
+        "研究库",
+        "档案",
+        "SQLite/JSON"
+      ],
+      "source": {
+        "path": "归档/项目研究库/research_db.json",
+        "format": "json",
+        "bytes": 15030743,
+        "sha256": "18bccdb7821bb221b8862c47ac6d6be344187f3e36bef652b33ffed8ce1dc562",
+        "mtime": "2026-12-19T11:14:09.721Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "应用通过 research-projects-data.js 读取；服务端通过 /api/research/search 检索。"
+      },
+      "stats": {
+        "chars": 15030743,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "research-db",
+        "dbVersion": 538,
+        "counts": {
+          "repos": 2079,
+          "showcase": 84,
+          "relations": 5224,
+          "domains": 13
+        },
+        "depth": {
+          "levels": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 2163
+          },
+          "byKind": {
+            "repo": {
+              "count": 2079,
+              "avgScore": 94.7,
+              "levels": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 2079
+              }
+            },
+            "showcase": {
+              "count": 84,
+              "avgScore": 96.9,
+              "levels": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 84
+              }
+            }
+          },
+          "total": 2163,
+          "avgScore": 94.8
+        },
+        "updatedAt": "2026-12-19T11:14:09Z"
+      }
+    },
+    {
+      "id": "direction-m",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 M. 移动端能力（M1-M9）",
+      "summary": "端侧推理引擎、移动 App、手机 GUI Agent、端侧语音、移动架构/集成、浏览器端 WebGPU、隐私生态/相册/家庭语音、车载与 TinyML。机制拆解见原《移动端专项》。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "治理",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_M_移动端能力.md",
+        "format": "md",
+        "bytes": 177978,
+        "sha256": "b4daa36a5b70422c465a73419accab8fd3b66896dc9d8ad225ff472a21e380b1",
+        "mtime": "2026-12-19T11:27:12.719Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-m.json",
+        "raw": "raw/direction-m.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 119842,
+        "sections": 107,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "M1",
+          "M9",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8",
+          "H1",
+          "K2",
+          "C4"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-k",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 K. 学习与参考资源",
+      "summary": "官方 Cookbook、系统化课程、提示词库、生态导航——持续追踪与团队培训入口。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "评测",
+        "协议",
+        "治理",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_K_学习与参考资源.md",
+        "format": "md",
+        "bytes": 175872,
+        "sha256": "e9b3cb011a225a9b7428060e46d9c749ede36153d4dc45ed6da9a5a239b36bae",
+        "mtime": "2026-12-19T11:27:12.661Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-k.json",
+        "raw": "raw/direction-k.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 107039,
+        "sections": 114,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "K1",
+          "K2",
+          "K3",
+          "K4",
+          "A13",
+          "J4",
+          "I2",
+          "J3",
+          "F12",
+          "F10",
+          "B5",
+          "A1"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-j",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 J. 数据与训练基建",
+      "summary": "合成/蒸馏数据、预训练数据管线、深度学习框架与算子、模型竞技场与智能路由。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "评测",
+        "RAG",
+        "成本"
+      ],
+      "source": {
+        "path": "知识库/能力方向_J_数据与训练基建.md",
+        "format": "md",
+        "bytes": 172237,
+        "sha256": "0b8806ccd0cf2dcb756a52d8db442c165201787c4c1f1fe827ab21af5b2bf1c8",
+        "mtime": "2026-12-19T11:27:12.597Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-j.json",
+        "raw": "raw/direction-j.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 114466,
+        "sections": 109,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "C10",
+          "C4",
+          "K2",
+          "B1",
+          "C5",
+          "D3",
+          "H3",
+          "G3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-i",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 I. 安全与合规能力",
+      "summary": "PII 脱敏/敏感信息过滤、LLM 漏洞扫描/红队(garak/PyRIT)、内容安全与注入防护(Llama Guard/NeMo Guardrails)。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "协议",
+        "治理",
+        "RAG",
+        "成本"
+      ],
+      "source": {
+        "path": "知识库/能力方向_I_安全与合规能力.md",
+        "format": "md",
+        "bytes": 102569,
+        "sha256": "56dbdc57d70f6d0dcfe903364cf9219d8e916ed7520cedd08898a90b427b81f5",
+        "mtime": "2026-12-19T11:27:12.534Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-i.json",
+        "raw": "raw/direction-i.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 69059,
+        "sections": 69,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "I1",
+          "I2",
+          "I3",
+          "C5",
+          "A1",
+          "A4",
+          "A8",
+          "A10",
+          "F12",
+          "B1",
+          "K4"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-h",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 H. 视觉基础能力",
+      "summary": "目标检测/开放词汇检测、图像分割(SAM/SAM2)、人脸分析——是 GUI Grounding 与生成管线的地基。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_H_视觉基础能力.md",
+        "format": "md",
+        "bytes": 105783,
+        "sha256": "0c23aaaa9c377215c129f8f88261a541202554b075458479a9f598c05321a915",
+        "mtime": "2026-12-19T11:27:12.475Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-h.json",
+        "raw": "raw/direction-h.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 67266,
+        "sections": 69,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "H1",
+          "H2",
+          "H3",
+          "M5",
+          "G4"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-g",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 G. 具身智能与科学计算",
+      "summary": "机器人 VLA 模型与训练平台、蛋白质/生物分子预测、气象/地球科学基础模型、定理证明、社会仿真/生成式智能体。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "RAG",
+        "成本"
+      ],
+      "source": {
+        "path": "知识库/能力方向_G_具身智能与科学计算.md",
+        "format": "md",
+        "bytes": 212107,
+        "sha256": "18dc0a7338d4a9f733f236b0b19efa0b17ffe3dd596bb9be77770157cf59b7ef",
+        "mtime": "2026-12-19T11:27:12.414Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-g.json",
+        "raw": "raw/direction-g.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 133522,
+        "sections": 135,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "A10",
+          "J3",
+          "E9",
+          "C5",
+          "K1",
+          "J2"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-f",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 F. 应用形态能力",
+      "summary": "成品应用形态：多模型聊天门户、工作流自动化、低代码 Agent 平台、IM 渠道、个人助理网关、PR 评审、对话式数据探索、Notebook、角色扮演、科研辅助、企业知识搜索、技能包生态、实时语音 Agent、AI 邮件、Vtuber、可穿戴。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "记忆",
+        "协议",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_F_应用形态能力.md",
+        "format": "md",
+        "bytes": 726071,
+        "sha256": "5c8199009a9789b4030661558a81fc7db510c12bb2ccd877311fc5d6eacbedb7",
+        "mtime": "2026-12-19T11:27:12.350Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-f.json",
+        "raw": "raw/direction-f.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 471780,
+        "sections": 411,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6",
+          "F7",
+          "F8",
+          "F9",
+          "F10",
+          "F11",
+          "F12"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-e",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 E. 内容生成能力",
+      "summary": "图像/视频/TTS/语音克隆/变声/ASR/数字人/歌曲/3D/版面保持翻译/自动成片/字幕/身份保持/图像修复。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_E_内容生成能力.md",
+        "format": "md",
+        "bytes": 388661,
+        "sha256": "51ccd3503fec4f0b0c8a8b7bb6c0df5f82f1ccb8bf1781431c77536f8c1b9ee6",
+        "mtime": "2026-12-19T11:27:12.233Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-e.json",
+        "raw": "raw/direction-e.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 254305,
+        "sections": 226,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-d",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 D. RAG 与知识能力",
+      "summary": "文档解析→分块→混合检索+重排→知识图谱→引用溯源→语义层/GenBI→Text-to-SQL→知识库平台→时序记忆→视觉多模态检索。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "记忆",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_D_RAG与知识能力.md",
+        "format": "md",
+        "bytes": 536344,
+        "sha256": "6c3f21f6e4ca3506396440a6b005aba81c7f3cf9d67cf42a441d1132da548ac0",
+        "mtime": "2026-12-19T11:27:12.162Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-d.json",
+        "raw": "raw/direction-d.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 348775,
+        "sections": 319,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "D10",
+          "L1",
+          "L3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-c",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 C. 模型服务能力",
+      "summary": "把模型跑起来并接出去：高吞吐推理(vLLM/SGLang)、前缀缓存、PD 分离、量化、端侧推理、多供应商路由/网关/降级、OpenAI 兼容封装、中文 Embedding/Rerank、视觉理解、解码加速。推理层永远别自研。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "缓存",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_C_模型服务能力.md",
+        "format": "md",
+        "bytes": 281899,
+        "sha256": "65e680446ff50c597f73cf5a04a910598165cb8632c6d42b8e4e6853a8525873",
+        "mtime": "2026-12-19T11:27:11.885Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-c.json",
+        "raw": "raw/direction-c.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 179814,
+        "sections": 166,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "F1",
+          "J3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-b",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 B. 工具接入能力",
+      "summary": "给 Agent 装上手脚：MCP 服务端/网关、浏览器与桌面 GUI 自动化、代码沙箱、网页抓取→LLM、隐私元搜索、文件→Markdown、Office 文档生成、语义代码工具、SaaS 托管工具平台。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "协议",
+        "治理",
+        "RAG",
+        "上下文"
+      ],
+      "source": {
+        "path": "知识库/能力方向_B_工具接入能力.md",
+        "format": "md",
+        "bytes": 426531,
+        "sha256": "65fd07749c997cdfde6173a2bbaf39caa46574bbc5e8b34f6e02f634c388fc56",
+        "mtime": "2026-12-19T11:27:11.819Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-b.json",
+        "raw": "raw/direction-b.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 277287,
+        "sections": 246,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "B10",
+          "B11",
+          "B12"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "direction-a",
+      "kind": "direction",
+      "role": "display",
+      "title": "能力方向 A. Agent 执行循环与工程能力",
+      "summary": "harness 内核层：工具调用循环、子代理、计划-执行分离、权限沙箱、检查点回滚、会话持久化、上下文压缩、结构化输出、多代理编排、提示优化、观测、评测。自研编码 Agent 主要抄这一组。长期记忆产品见 D 方向 D4「记忆层」。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "评测",
+        "记忆",
+        "治理",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/能力方向_A_Agent执行循环与工程能力.md",
+        "format": "md",
+        "bytes": 493736,
+        "sha256": "16fe143c08a3fec58c28d65cfaad644105068d4f68c6a7ed548c90dd69279634",
+        "mtime": "2026-12-19T11:27:11.743Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/direction-a.json",
+        "raw": "raw/direction-a.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 320943,
+        "sections": 297,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "D4",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "guide-archive-readme",
+      "kind": "guide",
+      "role": "guide",
+      "title": "归档结构说明（归档/）",
+      "summary": "本目录存放过程性文档、历史快照、体检工具与原始数据；项目现行正式文档一律在项目根目录。",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent",
+        "评测",
+        "缓存",
+        "RAG"
+      ],
+      "source": {
+        "path": "归档/_归档说明.md",
+        "format": "md",
+        "bytes": 99324,
+        "sha256": "2f3383cf714bdbbc2930a351ee161f3955e3c2496221d1ac53c1defe476bc2c3",
+        "mtime": "2026-12-14T13:31:18.855Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/guide-archive-readme.json",
+        "raw": "raw/guide-archive-readme.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 58492,
+        "sections": 115,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "D1",
+          "D10",
+          "K3",
+          "A1",
+          "A13",
+          "B1",
+          "B12",
+          "C1",
+          "C10",
+          "E1",
+          "E14",
+          "F1"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-agent-harness-handbook-2026-12-18",
+      "kind": "handbook",
+      "role": "display",
+      "title": "Agent Harness 工程研究 · 正式交付版",
+      "summary": "工程手册 · 单文件 HTML",
+      "date": "2026-12-18",
+      "tags": [
+        "Harness",
+        "Agent"
+      ],
+      "source": {
+        "path": "研究展示/AgentHarness工程研究手册_2026-12-18.html",
+        "format": "html",
+        "bytes": 107796,
+        "sha256": "8e196bc64701bd72273b9a0b0f76ff7a578d9da3ba9ccb1b1dbb1f045e00b49f",
+        "mtime": "2026-12-18T09:04:42.045Z"
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "研究展示/ 下的单文件；应用未打包该文件，阅读器仅展示元数据。"
+      },
+      "stats": {
+        "chars": 91766,
+        "sections": 14,
+        "tables": 13,
+        "codeBlocks": 5
+      },
+      "related": {
+        "codes": [
+          "A4",
+          "L0",
+          "L6",
+          "M2",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "H90",
+          "M90"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-knowledge-docs",
+      "kind": "html",
+      "role": "display",
+      "title": "知识库文档 · 总导航与能力方向",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-21",
+      "tags": [
+        "RAG"
+      ],
+      "source": {
+        "path": "管理平台/public/research/知识库文档.html",
+        "format": "html",
+        "bytes": 32031,
+        "sha256": "2fc72e5cf0e3da7569ebfb03522e769c5a8561368832302e9a3132b91fe26755",
+        "mtime": "2026-12-21T09:46:56.847Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%96%87%E6%A1%A3.html"
+      },
+      "stats": {
+        "chars": 30798,
+        "sections": 1,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-knowledge-assets",
+      "kind": "html",
+      "role": "display",
+      "title": "知识库资产 · 导入与分类",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-21",
+      "tags": [
+        "RAG"
+      ],
+      "source": {
+        "path": "管理平台/public/research/知识库.html",
+        "format": "html",
+        "bytes": 22804,
+        "sha256": "fa33c7d3072bae72da876587c13b96a0bbda746476c491a3b98239d9417a6f1c",
+        "mtime": "2026-12-21T09:46:56.846Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E7%9F%A5%E8%AF%86%E5%BA%93.html"
+      },
+      "stats": {
+        "chars": 21728,
+        "sections": 1,
+        "tables": 1,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-research-overview",
+      "kind": "html",
+      "role": "display",
+      "title": "研究成果总入口 · AI开源项目汇总",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-18",
+      "tags": [
+        "缓存"
+      ],
+      "source": {
+        "path": "管理平台/public/research/总入口.html",
+        "format": "html",
+        "bytes": 36377,
+        "sha256": "260a02fb18da202c9d938a57cabf0b13edb8498cc441c421a7cb406ee72a5e14",
+        "mtime": "2026-12-18T07:51:20.338Z",
+        "original": "研究展示/研究成果总入口_2026-12-14.html"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E6%80%BB%E5%85%A5%E5%8F%A3.html"
+      },
+      "stats": {
+        "chars": 27313,
+        "sections": 11,
+        "tables": 3,
+        "codeBlocks": 2
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L5",
+          "L3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-harness-landscape",
+      "kind": "html",
+      "role": "display",
+      "title": "Agent / Harness 全景扩展 · 十方向去重研究",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent"
+      ],
+      "source": {
+        "path": "管理平台/public/research/全景扩展.html",
+        "format": "html",
+        "bytes": 42812,
+        "sha256": "386a0048e87394c464f95d4607d45ed13de8d567a18963df6f4ecb0e80a87e48",
+        "mtime": "2026-12-14T14:59:13.304Z",
+        "original": "研究展示/Agent与Harness全景扩展_2026-12-14.html"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E5%85%A8%E6%99%AF%E6%89%A9%E5%B1%95.html"
+      },
+      "stats": {
+        "chars": 30211,
+        "sections": 12,
+        "tables": 2,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-infra-v2",
+      "kind": "html",
+      "role": "display",
+      "title": "底层架构三专题研究 v2 · KV Cache / 多 Agent / 自主任务",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-14",
+      "tags": [
+        "Agent",
+        "架构",
+        "缓存",
+        "多 Agent"
+      ],
+      "source": {
+        "path": "管理平台/public/research/专题v2.html",
+        "format": "html",
+        "bytes": 87851,
+        "sha256": "bc24e0e3b699c3165c975f237c9e5a30c434e946f4b359e6255f1ce65ba9a188",
+        "mtime": "2026-12-14T14:59:13.253Z",
+        "original": "研究展示/底层架构专题研究_扩充版_2026-12-14.html"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E4%B8%93%E9%A2%98v2.html"
+      },
+      "stats": {
+        "chars": 73920,
+        "sections": 5,
+        "tables": 5,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "L1",
+          "L2",
+          "L3",
+          "F1",
+          "K3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "html-infra-v1",
+      "kind": "html",
+      "role": "display",
+      "title": "底层架构三专题研究 · KV Cache / 多 Agent / 自主任务",
+      "summary": "展示页 · 单文件 HTML",
+      "date": "2026-12-14",
+      "tags": [
+        "Agent",
+        "架构",
+        "缓存",
+        "多 Agent"
+      ],
+      "source": {
+        "path": "管理平台/public/research/专题v1.html",
+        "format": "html",
+        "bytes": 41845,
+        "sha256": "ebd50b1180d83e64b8920bb9fbee37717374a58622ea36a163f64e2d80040f0c",
+        "mtime": "2026-12-14T14:59:13.354Z",
+        "original": "研究展示/底层架构专题研究_2026-12-14.html"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": "/research/%E4%B8%93%E9%A2%98v1.html"
+      },
+      "stats": {
+        "chars": 31776,
+        "sections": 4,
+        "tables": 5,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "F1",
+          "C1",
+          "C2",
+          "C5",
+          "A10",
+          "A6",
+          "A3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "inbox-candidates",
+      "kind": "inbox",
+      "role": "working",
+      "title": "研究候选与待分类队列",
+      "summary": "inbox 下 12441 个文件（94.0 MB）：候选、RAG 提示词、批量批次与修复记录；不进入展示，按需归档。",
+      "date": "2026-12-23",
+      "tags": [
+        "候选",
+        "待分类",
+        "工作区"
+      ],
+      "source": {
+        "path": "归档/项目研究库/inbox",
+        "format": "mixed",
+        "bytes": 98519905,
+        "sha256": "881914a9258ff119db0c82bfc507dac0e254708a0debb0c95f5ef83f70cfe722",
+        "mtime": ""
+      },
+      "app": {
+        "available": false,
+        "fullText": false,
+        "document": null,
+        "raw": null,
+        "openUrl": null,
+        "note": "工作队列，不直接展示；经审核后进入研究库或删除。"
+      },
+      "stats": {
+        "chars": 98519905,
+        "sections": 0,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      },
+      "dataset": {
+        "kind": "inbox",
+        "files": 12441,
+        "bytes": 98519905
+      }
+    },
+    {
+      "id": "index-constraints",
+      "kind": "index",
+      "role": "display",
+      "title": "按约束索引 · 全库选型速查",
+      "summary": "这个索引把全库 2079 个条目按三个硬约束重排：能不能商用（许可）× 要不要卡（算力）× 还维护吗（活跃度）。分组、条目、状态、许可、星标全部来自 GitHub API 实测值，本文件由脚本生成，勿手改。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "实现",
+        "治理",
+        "RAG"
+      ],
+      "source": {
+        "path": "知识库/按约束索引.md",
+        "format": "md",
+        "bytes": 57461,
+        "sha256": "bb9df5b8584542ac8262337cd97e90ffc725fd9d60a68a236b5ab89a01e6d3d9",
+        "mtime": "2026-12-19T11:27:14.486Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/index-constraints.json",
+        "raw": "raw/index-constraints.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 41385,
+        "sections": 9,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "M1",
+          "M9",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "index-navigation",
+      "kind": "index",
+      "role": "display",
+      "title": "AI 开源项目索引 · 总导航",
+      "summary": "唯一导航文档。本文件只做方向索引与检索入口，不重复任何项目明细；每个项目的仓库地址、最近更新日期、项目详情、核心能力特点与开发/运行环境，请到对应方向文档查看。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "缓存"
+      ],
+      "source": {
+        "path": "知识库/总导航_README.md",
+        "format": "md",
+        "bytes": 60863,
+        "sha256": "c3f223d6ff6c5672f6994c1424bb6db72894f54619f70f31482c9299512e659c",
+        "mtime": "2026-12-19T11:27:13.776Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/index-navigation.json",
+        "raw": "raw/index-navigation.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 31517,
+        "sections": 20,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "legacy-audit-regrouped-2026-11-27",
+      "kind": "legacy",
+      "role": "legacy",
+      "title": "历史体检结论 · 按当前分组口径重归（2026-11-27）",
+      "summary": "本文是 2026-11-20 三份早期体检材料的结论重归版。原始结论留存见 归档/历史体检结论2026-11-20.md；结构化落地数据见 归档/legacy.py（直接被 12 份方向文档消费）。",
+      "date": "2026-11-27",
+      "tags": [
+        "Agent",
+        "实现",
+        "RAG"
+      ],
+      "source": {
+        "path": "归档/_历史体检结论_按当前分组口径重归_2026-11-27.md",
+        "format": "md",
+        "bytes": 13636,
+        "sha256": "9e563d1b60d47ce4fe68e87a4bff0345e4b323a04f2b209a674c116ff95b23e0",
+        "mtime": "2026-11-27T05:01:57.079Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/legacy-audit-regrouped-2026-11-27.json",
+        "raw": "raw/legacy-audit-regrouped-2026-11-27.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 7253,
+        "sections": 8,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "K2",
+          "K3",
+          "F5",
+          "A10",
+          "I2"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "legacy-audit-2026-11-20",
+      "kind": "legacy",
+      "role": "legacy",
+      "title": "历史体检结论留存（2026-11-20 三份体检材料合并）",
+      "summary": "⚠️ 本文已按当前分组口径重归：请优先看同目录的",
+      "date": "2026-11-20",
+      "tags": [
+        "Harness",
+        "Agent",
+        "记忆",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/_历史体检结论_2026-11-20.md",
+        "format": "md",
+        "bytes": 8524,
+        "sha256": "42c3fc084b667a9249ee4e8b257fdabe4d3b6dc1794c14b1642610353a3cd9fc",
+        "mtime": "2026-11-27T05:01:08.547Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/legacy-audit-2026-11-20.json",
+        "raw": "raw/legacy-audit-2026-11-20.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 5070,
+        "sections": 9,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "K2",
+          "K3",
+          "L1",
+          "L3",
+          "I2"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-agent-engineering-final-2026-12-22",
+      "kind": "report",
+      "role": "display",
+      "title": "Agent 工程化研究 · 最终版",
+      "summary": "以 2023-12 至 2026-12 的 143 期技术媒体清单（749 条记录、691 个项目、13 个门类）为样本，结合 bootstrap、Hill 估计与工程实测，归纳信息、动作、真值、回归四条失效边界，给出 29 条可证伪预测、MRA 落地蓝图与 f·L 治理阈值；核心结论：Agent 工程化是把不可判定判断外置到可判定系统组件。",
+      "date": "2026-12-23",
+      "tags": [
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "协议",
+        "治理"
+      ],
+      "source": {
+        "path": "归档/Agent工程化研究-最终版.md",
+        "format": "md",
+        "bytes": 882703,
+        "sha256": "7b01b13576b83d4489f4880760441f65b531bec38088aefe8e5a37f41d1eeb77",
+        "mtime": "2026-12-23T12:44:53.801Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-agent-engineering-final-2026-12-22.json",
+        "raw": "raw/report-agent-engineering-final-2026-12-22.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 603766,
+        "sections": 488,
+        "tables": 258,
+        "codeBlocks": 88
+      },
+      "related": {
+        "codes": [
+          "E1",
+          "E7",
+          "C6",
+          "F1",
+          "C1",
+          "F2",
+          "F3",
+          "C2",
+          "F4",
+          "F5",
+          "F6",
+          "C3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-refresh-meta-2026-12-22",
+      "kind": "report",
+      "role": "display",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-22）",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "date": "2026-12-22",
+      "tags": [
+        "Agent",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/refresh_meta_2026-12-22.md",
+        "format": "md",
+        "bytes": 11937,
+        "sha256": "9fb8185e073460c819e1f43a9469857cb20e49cab3f160fb7c372e1a6c6d1c1c",
+        "mtime": "2026-12-22T04:00:48.404Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-refresh-meta-2026-12-22.json",
+        "raw": "raw/report-refresh-meta-2026-12-22.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 10534,
+        "sections": 5,
+        "tables": 4,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0x4m4/hexstrike-ai",
+          "repo:198808xc/pangu-weather",
+          "repo:2noise/chattts",
+          "repo:aamini/chemprop",
+          "repo:abhinavbwj/claude-skills-for-computational-designers",
+          "repo:ace-agent/ace",
+          "repo:activeloopai/deeplake",
+          "repo:adamcohenhillel/adeus"
+        ]
+      }
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-22",
+      "kind": "report",
+      "role": "display",
+      "title": "benchmarks 缺口专项报告（2026-12-22）",
+      "summary": "专项报告 · benchmarks_gap_2026-12-22.md",
+      "date": "2026-12-22",
+      "tags": [
+        "Agent",
+        "评测",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/benchmarks_gap_2026-12-22.md",
+        "format": "md",
+        "bytes": 8747,
+        "sha256": "31c433ff02ae029b6c420c0d5e7434e07cb38bfc3ab3c4ce50aad90bc355d46d",
+        "mtime": "2026-12-22T04:00:48.953Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-benchmarks-gap-2026-12-22.json",
+        "raw": "raw/report-benchmarks-gap-2026-12-22.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 7200,
+        "sections": 3,
+        "tables": 1,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0xeb/thebigpromptlibrary",
+          "repo:0xfurai/claude-code-subagents",
+          "repo:0xnyk/awesome-hermes-agent",
+          "repo:101dotxyz/gpteam",
+          "repo:1jehuang/jcode",
+          "repo:1panel-dev/maxkb",
+          "repo:2noise/chattts",
+          "repo:53ai/53aihub"
+        ]
+      }
+    },
+    {
+      "id": "report-refresh-meta-2026-12-21",
+      "kind": "report",
+      "role": "display",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-21）",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "date": "2026-12-21",
+      "tags": [
+        "Agent",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/refresh_meta_2026-12-21.md",
+        "format": "md",
+        "bytes": 11937,
+        "sha256": "0b8d4bd033dff68c365dff8b980d33d8f01df3a8382e86ebea114da2c059a792",
+        "mtime": "2026-12-21T16:44:29.053Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-refresh-meta-2026-12-21.json",
+        "raw": "raw/report-refresh-meta-2026-12-21.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 10534,
+        "sections": 5,
+        "tables": 4,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0x4m4/hexstrike-ai",
+          "repo:198808xc/pangu-weather",
+          "repo:2noise/chattts",
+          "repo:aamini/chemprop",
+          "repo:abhinavbwj/claude-skills-for-computational-designers",
+          "repo:ace-agent/ace",
+          "repo:activeloopai/deeplake",
+          "repo:adamcohenhillel/adeus"
+        ]
+      }
+    },
+    {
+      "id": "report-search-eval-2026-12-19",
+      "kind": "report",
+      "role": "display",
+      "title": "检索评测（2026-12-19）",
+      "summary": "由 管理平台/scripts/eval-search.mjs 生成；查询集与 align-rag.mjs 相同（20 条）。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "评测",
+        "记忆",
+        "缓存",
+        "协议",
+        "治理"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/search_eval_2026-12-19.md",
+        "format": "md",
+        "bytes": 1494,
+        "sha256": "56d177e9636a366178ba4dd2b95ed517ee2708df0ef86ad320e48400d71fd64c",
+        "mtime": "2026-12-18T18:33:38.771Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-search-eval-2026-12-19.json",
+        "raw": "raw/report-search-eval-2026-12-19.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 1026,
+        "sections": 0,
+        "tables": 1,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-relevance-eval-2026-12-19",
+      "kind": "report",
+      "role": "display",
+      "title": "检索相关性评测（2026-12-19）",
+      "summary": "由 管理平台/scripts/eval-relevance.mjs 生成。",
+      "date": "2026-12-19",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "评测",
+        "记忆",
+        "缓存",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/relevance_eval_2026-12-19.md",
+        "format": "md",
+        "bytes": 2105,
+        "sha256": "03e4e5149764ecdca8869b0e3b4327557871dcfa7024804b39a59f37012141e8",
+        "mtime": "2026-12-18T21:46:41.125Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-relevance-eval-2026-12-19.json",
+        "raw": "raw/report-relevance-eval-2026-12-19.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 1366,
+        "sections": 0,
+        "tables": 1,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-refresh-meta-2026-12-19",
+      "kind": "report",
+      "role": "display",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-19）",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "date": "2026-12-19",
+      "tags": [
+        "Agent",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/refresh_meta_2026-12-19.md",
+        "format": "md",
+        "bytes": 10607,
+        "sha256": "ab479fc358bb5871bc772ca1c258af3581c98b3dc0e3743e6f82dac0fd9d49d1",
+        "mtime": "2026-12-19T13:40:26.519Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-refresh-meta-2026-12-19.json",
+        "raw": "raw/report-refresh-meta-2026-12-19.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 9572,
+        "sections": 4,
+        "tables": 3,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0x4m4/hexstrike-ai",
+          "repo:198808xc/pangu-weather",
+          "repo:2noise/chattts",
+          "repo:aamini/chemprop",
+          "repo:abhinavbwj/claude-skills-for-computational-designers",
+          "repo:ace-agent/ace",
+          "repo:activeloopai/deeplake",
+          "repo:adamcohenhillel/adeus"
+        ]
+      }
+    },
+    {
+      "id": "report-dedupe-eval-2026-12-19",
+      "kind": "report",
+      "role": "display",
+      "title": "去重质量评估（2026-12-19）",
+      "summary": "专项报告 · dedupe_eval_2026-12-19.md",
+      "date": "2026-12-19",
+      "tags": [],
+      "source": {
+        "path": "归档/项目研究库/reports/dedupe_eval_2026-12-19.md",
+        "format": "md",
+        "bytes": 431,
+        "sha256": "28cc37132ea6e4927cba8db7a9afe14ac8953475283517b16d0811cd9a4f1ece",
+        "mtime": "2026-12-19T15:20:42.506Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-dedupe-eval-2026-12-19.json",
+        "raw": "raw/report-dedupe-eval-2026-12-19.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 219,
+        "sections": 1,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-19",
+      "kind": "report",
+      "role": "display",
+      "title": "benchmarks 缺口专项报告（2026-12-19）",
+      "summary": "专项报告 · benchmarks_gap_2026-12-19.md",
+      "date": "2026-12-19",
+      "tags": [
+        "Agent",
+        "评测",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/benchmarks_gap_2026-12-19.md",
+        "format": "md",
+        "bytes": 8747,
+        "sha256": "0cef3a30e005fc70b2613bce2d2dfa196932d952ddf4677dc32b49fd8db28142",
+        "mtime": "2026-12-19T14:52:02.635Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-benchmarks-gap-2026-12-19.json",
+        "raw": "raw/report-benchmarks-gap-2026-12-19.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 7200,
+        "sections": 3,
+        "tables": 1,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0xeb/thebigpromptlibrary",
+          "repo:0xfurai/claude-code-subagents",
+          "repo:0xnyk/awesome-hermes-agent",
+          "repo:101dotxyz/gpteam",
+          "repo:1jehuang/jcode",
+          "repo:1panel-dev/maxkb",
+          "repo:2noise/chattts",
+          "repo:53ai/53aihub"
+        ]
+      }
+    },
+    {
+      "id": "report-external-reference-scan-2026-12-18",
+      "kind": "report",
+      "role": "display",
+      "title": "外部参考扫描与成果展示优化（2026-12-18）",
+      "summary": "目标：横向研究同类开源项目/产品在“项目目录、静态搜索、研究档案、关系浏览、对比与导出”上的成熟做法，只吸收能落到当前“主页面单文件 + 本地分片、零后端”架构的部分。没有复制视觉皮肤，也没有引入外部运行时依赖。",
+      "date": "2026-12-18",
+      "tags": [
+        "架构",
+        "评测",
+        "RAG",
+        "成本"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/external_reference_scan_2026-12-18.md",
+        "format": "md",
+        "bytes": 5329,
+        "sha256": "d64307097179e289727e69cdfc6ddb1cd623c12d375e54cd22c8808de7a822c2",
+        "mtime": "2026-12-18T07:36:45.862Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-external-reference-scan-2026-12-18.json",
+        "raw": "raw/report-external-reference-scan-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 2891,
+        "sections": 4,
+        "tables": 1,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-ecosystem-scan-2026-12-18",
+      "kind": "report",
+      "role": "display",
+      "title": "AI 软件栈与应用生态扩容（2026-12-18）",
+      "summary": "这一轮不再只补 Agent 单点，而是沿“模型服务 → 网关 → 检索/数据 → 协议与身份 → 评测 → 训练数据 → 安全 → 浏览器/沙箱 → 文档/媒体/语音 → 机器人与科学 → 视觉 → 移动/车载 → 应用平台”的完整栈逐层补缺。共新增 111 条，主库从 1963 增至 2074 条；新增项目覆盖 44 个不同主能力码，不是把同一类项目换…",
+      "date": "2026-12-18",
+      "tags": [
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "协议",
+        "治理"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/ecosystem_scan_2026-12-18.md",
+        "format": "md",
+        "bytes": 9834,
+        "sha256": "651f8b341c03090309f83ea9b675c075992e03bed41720afb5dba9f936c6527b",
+        "mtime": "2026-12-18T02:23:33.195Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-ecosystem-scan-2026-12-18.json",
+        "raw": "raw/report-ecosystem-scan-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 5704,
+        "sections": 6,
+        "tables": 2,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "L4"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-18",
+      "kind": "report",
+      "role": "display",
+      "title": "benchmarks 缺口专项报告（2026-12-18）",
+      "summary": "专项报告 · benchmarks_gap_2026-12-18.md",
+      "date": "2026-12-18",
+      "tags": [
+        "Agent",
+        "评测",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/benchmarks_gap_2026-12-18.md",
+        "format": "md",
+        "bytes": 8747,
+        "sha256": "ea53fe1c4fe0e5f27c88f7c422474f567f026352a2b5a7a511e5c50af0d3ded9",
+        "mtime": "2026-12-18T08:48:04.961Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-benchmarks-gap-2026-12-18.json",
+        "raw": "raw/report-benchmarks-gap-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 7200,
+        "sections": 3,
+        "tables": 1,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0xeb/thebigpromptlibrary",
+          "repo:0xfurai/claude-code-subagents",
+          "repo:0xnyk/awesome-hermes-agent",
+          "repo:101dotxyz/gpteam",
+          "repo:1jehuang/jcode",
+          "repo:1panel-dev/maxkb",
+          "repo:2noise/chattts",
+          "repo:53ai/53aihub"
+        ]
+      }
+    },
+    {
+      "id": "report-agent-stack-scan-2026-12-18",
+      "kind": "report",
+      "role": "display",
+      "title": "Agent 底层架构 · 本地 Harness · 实用 Skill 扩容报告（2026-12-18）",
+      "summary": "本轮专门围绕三条主线做“大范围收集”：Agent 执行内核与底层架构、本地 Harness/编码代理编排、可落地的 Skill/MCP 生态。22 条新增项目全部走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 → relations 全链路，全部 L4。",
+      "date": "2026-12-18",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/agent_stack_scan_2026-12-18.md",
+        "format": "md",
+        "bytes": 7883,
+        "sha256": "7a6919367921064becc373a3efed2a64a7174cc7e3b1f16b30133117f2db31e8",
+        "mtime": "2026-12-17T17:35:19.018Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-agent-stack-scan-2026-12-18.json",
+        "raw": "raw/report-agent-stack-scan-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 5480,
+        "sections": 7,
+        "tables": 6,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "L4",
+          "A1",
+          "A8",
+          "B5",
+          "B1",
+          "A10",
+          "F12",
+          "A6"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-refresh-meta-2026-12-17",
+      "kind": "report",
+      "role": "display",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-17）",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "date": "2026-12-17",
+      "tags": [
+        "Agent",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/refresh_meta_2026-12-17.md",
+        "format": "md",
+        "bytes": 10298,
+        "sha256": "6a50e20cabb6a5bc33566c279c925ba159174288bff211d860abd51258a46e5c",
+        "mtime": "2026-12-17T19:36:14.075Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-refresh-meta-2026-12-17.json",
+        "raw": "raw/report-refresh-meta-2026-12-17.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 9301,
+        "sections": 4,
+        "tables": 2,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0x4m4/hexstrike-ai",
+          "repo:198808xc/pangu-weather",
+          "repo:2noise/chattts",
+          "repo:aamini/chemprop",
+          "repo:abhinavbwj/claude-skills-for-computational-designers",
+          "repo:activeloopai/deeplake",
+          "repo:adamcohenhillel/adeus",
+          "repo:adaptech-cz/tesseract4android"
+        ]
+      }
+    },
+    {
+      "id": "report-breadth-scan-2026-12-17",
+      "kind": "report",
+      "role": "display",
+      "title": "研究库广度扫描与扩容执行记录（2026-12-17 2026-12-18）",
+      "summary": "本文件记录广度候选的发现、核验与受控入库结果。新增项目已走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 全链路，不存在“研究库有、主库没有”的旁路数据。",
+      "date": "2026-12-17",
+      "tags": [
+        "Harness",
+        "Agent",
+        "评测"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/breadth_scan_2026-12-17.md",
+        "format": "md",
+        "bytes": 5307,
+        "sha256": "935b4279f0c7710d83ba25004e0bbaa1c65e01c1d073d77a1b6648ce92c5b685",
+        "mtime": "2026-12-17T17:36:22.425Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-breadth-scan-2026-12-17.json",
+        "raw": "raw/report-breadth-scan-2026-12-17.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 3941,
+        "sections": 5,
+        "tables": 4,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [
+          "L4",
+          "E5",
+          "F15",
+          "D5",
+          "M5",
+          "M7",
+          "M9",
+          "C3",
+          "F8",
+          "C8",
+          "C9",
+          "A10"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-17",
+      "kind": "report",
+      "role": "display",
+      "title": "benchmarks 缺口专项报告（2026-12-17）",
+      "summary": "专项报告 · benchmarks_gap_2026-12-17.md",
+      "date": "2026-12-17",
+      "tags": [
+        "Agent",
+        "评测",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/项目研究库/reports/benchmarks_gap_2026-12-17.md",
+        "format": "md",
+        "bytes": 8747,
+        "sha256": "40bcafba6e19d5b579136ba5cf3f496521a6d0f023cfc95314182bb12d86162e",
+        "mtime": "2026-12-17T19:36:13.713Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/report-benchmarks-gap-2026-12-17.json",
+        "raw": "raw/report-benchmarks-gap-2026-12-17.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 7200,
+        "sections": 3,
+        "tables": 1,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [],
+        "projects": [
+          "repo:0xeb/thebigpromptlibrary",
+          "repo:0xfurai/claude-code-subagents",
+          "repo:0xnyk/awesome-hermes-agent",
+          "repo:101dotxyz/gpteam",
+          "repo:1jehuang/jcode",
+          "repo:1panel-dev/maxkb",
+          "repo:2noise/chattts",
+          "repo:53ai/53aihub"
+        ]
+      }
+    },
+    {
+      "id": "theme-agent-harness-architecture-2026-12-18",
+      "kind": "theme",
+      "role": "display",
+      "title": "Agent Harness 架构工程：设计模式、关键组件与场景实现（2026-12-18）",
+      "summary": "结论：Harness 的工程价值，不在于“把模型包一层”，而在于把四件事变成可检查的契约——控制流（下一步做什么）、上下文（这一步能看到什么）、状态与证据（做过什么、凭什么下结论）、权限与成本（允许做什么、花多少）。本文给出 12 个可组合模式、11 个组件契约（另 1 个横切缓存管理器）、5 类场景的代码骨架，并用 2026 年可核验的一手来源标出前沿…",
+      "date": "2026-12-18",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "设计模式",
+        "实现",
+        "评测",
+        "记忆"
+      ],
+      "source": {
+        "path": "归档/主题研究_AgentHarness架构模式与工程实现_2026-12-18.md",
+        "format": "md",
+        "bytes": 55281,
+        "sha256": "af56fec0f68c8337feeefcc4fbfb6f7f3ca3e1e8cb850d7a75b20aced5add03d",
+        "mtime": "2026-12-18T09:45:04.828Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-agent-harness-architecture-2026-12-18.json",
+        "raw": "raw/theme-agent-harness-architecture-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 32381,
+        "sections": 54,
+        "tables": 27,
+        "codeBlocks": 9
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L6",
+          "L5",
+          "A1",
+          "A7",
+          "B10",
+          "A13",
+          "A4",
+          "A5",
+          "A6",
+          "A10",
+          "A2"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "theme-agent-harness-engineering-2026-12-18",
+      "kind": "theme",
+      "role": "display",
+      "title": "Agent Harness 工程研究手册（2026-12-18）· 知识库收录版",
+      "summary": "来源：用户交付研究报告 agent-harness-final-deliverable.html，107,796 字节，SHA-256 8e196bc64701bd72273b9a0b0f76ff7a578d9da3ba9ccb1b1dbb1f045e00b49f；13 章 / 13 张表 / 21 张 inline SVG，原文自述“核验截止 2026…",
+      "date": "2026-12-18",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/主题研究_AgentHarness工程_2026-12-18.md",
+        "format": "md",
+        "bytes": 36415,
+        "sha256": "b93aabd8826585de536df60d354ca39722b9a83a3f532a33b9b389c69da8e18f",
+        "mtime": "2026-12-18T09:16:52.515Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-agent-harness-engineering-2026-12-18.json",
+        "raw": "raw/theme-agent-harness-engineering-2026-12-18.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 21182,
+        "sections": 54,
+        "tables": 16,
+        "codeBlocks": 5
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L6",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L1",
+          "A4",
+          "B5",
+          "I3",
+          "D3",
+          "D6"
+        ],
+        "projects": [
+          "repo:deepseek-ai/deepseek-harness",
+          "repo:nousresearch/hermes-agent",
+          "repo:xlang-ai/osworld",
+          "repo:simular-ai/agent-s",
+          "repo:arize-ai/phoenix"
+        ]
+      }
+    },
+    {
+      "id": "theme-research-integration-2026-12-14",
+      "kind": "theme",
+      "role": "display",
+      "title": "AI 开源项目汇总 · 研究成果总集成（2026-12-14）",
+      "summary": "性质：第十八轮数据成果 + 三批架构研究的单一权威入口。后续引用请以本文为准；v1/v2/全景三份专题报告作为分册保留，不再作为独立权威源。",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "评测",
+        "记忆",
+        "缓存",
+        "协议"
+      ],
+      "source": {
+        "path": "归档/研究成果总集成_2026-12-14.md",
+        "format": "md",
+        "bytes": 24976,
+        "sha256": "7108fd39aa73bf515f5a677606b58dc4be6cd53dd48fbab54f23646e2edb125f",
+        "mtime": "2026-12-14T14:49:58.222Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-research-integration-2026-12-14.json",
+        "raw": "raw/theme-research-integration-2026-12-14.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 15976,
+        "sections": 28,
+        "tables": 8,
+        "codeBlocks": 2
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L5",
+          "L3"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "theme-infra-three-topics-extended-2026-12-14",
+      "kind": "theme",
+      "role": "display",
+      "title": "底层架构三专题研究（扩充版 v2）：KV Cache / 多 Agent 协作 / 无人值守自主任务",
+      "summary": "研究日期：2026-12-14 ｜ 版本：v2 扩充版（v1 覆盖 30 个方案，v2 扩充至 69 个方案，新增 39 项）",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/主题研究_底层架构三专题_扩充版_2026-12-14.md",
+        "format": "md",
+        "bytes": 45345,
+        "sha256": "15f1a9e7f59ef3a449d57248385b3f842e53d7f3eca40e109a97363390aa85a9",
+        "mtime": "2026-12-14T12:35:53.510Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-infra-three-topics-extended-2026-12-14.json",
+        "raw": "raw/theme-infra-three-topics-extended-2026-12-14.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 27903,
+        "sections": 93,
+        "tables": 8,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [
+          "L1",
+          "L2",
+          "L3",
+          "F1",
+          "M2",
+          "K3",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C10",
+          "A10"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "theme-infra-three-topics-2026-12-14",
+      "kind": "theme",
+      "role": "display",
+      "title": "底层架构三专题研究：KV Cache / 多 Agent 协作 / 无人值守自主任务",
+      "summary": "研究日期：2026-12-14 ｜ 定位：对第十八轮（1276→1892 条）项目清单的架构原理层补充，不是重复罗列项目。",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "缓存",
+        "治理"
+      ],
+      "source": {
+        "path": "归档/主题研究_底层架构三专题_2026-12-14.md",
+        "format": "md",
+        "bytes": 43525,
+        "sha256": "27ed9575fff20ba4cbc15dd9d2d23ba4a519f2116e44aeffdf336214e6a6d1d0",
+        "mtime": "2026-12-14T12:25:42.824Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-infra-three-topics-2026-12-14.json",
+        "raw": "raw/theme-infra-three-topics-2026-12-14.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 25284,
+        "sections": 49,
+        "tables": 8,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [
+          "F1",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C10",
+          "A10",
+          "A2",
+          "A5",
+          "A3",
+          "A6",
+          "A7"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "theme-agent-harness-landscape-2026-12-14",
+      "kind": "theme",
+      "role": "display",
+      "title": "Agent / Harness 全景扩展研究（三方向之外）",
+      "summary": "研究日期：2026-12-14 ｜ 定位：承接《底层架构三专题研究 v2》（KV Cache / 多 Agent 协作 / 无人值守自主任务），向外扩展到 10 个相邻方向，并做统一分类与去重。",
+      "date": "2026-12-14",
+      "tags": [
+        "Harness",
+        "Agent",
+        "架构",
+        "实现",
+        "评测",
+        "记忆",
+        "缓存"
+      ],
+      "source": {
+        "path": "归档/主题研究_Agent与Harness全景扩展_2026-12-14.md",
+        "format": "md",
+        "bytes": 47053,
+        "sha256": "e723eca786a6fe6eb9d23d3081270cb3f85254a11e56d5d7721a4e3614ec37dd",
+        "mtime": "2026-12-14T12:48:04.665Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": true,
+        "document": "documents/theme-agent-harness-landscape-2026-12-14.json",
+        "raw": "raw/theme-agent-harness-landscape-2026-12-14.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 27670,
+        "sections": 23,
+        "tables": 2,
+        "codeBlocks": 1
+      },
+      "related": {
+        "codes": [
+          "L0",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "projects": []
+      }
+    },
+    {
+      "id": "working-wave3-themes",
+      "kind": "working",
+      "role": "working",
+      "title": "_wave3_themes",
+      "summary": "garrytan/gstack | 143734 | TypeScript | Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and …",
+      "date": "2026-12-17",
+      "tags": [
+        "Agent",
+        "设计模式",
+        "实现",
+        "记忆",
+        "上下文",
+        "成本"
+      ],
+      "source": {
+        "path": "归档/_wave3_themes.md",
+        "format": "md",
+        "bytes": 58350,
+        "sha256": "181ad522be7235092e5a95822fbc8432295173baf509dc293a600cbb5b10f14f",
+        "mtime": "2026-12-17T18:19:00.326Z"
+      },
+      "app": {
+        "available": true,
+        "fullText": false,
+        "document": "documents/working-wave3-themes.json",
+        "raw": "raw/working-wave3-themes.md",
+        "openUrl": null
+      },
+      "stats": {
+        "chars": 54864,
+        "sections": 24,
+        "tables": 0,
+        "codeBlocks": 0
+      },
+      "related": {
+        "codes": [
+          "F3",
+          "K3",
+          "M1",
+          "H3"
+        ],
+        "projects": []
+      }
+    }
+  ]
+}

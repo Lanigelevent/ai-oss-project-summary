@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "id": "report-agent-stack-scan-2026-12-18",
+  "meta": {
+    "title": "Agent 底层架构 · 本地 Harness · 实用 Skill 扩容报告（2026-12-18）",
+    "kind": "report",
+    "role": "display",
+    "date": "2026-12-18",
+    "tags": [
+      "Harness",
+      "Agent",
+      "架构",
+      "实现",
+      "评测",
+      "记忆",
+      "缓存"
+    ],
+    "source": {
+      "path": "归档/项目研究库/reports/agent_stack_scan_2026-12-18.md",
+      "format": "md",
+      "bytes": 7883,
+      "sha256": "7a6919367921064becc373a3efed2a64a7174cc7e3b1f16b30133117f2db31e8",
+      "mtime": "2026-12-17T17:35:19.018Z"
+    },
+    "summary": "本轮专门围绕三条主线做“大范围收集”：Agent 执行内核与底层架构、本地 Harness/编码代理编排、可落地的 Skill/MCP 生态。22 条新增项目全部走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 → relations 全链路，全部 L4。"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "0. 执行结果",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "1. Agent 执行内核与本地 Harness（8 条）",
+      "anchor": "s-6"
+    },
+    {
+      "level": 2,
+      "text": "2. Agent 记忆（3 条）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "3. 多代理编排与沙箱（6 条）",
+      "anchor": "s-12"
+    },
+    {
+      "level": 2,
+      "text": "4. 实用 Skill / MCP（5 条）",
+      "anchor": "s-15"
+    },
+    {
+      "level": 2,
+      "text": "5. 质量门禁",
+      "anchor": "s-18"
+    },
+    {
+      "level": 2,
+      "text": "6. 边界与后续",
+      "anchor": "s-20"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Agent 底层架构 · 本地 Harness · 实用 Skill 扩容报告（2026-12-18）",
+      "html": "Agent 底层架构 · 本地 Harness · 实用 Skill 扩容报告（2026-12-18）",
+      "anchor": "s-1"
+    },
+    {
+      "type": "quote",
+      "html": "本轮专门围绕三条主线做“大范围收集”：<strong>Agent 执行内核与底层架构、本地 Harness/编码代理编排、可落地的 Skill/MCP 生态</strong>。22 条新增项目全部走完 <code>映射总表 → 12 份方向文档 → _projects_dump.json → sync_new_repos.py → 深度深化 → relations</code> 全链路，全部 L4。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "0. 执行结果",
+      "html": "0. 执行结果",
+      "anchor": "s-3"
+    },
+    {
+      "type": "table",
+      "head": [
+        "指标",
+        "扩容前 v493",
+        "扩容后 v498"
+      ],
+      "rows": [
+        [
+          "仓库档案",
+          "1,941",
+          "<strong>1,963</strong>"
+        ],
+        [
+          "研究方案",
+          "84",
+          "84"
+        ],
+        [
+          "总档案",
+          "2,025",
+          "<strong>2,047</strong>"
+        ],
+        [
+          "L4 专家",
+          "2,025",
+          "<strong>2,047（100%）</strong>"
+        ],
+        [
+          "关系",
+          "4,890",
+          "<strong>4,945</strong>"
+        ],
+        [
+          "证据链",
+          "15,264",
+          "<strong>15,528</strong>"
+        ],
+        [
+          "剩余字段缺口",
+          "benchmarks 1,519",
+          "benchmarks 1,538"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "主库：<strong>1,963 条目</strong>（1,959 个 GitHub 仓库 + 4 个非 GitHub 入口）；<code>NEW11</code> 665→<strong>687</strong>；<strong>104/104 能力码</strong>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "新增主码分布：A1×8、A8×3、B5×3、B1×3、A10×2、F12×2、A6×1。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "当前能力码覆盖量：A1=54、A6=34、A8=46、A10=64、B1=69、B5=22、F12=134。",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. Agent 执行内核与本地 Harness（8 条）",
+      "html": "1. Agent 执行内核与本地 Harness（8 条）",
+      "anchor": "s-6"
+    },
+    {
+      "type": "table",
+      "head": [
+        "项目",
+        "主码",
+        "星标",
+        "许可",
+        "最近提交",
+        "定位"
+      ],
+      "rows": [
+        [
+          "<a href=\"https://github.com/xai-org/grok-build\" target=\"_blank\" rel=\"noopener\">xai-org/grok-build</a>",
+          "A1",
+          "28,317",
+          "Apache-2.0",
+          "2026-09-29",
+          "终端编码代理：全屏 TUI、shell/网页/长任务、无头与 ACP 嵌入"
+        ],
+        [
+          "<a href=\"https://github.com/1jehuang/jcode\" target=\"_blank\" rel=\"noopener\">1jehuang/jcode</a>",
+          "A1",
+          "22,668",
+          "MIT",
+          "2026-12-17",
+          "Rust 高性能编码代理，面向数十个并行代理"
+        ],
+        [
+          "<a href=\"https://github.com/HKUDS/DeepCode\" target=\"_blank\" rel=\"noopener\">HKUDS/DeepCode</a>",
+          "A1",
+          "16,936",
+          "MIT",
+          "2026-12-16",
+          "开源编码代理：改代码、跑测试、断点续跑"
+        ],
+        [
+          "<a href=\"https://github.com/HKUDS/OpenHarness\" target=\"_blank\" rel=\"noopener\">HKUDS/OpenHarness</a>",
+          "A1",
+          "16,327",
+          "MIT",
+          "2026-11-23",
+          "工具调用、技能、记忆、多代理协作的轻量基础设施"
+        ],
+        [
+          "<a href=\"https://github.com/microsoft/FreeHand\" target=\"_blank\" rel=\"noopener\">microsoft/FreeHand</a>",
+          "A1",
+          "12,903",
+          "MIT",
+          "2026-12-17",
+          "极简 Harness：约 200 字运行时说明 + 一个 bash 工具"
+        ],
+        [
+          "<a href=\"https://github.com/zai-org/ZCode\" target=\"_blank\" rel=\"noopener\">zai-org/ZCode</a>",
+          "A1",
+          "9,214",
+          "Apache-2.0",
+          "2026-12-07",
+          "桌面/浏览器/终端三形态的 AI 编程工作台"
+        ],
+        [
+          "<a href=\"https://github.com/truefoundry/trueforge\" target=\"_blank\" rel=\"noopener\">truefoundry/trueforge</a>",
+          "A1",
+          "7,230",
+          "MIT",
+          "2026-12-17",
+          "代理运行时：模型、MCP、技能、沙箱、审批、会话状态"
+        ],
+        [
+          "<a href=\"https://github.com/strands-agents/harness-sdk\" target=\"_blank\" rel=\"noopener\">strands-agents/harness-sdk</a>",
+          "A1",
+          "9,510",
+          "Apache-2.0",
+          "2026-12-17",
+          "Python/TS/Rust 的进程内 Agent SDK 与 Harness"
+        ]
+      ],
+      "cols": 6
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>架构观察</strong>：这批项目把 Harness 的竞争点从“提示词”转向 <strong>运行时契约</strong>——工具循环、上下文控制、审批/沙箱、会话持久化、MCP 与多代理编排。<code>FreeHand</code> 代表“把决策权交还模型”的极简路线；<code>OpenHarness/trueforge/harness-sdk</code> 代表“平台化运行时”路线；<code>grok-build/jcode/ZCode/DeepCode</code> 代表终端编码代理的工程化路线。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. Agent 记忆（3 条）",
+      "html": "2. Agent 记忆（3 条）",
+      "anchor": "s-9"
+    },
+    {
+      "type": "table",
+      "head": [
+        "项目",
+        "主码",
+        "星标",
+        "许可",
+        "最近提交",
+        "定位"
+      ],
+      "rows": [
+        [
+          "<a href=\"https://github.com/tigerless-labs/agent-memory\" target=\"_blank\" rel=\"noopener\">tigerless-labs/agent-memory</a>",
+          "A8",
+          "3,068",
+          "MIT",
+          "2026-12-16",
+          "Markdown 真源 + SQLite 可删索引的跨代理长期记忆"
+        ],
+        [
+          "<a href=\"https://github.com/AVIDS2/memorix\" target=\"_blank\" rel=\"noopener\">AVIDS2/memorix</a>",
+          "A8",
+          "996",
+          "Apache-2.0",
+          "2026-12-16",
+          "Git 项目锚定的跨代理、时间感知记忆层"
+        ],
+        [
+          "<a href=\"https://github.com/WujiangXu/A-mem\" target=\"_blank\" rel=\"noopener\">WujiangXu/A-mem</a>",
+          "A8",
+          "1,029",
+          "MIT",
+          "2026-10-28",
+          "Agentic Memory 论文复现；FlexA-Mem 预算自适应历史压缩"
+        ]
+      ],
+      "cols": 6
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>架构观察</strong>：记忆层正在从“向量库检索”分化为 <strong>可审计的本地文件/ Git 真源 + 索引缓存</strong> 与 <strong>研究型 agentic memory</strong> 两条路线；前者更适合编码代理，后者提供 LongMemEval/LoCoMo/SWE-bench 等评测口径。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. 多代理编排与沙箱（6 条）",
+      "html": "3. 多代理编排与沙箱（6 条）",
+      "anchor": "s-12"
+    },
+    {
+      "type": "table",
+      "head": [
+        "项目",
+        "主码",
+        "星标",
+        "许可",
+        "最近提交",
+        "定位"
+      ],
+      "rows": [
+        [
+          "<a href=\"https://github.com/google/ax\" target=\"_blank\" rel=\"noopener\">google/ax</a>",
+          "A10",
+          "15,363",
+          "Apache-2.0",
+          "2026-12-16",
+          "声明式集群级 Agent 编排器，基于 Agent Substrate 沙箱"
+        ],
+        [
+          "<a href=\"https://github.com/VRSEN/agency-swarm\" target=\"_blank\" rel=\"noopener\">VRSEN/agency-swarm</a>",
+          "A10",
+          "4,656",
+          "MIT",
+          "2026-12-16",
+          "基于 OpenAI Agents SDK 的组织化多代理框架"
+        ],
+        [
+          "<a href=\"https://github.com/parcadei/Continuous-Claude-v3\" target=\"_blank\" rel=\"noopener\">parcadei/Continuous-Claude-v3</a>",
+          "A6",
+          "3,966",
+          "MIT",
+          "2026-11-16",
+          "Claude Code 持续化环境：hooks/账本/109 skills/32 agents"
+        ],
+        [
+          "<a href=\"https://github.com/kubernetes-sigs/agent-sandbox\" target=\"_blank\" rel=\"noopener\">kubernetes-sigs/agent-sandbox</a>",
+          "B5",
+          "4,943",
+          "Apache-2.0",
+          "2026-12-17",
+          "K8s Sandbox CRD/控制器，隔离交给 gVisor/Kata"
+        ],
+        [
+          "<a href=\"https://github.com/deeplethe/sandstorm\" target=\"_blank\" rel=\"noopener\">deeplethe/sandstorm</a>",
+          "B5",
+          "6,094",
+          "Apache-2.0",
+          "2026-12-16",
+          "高密度沙箱：暂停/快照/恢复，gVisor + Firecracker"
+        ],
+        [
+          "<a href=\"https://github.com/earendil-works/gondolin\" target=\"_blank\" rel=\"noopener\">earendil-works/gondolin</a>",
+          "B5",
+          "2,561",
+          "Apache-2.0",
+          "2026-12-09",
+          "本地 Linux microVM，宿主侧网络/文件策略"
+        ]
+      ],
+      "cols": 6
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>架构观察</strong>：编排层出现“<strong>K8s 式声明式 + 集群级调度</strong>”（AX、agent-sandbox）与“<strong>单机/团队级多代理编排</strong>”（agency-swarm、Continuous Claude）两条路线；沙箱从“代码执行”升级为 <strong>有状态、可快照、可策略化</strong> 的代理运行时。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. 实用 Skill / MCP（5 条）",
+      "html": "4. 实用 Skill / MCP（5 条）",
+      "anchor": "s-15"
+    },
+    {
+      "type": "table",
+      "head": [
+        "项目",
+        "主码",
+        "星标",
+        "许可",
+        "最近提交",
+        "定位"
+      ],
+      "rows": [
+        [
+          "<a href=\"https://github.com/kajisho5/ffmpeg-skill\" target=\"_blank\" rel=\"noopener\">kajisho5/ffmpeg-skill</a>",
+          "F12",
+          "17,418",
+          "MIT",
+          "2026-12-17",
+          "41 个本地 FFmpeg 工具 + MCP，给编码代理视频剪辑能力"
+        ],
+        [
+          "<a href=\"https://github.com/PenglongHuang/chinese-novelist-skill\" target=\"_blank\" rel=\"noopener\">PenglongHuang/chinese-novelist-skill</a>",
+          "F12",
+          "6,482",
+          "MIT",
+          "2026-12-04",
+          "中文长篇小说技能：问答、记忆、续写、并行模式、校验"
+        ],
+        [
+          "<a href=\"https://github.com/GLips/Figma-Context-MCP\" target=\"_blank\" rel=\"noopener\">GLips/Figma-Context-MCP</a>",
+          "B1",
+          "16,457",
+          "MIT",
+          "2026-12-08",
+          "Figma 设计数据 MCP，支持一次性还原设计"
+        ],
+        [
+          "<a href=\"https://github.com/hangwin/mcp-chrome\" target=\"_blank\" rel=\"noopener\">hangwin/mcp-chrome</a>",
+          "B1",
+          "12,600",
+          "MIT",
+          "2026-01-06",
+          "Chrome 扩展式 MCP，直接复用日常浏览器"
+        ],
+        [
+          "<a href=\"https://github.com/BeehiveInnovations/pal-mcp-server\" target=\"_blank\" rel=\"noopener\">BeehiveInnovations/pal-mcp-server</a>",
+          "B1",
+          "11,928",
+          "NOASSERTION",
+          "2026-11-23",
+          "多 CLI/多模型统一上下文与工作流 MCP"
+        ]
+      ],
+      "cols": 6
+    },
+    {
+      "type": "paragraph",
+      "html": "<strong>生态观察</strong>：实用 Skill 的形态已经分化为 <strong>本地能力包</strong>（FFmpeg、中文小说）、<strong>设计/浏览器数据桥</strong>（Figma、Chrome MCP）与 <strong>多模型工作流层</strong>（PAL）。共同点是“把外部工具/数据变成代理可调用的结构化能力”，而不是再做一个聊天 UI。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "5. 质量门禁",
+      "html": "5. 质量门禁",
+      "anchor": "s-18"
+    },
+    {
+      "type": "table",
+      "head": [
+        "门禁",
+        "结果"
+      ],
+      "rows": [
+        [
+          "spec 硬校验",
+          "<strong>732/732</strong> 通过"
+        ],
+        [
+          "映射总表重建",
+          "<strong>逐行完全一致 True</strong>（1,962 行）"
+        ],
+        [
+          "三方一致性",
+          "A/B/C/D/E 全 0；104/104 能力码"
+        ],
+        [
+          "结构",
+          "12 份方向文档 1,963 条；重复/缺失/字段缺失 0；既有 2 项偏差零新增"
+        ],
+        [
+          "幂等",
+          "25 份产物 <strong>0 变化</strong>"
+        ],
+        [
+          "落位",
+          "NEW11 <strong>687</strong> 条、未落位 0"
+        ],
+        [
+          "研究库",
+          "v498；1,963 repos + 84 showcase = <strong>2,047 条全 L4</strong>；relations 4,945；证据 15,528"
+        ],
+        [
+          "严格校验",
+          "<code>verify --strict</code> 通过；UI digest 一致"
+        ],
+        [
+          "测试",
+          "研究库五套 <strong>51/25/23/38/12</strong> 全绿；平台 <strong>69/69</strong>；ESLint 0 error；类型检查 0 诊断"
+        ]
+      ],
+      "cols": 2
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6. 边界与后续",
+      "html": "6. 边界与后续",
+      "anchor": "s-20"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "<code>benchmarks</code> 仍有 <strong>1,538</strong> 个缺口；本批 22 条中多数没有官方评测数据，未补造。候选 1,015、仍缺 523。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<code>FreeHand</code> 的“五基准、三模型族”为 README 自报口径；<code>A-mem</code> 是论文复现仓库，生产应转向 A-mem-sys；<code>google/ax</code> 自述预稳定、可能破坏性变更；<code>pal-mcp-server</code> 许可为 NOASSERTION，商用需核对。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "本地 Harness 的下一轮重点：<strong>上下文压缩/恢复、权限与审批、MCP 工具治理、沙箱生命周期、跨代理记忆一致性</strong>；不继续按“星标越高越好”堆量。",
+          "checked": null
+        }
+      ]
+    }
+  ]
+}

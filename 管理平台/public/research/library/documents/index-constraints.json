@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "index-constraints",
+  "meta": {
+    "title": "按约束索引 · 全库选型速查",
+    "kind": "index",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "实现",
+      "治理",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/按约束索引.md",
+      "format": "md",
+      "bytes": 57461,
+      "sha256": "bb9df5b8584542ac8262337cd97e90ffc725fd9d60a68a236b5ab89a01e6d3d9",
+      "mtime": "2026-12-19T11:27:14.486Z"
+    },
+    "summary": "这个索引把全库 2079 个条目按三个硬约束重排：能不能商用（许可）× 要不要卡（算力）× 还维护吗（活跃度）。分组、条目、状态、许可、星标全部来自 GitHub API 实测值，本文件由脚本生成，勿手改。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "按约束索引 · 全库选型速查",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "一、三档约束总览",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "二、按方向看三档命中",
+      "anchor": "s-4"
+    },
+    {
+      "level": 2,
+      "text": "三、省心档（宽松许可 · 近半年活跃 · 免加速卡）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "四、有算力档（宽松许可但需要 GPU / 加速卡）",
+      "anchor": "s-6"
+    },
+    {
+      "level": 2,
+      "text": "五、需确认档（许可未声明 / 附条件 / GPL / AGPL 等）",
+      "anchor": "s-7"
+    },
+    {
+      "level": 2,
+      "text": "六、仅作参考（已归档 / 停更超半年 / 活跃度未实测）",
+      "anchor": "s-8"
+    },
+    {
+      "level": 2,
+      "text": "七、按能力码看约束友好度",
+      "anchor": "s-9"
+    }
+  ],
+  "blocks": []
+}

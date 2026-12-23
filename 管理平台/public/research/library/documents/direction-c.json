@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-c",
+  "meta": {
+    "title": "能力方向 C. 模型服务能力",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "缓存",
+      "RAG"
+    ],
+    "source": {
+      "path": "知识库/能力方向_C_模型服务能力.md",
+      "format": "md",
+      "bytes": 281899,
+      "sha256": "65e680446ff50c597f73cf5a04a910598165cb8632c6d42b8e4e6853a8525873",
+      "mtime": "2026-12-19T11:27:11.885Z"
+    },
+    "summary": "把模型跑起来并接出去：高吞吐推理(vLLM/SGLang)、前缀缓存、PD 分离、量化、端侧推理、多供应商路由/网关/降级、OpenAI 兼容封装、中文 Embedding/Rerank、视觉理解、解码加速。推理层永远别自研。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 C. 模型服务能力",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（C1–C10，共 10 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "KV Cache 与分布式推理编排（8 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. vllm",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. ray",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. sglang",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. DeepInfer",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. TensorRT-LLM",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. LMCache",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. Dynamo",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. Mooncake",
+      "anchor": "s-18"
+    },
+    {
+      "level": 2,
+      "text": "推理服务、兼容封装与解码加速（51 项）",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "1. llama.cpp",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "2. DeepSeek-V3/R1",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "3. DeepSeek-R1",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "4. mudler/LocalAI",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "5. jan",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "6. openai-python",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "7. modular",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "8. llamafile",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "9. DeepSeek-Coder",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "10. ktransformers",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "11. Nano-vLLM",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "12. OpenVINO",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "13. TensorRT",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "14. OpenLLM",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "15. koboldcpp",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "16. openai-node",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "17. server",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "18. TGI",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "19. Go OpenAI",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "20. Xinference",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "21. Kimi-K3",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "22. BentoML",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "23. vllm-omni",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "24. LMDeploy",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "25. DeepSpec",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "26. streaming-llm",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "27. FlashInfer",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "28. kserve",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "29. DFlash",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "30. GPUStack",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "31. client",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "32. llm-d",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "33. deepreasoning",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "34. DeepSeek-V2",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "35. seldon-core",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "36. exllamav2",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "37. Qwen3.8",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "38. mesh-llm",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "39. python-genai",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "40. openai-gemini",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "41. SpecForge",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "42. Fast-dLLM",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "43. ringattention",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "44. sarathi-serve",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "45. H2O",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "46. KVQuant",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "47. SnapKV",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "48. ShadowKV",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "49. CacheGen",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "50. RetrievalAttention",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "51. Hy4 / Hy4 flash (腾讯混元)",
+      "anchor": "s-70"
+    },
+    {
+      "level": 2,
+      "text": "量化、端侧推理与多供应商路由（62 项）",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "1. ollama",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "2. CC Switch",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "3. OmniRoute",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "4. Free Claude Code",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "5. GPT4All",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "6. FreeLLMAPI",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "7. litellm",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "8. Strata",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "9. CLIProxyAPI",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "10. colibri",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "11. new-api",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "12. airllm",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "13. bitnet.cpp",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "14. llmfit",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "15. claude-code-router",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "16. one-api",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "17. Tabby",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "18. 9Router",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "19. mlx",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "20. Qwen3/Qwen3.5",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "21. oMLX",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "22. ds4",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "23. mlc-llm",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "24. Qwen",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "25. magnitude",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "26. gpt-oss",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "27. opencodex",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "28. Chinese-LLaMA-Alpaca",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "29. FreeToken",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "30. apisix",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "31. Qwen3-Coder",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "32. MNN",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "33. RWKV",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "34. Portkey Gateway",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "35. MiniCPM",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "36. Kimi-K2/K3",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "37. Bifrost",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "38. bitsandbytes",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "39. stable-diffusion.cpp",
+      "anchor": "s-110"
+    },
+    {
+      "level": 3,
+      "text": "40. ODS",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "41. ERNIE",
+      "anchor": "s-112"
+    },
+    {
+      "level": 3,
+      "text": "42. llama-models",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "43. starcoder",
+      "anchor": "s-114"
+    },
+    {
+      "level": 3,
+      "text": "44. GLM-5",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "45. plano",
+      "anchor": "s-116"
+    },
+    {
+      "level": 3,
+      "text": "46. gemma",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "47. Model-Optimizer",
+      "anchor": "s-118"
+    },
+    {
+      "level": 3,
+      "text": "48. executorch",
+      "anchor": "s-119"
+    },
+    {
+      "level": 3,
+      "text": "49. GLM-4.5",
+      "anchor": "s-120"
+    },
+    {
+      "level": 3,
+      "text": "50. SageAttention",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "51. llm-compressor",
+      "anchor": "s-122"
+    },
+    {
+      "level": 3,
+      "text": "52. nunchaku",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "53. smollm",
+      "anchor": "s-124"
+    },
+    {
+      "level": 3,
+      "text": "54. llm-awq",
+      "anchor": "s-125"
+    },
+    {
+      "level": 3,
+      "text": "55. octopus (bestruirui)",
+      "anchor": "s-126"
+    },
+    {
+      "level": 3,
+      "text": "56. MiniMax-M2",
+      "anchor": "s-127"
+    },
+    {
+      "level": 3,
+      "text": "57. agent-router",
+      "anchor": "s-128"
+    },
+    {
+      "level": 3,
+      "text": "58. MiMo",
+      "anchor": "s-129"
+    },
+    {
+      "level": 3,
+      "text": "59. GoModel",
+      "anchor": "s-130"
+    },
+    {
+      "level": 3,
+      "text": "60. GPTQModel",
+      "anchor": "s-131"
+    },
+    {
+      "level": 3,
+      "text": "61. KIVI",
+      "anchor": "s-132"
+    },
+    {
+      "level": 3,
+      "text": "62. awesome-ai-gateways",
+      "anchor": "s-133"
+    },
+    {
+      "level": 2,
+      "text": "Embedding/Rerank 与视觉理解模型（32 项）",
+      "anchor": "s-134"
+    },
+    {
+      "level": 3,
+      "text": "1. screenshot-to-code",
+      "anchor": "s-135"
+    },
+    {
+      "level": 3,
+      "text": "2. CLIP",
+      "anchor": "s-136"
+    },
+    {
+      "level": 3,
+      "text": "3. open-lovable",
+      "anchor": "s-137"
+    },
+    {
+      "level": 3,
+      "text": "4. MiniCPM-V",
+      "anchor": "s-138"
+    },
+    {
+      "level": 3,
+      "text": "5. OmniParser",
+      "anchor": "s-139"
+    },
+    {
+      "level": 3,
+      "text": "6. DeepSeek-OCR",
+      "anchor": "s-140"
+    },
+    {
+      "level": 3,
+      "text": "7. Qwen3-VL",
+      "anchor": "s-141"
+    },
+    {
+      "level": 3,
+      "text": "8. Sentence Transformers",
+      "anchor": "s-142"
+    },
+    {
+      "level": 3,
+      "text": "9. Janus",
+      "anchor": "s-143"
+    },
+    {
+      "level": 3,
+      "text": "10. gensim",
+      "anchor": "s-144"
+    },
+    {
+      "level": 3,
+      "text": "11. OpenCLIP",
+      "anchor": "s-145"
+    },
+    {
+      "level": 3,
+      "text": "12. dinov2",
+      "anchor": "s-146"
+    },
+    {
+      "level": 3,
+      "text": "13. draw-a-ui",
+      "anchor": "s-147"
+    },
+    {
+      "level": 3,
+      "text": "14. visiontransformer",
+      "anchor": "s-148"
+    },
+    {
+      "level": 3,
+      "text": "15. FlagEmbedding",
+      "anchor": "s-149"
+    },
+    {
+      "level": 3,
+      "text": "16. dinov3",
+      "anchor": "s-150"
+    },
+    {
+      "level": 3,
+      "text": "17. Chinese-BERT-wwm",
+      "anchor": "s-151"
+    },
+    {
+      "level": 3,
+      "text": "18. InternVL",
+      "anchor": "s-152"
+    },
+    {
+      "level": 3,
+      "text": "19. ml-ferret",
+      "anchor": "s-153"
+    },
+    {
+      "level": 3,
+      "text": "20. sqlite-vec",
+      "anchor": "s-154"
+    },
+    {
+      "level": 3,
+      "text": "21. GOT-OCR2.0",
+      "anchor": "s-155"
+    },
+    {
+      "level": 3,
+      "text": "22. BERTopic",
+      "anchor": "s-156"
+    },
+    {
+      "level": 3,
+      "text": "23. ml-fastvlm",
+      "anchor": "s-157"
+    },
+    {
+      "level": 3,
+      "text": "24. GloVe",
+      "anchor": "s-158"
+    },
+    {
+      "level": 3,
+      "text": "25. pytorch-metric-learning",
+      "anchor": "s-159"
+    },
+    {
+      "level": 3,
+      "text": "26. fara",
+      "anchor": "s-160"
+    },
+    {
+      "level": 3,
+      "text": "27. Chinese-CLIP",
+      "anchor": "s-161"
+    },
+    {
+      "level": 3,
+      "text": "28. VLM-R1",
+      "anchor": "s-162"
+    },
+    {
+      "level": 3,
+      "text": "29. text-embeddings-inference",
+      "anchor": "s-163"
+    },
+    {
+      "level": 3,
+      "text": "30. vjepa2",
+      "anchor": "s-164"
+    },
+    {
+      "level": 3,
+      "text": "31. agent-vision-toolkit",
+      "anchor": "s-165"
+    },
+    {
+      "level": 3,
+      "text": "32. Molmo",
+      "anchor": "s-166"
+    }
+  ],
+  "blocks": []
+}

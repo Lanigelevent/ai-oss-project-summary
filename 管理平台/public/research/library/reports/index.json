@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "count": 16,
+  "items": [
+    {
+      "id": "report-agent-engineering-final-2026-12-22",
+      "title": "Agent 工程化研究 · 最终版",
+      "date": "2026-12-23",
+      "summary": "以 2023-12 至 2026-12 的 143 期技术媒体清单（749 条记录、691 个项目、13 个门类）为样本，结合 bootstrap、Hill 估计与工程实测，归纳信息、动作、真值、回归四条失效边界，给出 29 条可证伪预测、MRA 落地蓝图与 f·L 治理阈值；核心结论：Agent 工程化是把不可判定判断外置到可判定系统组件。",
+      "sourcePath": "归档/Agent工程化研究-最终版.md",
+      "bytes": 882703,
+      "document": "documents/report-agent-engineering-final-2026-12-22.json"
+    },
+    {
+      "id": "report-refresh-meta-2026-12-22",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-22）",
+      "date": "2026-12-22",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "sourcePath": "归档/项目研究库/reports/refresh_meta_2026-12-22.md",
+      "bytes": 11937,
+      "document": "documents/report-refresh-meta-2026-12-22.json"
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-22",
+      "title": "benchmarks 缺口专项报告（2026-12-22）",
+      "date": "2026-12-22",
+      "summary": "专项报告 · benchmarks_gap_2026-12-22.md",
+      "sourcePath": "归档/项目研究库/reports/benchmarks_gap_2026-12-22.md",
+      "bytes": 8747,
+      "document": "documents/report-benchmarks-gap-2026-12-22.json"
+    },
+    {
+      "id": "report-refresh-meta-2026-12-21",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-21）",
+      "date": "2026-12-21",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "sourcePath": "归档/项目研究库/reports/refresh_meta_2026-12-21.md",
+      "bytes": 11937,
+      "document": "documents/report-refresh-meta-2026-12-21.json"
+    },
+    {
+      "id": "report-search-eval-2026-12-19",
+      "title": "检索评测（2026-12-19）",
+      "date": "2026-12-19",
+      "summary": "由 管理平台/scripts/eval-search.mjs 生成；查询集与 align-rag.mjs 相同（20 条）。",
+      "sourcePath": "归档/项目研究库/reports/search_eval_2026-12-19.md",
+      "bytes": 1494,
+      "document": "documents/report-search-eval-2026-12-19.json"
+    },
+    {
+      "id": "report-relevance-eval-2026-12-19",
+      "title": "检索相关性评测（2026-12-19）",
+      "date": "2026-12-19",
+      "summary": "由 管理平台/scripts/eval-relevance.mjs 生成。",
+      "sourcePath": "归档/项目研究库/reports/relevance_eval_2026-12-19.md",
+      "bytes": 2105,
+      "document": "documents/report-relevance-eval-2026-12-19.json"
+    },
+    {
+      "id": "report-refresh-meta-2026-12-19",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-19）",
+      "date": "2026-12-19",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "sourcePath": "归档/项目研究库/reports/refresh_meta_2026-12-19.md",
+      "bytes": 10607,
+      "document": "documents/report-refresh-meta-2026-12-19.json"
+    },
+    {
+      "id": "report-dedupe-eval-2026-12-19",
+      "title": "去重质量评估（2026-12-19）",
+      "date": "2026-12-19",
+      "summary": "专项报告 · dedupe_eval_2026-12-19.md",
+      "sourcePath": "归档/项目研究库/reports/dedupe_eval_2026-12-19.md",
+      "bytes": 431,
+      "document": "documents/report-dedupe-eval-2026-12-19.json"
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-19",
+      "title": "benchmarks 缺口专项报告（2026-12-19）",
+      "date": "2026-12-19",
+      "summary": "专项报告 · benchmarks_gap_2026-12-19.md",
+      "sourcePath": "归档/项目研究库/reports/benchmarks_gap_2026-12-19.md",
+      "bytes": 8747,
+      "document": "documents/report-benchmarks-gap-2026-12-19.json"
+    },
+    {
+      "id": "report-external-reference-scan-2026-12-18",
+      "title": "外部参考扫描与成果展示优化（2026-12-18）",
+      "date": "2026-12-18",
+      "summary": "目标：横向研究同类开源项目/产品在“项目目录、静态搜索、研究档案、关系浏览、对比与导出”上的成熟做法，只吸收能落到当前“主页面单文件 + 本地分片、零后端”架构的部分。没有复制视觉皮肤，也没有引入外部运行时依赖。",
+      "sourcePath": "归档/项目研究库/reports/external_reference_scan_2026-12-18.md",
+      "bytes": 5329,
+      "document": "documents/report-external-reference-scan-2026-12-18.json"
+    },
+    {
+      "id": "report-ecosystem-scan-2026-12-18",
+      "title": "AI 软件栈与应用生态扩容（2026-12-18）",
+      "date": "2026-12-18",
+      "summary": "这一轮不再只补 Agent 单点，而是沿“模型服务 → 网关 → 检索/数据 → 协议与身份 → 评测 → 训练数据 → 安全 → 浏览器/沙箱 → 文档/媒体/语音 → 机器人与科学 → 视觉 → 移动/车载 → 应用平台”的完整栈逐层补缺。共新增 111 条，主库从 1963 增至 2074 条；新增项目覆盖 44 个不同主能力码，不是把同一类项目换…",
+      "sourcePath": "归档/项目研究库/reports/ecosystem_scan_2026-12-18.md",
+      "bytes": 9834,
+      "document": "documents/report-ecosystem-scan-2026-12-18.json"
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-18",
+      "title": "benchmarks 缺口专项报告（2026-12-18）",
+      "date": "2026-12-18",
+      "summary": "专项报告 · benchmarks_gap_2026-12-18.md",
+      "sourcePath": "归档/项目研究库/reports/benchmarks_gap_2026-12-18.md",
+      "bytes": 8747,
+      "document": "documents/report-benchmarks-gap-2026-12-18.json"
+    },
+    {
+      "id": "report-agent-stack-scan-2026-12-18",
+      "title": "Agent 底层架构 · 本地 Harness · 实用 Skill 扩容报告（2026-12-18）",
+      "date": "2026-12-18",
+      "summary": "本轮专门围绕三条主线做“大范围收集”：Agent 执行内核与底层架构、本地 Harness/编码代理编排、可落地的 Skill/MCP 生态。22 条新增项目全部走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 → relations 全链路，全部 L4。",
+      "sourcePath": "归档/项目研究库/reports/agent_stack_scan_2026-12-18.md",
+      "bytes": 7883,
+      "document": "documents/report-agent-stack-scan-2026-12-18.json"
+    },
+    {
+      "id": "report-refresh-meta-2026-12-17",
+      "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-17）",
+      "date": "2026-12-17",
+      "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。",
+      "sourcePath": "归档/项目研究库/reports/refresh_meta_2026-12-17.md",
+      "bytes": 10298,
+      "document": "documents/report-refresh-meta-2026-12-17.json"
+    },
+    {
+      "id": "report-breadth-scan-2026-12-17",
+      "title": "研究库广度扫描与扩容执行记录（2026-12-17 2026-12-18）",
+      "date": "2026-12-17",
+      "summary": "本文件记录广度候选的发现、核验与受控入库结果。新增项目已走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 全链路，不存在“研究库有、主库没有”的旁路数据。",
+      "sourcePath": "归档/项目研究库/reports/breadth_scan_2026-12-17.md",
+      "bytes": 5307,
+      "document": "documents/report-breadth-scan-2026-12-17.json"
+    },
+    {
+      "id": "report-benchmarks-gap-2026-12-17",
+      "title": "benchmarks 缺口专项报告（2026-12-17）",
+      "date": "2026-12-17",
+      "summary": "专项报告 · benchmarks_gap_2026-12-17.md",
+      "sourcePath": "归档/项目研究库/reports/benchmarks_gap_2026-12-17.md",
+      "bytes": 8747,
+      "document": "documents/report-benchmarks-gap-2026-12-17.json"
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-j",
+  "meta": {
+    "title": "能力方向 J. 数据与训练基建",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "实现",
+      "评测",
+      "RAG",
+      "成本"
+    ],
+    "source": {
+      "path": "知识库/能力方向_J_数据与训练基建.md",
+      "format": "md",
+      "bytes": 172237,
+      "sha256": "0b8806ccd0cf2dcb756a52d8db442c165201787c4c1f1fe827ab21af5b2bf1c8",
+      "mtime": "2026-12-19T11:27:12.597Z"
+    },
+    "summary": "合成/蒸馏数据、预训练数据管线、深度学习框架与算子、模型竞技场与智能路由。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 J. 数据与训练基建",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（J1–J4，共 4 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "数据标注与合成（21 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. label-studio",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. trl",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. CVAT",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. labelme",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. cleanlab",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. fiftyone",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. X-AnyLabeling",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. doccano",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. imbalanced-learn",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. argilla",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. AugLy",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. SDV",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. distilabel",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. SDG",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. fg-data-synthetic",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. synthetic-data-kit",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "17. xtreme1",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "18. GraphGen",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "19. magpie",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "20. synthetic-data-generator",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "21. dbldatagen",
+      "anchor": "s-31"
+    },
+    {
+      "level": 2,
+      "text": "数据管线与版本管理（26 项）",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "1. MiniMind",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "2. airbyte",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "3. datasets",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "4. tiktoken",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "5. DVC",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "6. fg-data-profiling",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "7. sentencepiece",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "8. greatexpectations",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "9. nlpchinesecorpus",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "10. modelscope",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "11. lance",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "12. data-juicer",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "13. pachyderm",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "14. Aim",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "15. lakeFS",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "16. smallpond",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "17. towhee",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "18. datatrove",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "19. datachain",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "20. Curator",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "21. dolma",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "22. guildai",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "23. giga-datasets",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "24. NeuScraper",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "25. PretrainRL-pipeline",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "26. dataio",
+      "anchor": "s-58"
+    },
+    {
+      "level": 2,
+      "text": "训练框架与微调工具链（35 项）",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "1. tensorflow",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "2. transformers",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "3. PyTorch",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "4. Unsloth",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "5. LLaMA-Factory",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "6. scikit-learn",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "7. nanoGPT",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "8. keras",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "9. nanochat",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "10. DeepSpeed",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "11. ColossalAI",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "12. jax",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "13. flash-attention",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "14. verl",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "15. peft",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "16. Megatron-LM",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "17. ms-swift",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "18. kubeflow",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "19. axolotl",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "20. OpenRLHF",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "21. interpret",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "22. rllm",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "23. torchtune",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "24. xtuner",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "25. FedML",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "26. bigvision",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "27. PARL",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "28. reflexion",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "29. picotron",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "30. Agent-R1",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "31. verl-omni",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "32. ReCall",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "33. labs-molt",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "34. halo",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "35. TTRL",
+      "anchor": "s-94"
+    },
+    {
+      "level": 2,
+      "text": "模型竞技与智能路由（14 项）",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "1. FastChat",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "2. ClawRouter",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "3. chinese-llm-benchmark",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "4. RouteLLM",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "5. all-agentic-architectures",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "6. mteb",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "7. hallucination-leaderboard",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "8. evaluation-guidebook",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "9. Multi-Modality-Arena",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "10. llm-d-router",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "11. TokenRouter",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "12. llm-router",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "13. WorldArena",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "14. agent-leaderboard",
+      "anchor": "s-109"
+    }
+  ],
+  "blocks": []
+}

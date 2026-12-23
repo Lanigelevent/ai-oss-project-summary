@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "id": "report-breadth-scan-2026-12-17",
+  "meta": {
+    "title": "研究库广度扫描与扩容执行记录（2026-12-17 2026-12-18）",
+    "kind": "report",
+    "role": "display",
+    "date": "2026-12-17",
+    "tags": [
+      "Harness",
+      "Agent",
+      "评测"
+    ],
+    "source": {
+      "path": "归档/项目研究库/reports/breadth_scan_2026-12-17.md",
+      "format": "md",
+      "bytes": 5307,
+      "sha256": "935b4279f0c7710d83ba25004e0bbaa1c65e01c1d073d77a1b6648ce92c5b685",
+      "mtime": "2026-12-17T17:36:22.425Z"
+    },
+    "summary": "本文件记录广度候选的发现、核验与受控入库结果。新增项目已走完 映射总表 → 12 份方向文档 → projectsdump.json → syncnewrepos.py → 深度深化 全链路，不存在“研究库有、主库没有”的旁路数据。"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "0. 执行结果（2026-12-18）",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "1. 扩容前的覆盖基线",
+      "anchor": "s-6"
+    },
+    {
+      "level": 2,
+      "text": "2. 本轮入库明细",
+      "anchor": "s-10"
+    },
+    {
+      "level": 2,
+      "text": "3. 入库门禁（已实际执行）",
+      "anchor": "s-13"
+    },
+    {
+      "level": 2,
+      "text": "4. 结论与下一步",
+      "anchor": "s-15"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "研究库广度扫描与扩容执行记录（2026-12-17 2026-12-18）",
+      "html": "研究库广度扫描与扩容执行记录（2026-12-17 ~ 2026-12-18）",
+      "anchor": "s-1"
+    },
+    {
+      "type": "quote",
+      "html": "本文件记录广度候选的发现、核验与受控入库结果。新增项目已走完 <code>映射总表 → 12 份方向文档 → _projects_dump.json → sync_new_repos.py → 深度深化</code> 全链路，不存在“研究库有、主库没有”的旁路数据。 <strong>后续扩容</strong>：2026-12-18 又完成 Agent/Harness/Skill 专项 22 条，见 <code>agent_stack_scan_2026-12-18.md</code>；当前主库 1963 条、研究库 2047 条全 L4。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "0. 执行结果（2026-12-18）",
+      "html": "0. 执行结果（2026-12-18）",
+      "anchor": "s-3"
+    },
+    {
+      "type": "table",
+      "head": [
+        "指标",
+        "扩容前 v488",
+        "扩容后 v493"
+      ],
+      "rows": [
+        [
+          "仓库档案",
+          "1,934",
+          "<strong>1,941</strong>"
+        ],
+        [
+          "研究方案",
+          "84",
+          "84"
+        ],
+        [
+          "总档案",
+          "2,018",
+          "<strong>2,025</strong>"
+        ],
+        [
+          "L4 专家",
+          "2,018",
+          "<strong>2,025（100%）</strong>"
+        ],
+        [
+          "关系",
+          "4,874",
+          "<strong>4,890</strong>"
+        ],
+        [
+          "证据链",
+          "15,165",
+          "<strong>15,264</strong>"
+        ],
+        [
+          "剩余字段缺口",
+          "benchmarks 1,517",
+          "benchmarks 1,519"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "实际新增 <strong>7 条</strong>：DDSP-SVC、diff-svc、ZerolanLiveRobot、Chinese-CLIP、VLM-R1、agent-of-empires、hyperresearch。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "<code>Wan2.1</code> 经改名表核对，已由库内 <code>Wan-Video/Wan2.2</code> 覆盖，<strong>不重复收录</strong>。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "主库：1,941 条目 / 1,937 个 GitHub 仓库 / 4 个非 GitHub 入口；104/104 能力码全覆盖。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "结构门禁：<code>_verify_rebuild.py</code> 逐行完全一致；<code>_deep_audit.py</code> A–E 全 0；<code>_verify_idempotent.py</code> 25 份产物 0 变化；<code>_verify_w3.py</code> NEW11 665 条、未落位 0。",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1. 扩容前的覆盖基线",
+      "html": "1. 扩容前的覆盖基线",
+      "anchor": "s-6"
+    },
+    {
+      "type": "table",
+      "head": [
+        "指标",
+        "v488 实测"
+      ],
+      "rows": [
+        [
+          "仓库档案",
+          "1,934"
+        ],
+        [
+          "研究方案",
+          "84"
+        ],
+        [
+          "总档案",
+          "2,018"
+        ],
+        [
+          "L4 专家",
+          "2,018（100%）"
+        ],
+        [
+          "能力码覆盖",
+          "104 / 104"
+        ],
+        [
+          "关系",
+          "4,874"
+        ],
+        [
+          "证据链",
+          "15,165（含摘录 88.3%）"
+        ],
+        [
+          "剩余字段缺口",
+          "benchmarks 1,517"
+        ]
+      ],
+      "cols": 2
+    },
+    {
+      "type": "paragraph",
+      "html": "能力码密度最低的 8 个方向（按仓库数）："
+    },
+    {
+      "type": "table",
+      "head": [
+        "能力码",
+        "名称",
+        "扩容前",
+        "扩容后"
+      ],
+      "rows": [
+        [
+          "E5",
+          "变声/歌声转换",
+          "7",
+          "<strong>9</strong>"
+        ],
+        [
+          "F15",
+          "AI Vtuber / 直播陪伴",
+          "7",
+          "<strong>8</strong>"
+        ],
+        [
+          "D5",
+          "引用溯源/防幻觉",
+          "8",
+          "8"
+        ],
+        [
+          "M5",
+          "移动专用模型",
+          "8",
+          "8"
+        ],
+        [
+          "M7",
+          "浏览器端推理",
+          "8",
+          "8"
+        ],
+        [
+          "M9",
+          "车载与 TinyML",
+          "8",
+          "8"
+        ],
+        [
+          "C3",
+          "PD 分离与分布式推理",
+          "9",
+          "9"
+        ],
+        [
+          "F8",
+          "响应式 Notebook",
+          "9",
+          "9"
+        ]
+      ],
+      "cols": 4
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2. 本轮入库明细",
+      "html": "2. 本轮入库明细",
+      "anchor": "s-10"
+    },
+    {
+      "type": "table",
+      "head": [
+        "#",
+        "项目",
+        "主码",
+        "星标",
+        "许可",
+        "最近提交",
+        "执行状态"
+      ],
+      "rows": [
+        [
+          "1",
+          "<a href=\"https://github.com/yxlllc/DDSP-SVC\" target=\"_blank\" rel=\"noopener\">yxlllc/DDSP-SVC</a>",
+          "E5",
+          "2,736",
+          "MIT",
+          "2026-11-03",
+          "<strong>已入库 v489 → L4 97</strong>"
+        ],
+        [
+          "2",
+          "<a href=\"https://github.com/prophesier/diff-svc\" target=\"_blank\" rel=\"noopener\">prophesier/diff-svc</a>",
+          "E5",
+          "2,711",
+          "AGPL-3.0",
+          "2026-06-06",
+          "<strong>已入库 v489 → L4 87</strong>"
+        ],
+        [
+          "3",
+          "<a href=\"https://github.com/AkagawaTsurunaki/ZerolanLiveRobot\" target=\"_blank\" rel=\"noopener\">AkagawaTsurunaki/ZerolanLiveRobot</a>",
+          "F15",
+          "841",
+          "MIT",
+          "2026-04-14",
+          "<strong>已入库 v489 → L4 87</strong>"
+        ],
+        [
+          "4",
+          "<a href=\"https://github.com/OFA-Sys/Chinese-CLIP\" target=\"_blank\" rel=\"noopener\">OFA-Sys/Chinese-CLIP</a>",
+          "C8",
+          "6,065",
+          "MIT",
+          "2026-03-31",
+          "<strong>已入库 v489 → L4 90</strong>"
+        ],
+        [
+          "5",
+          "<a href=\"https://github.com/om-ai-lab/VLM-R1\" target=\"_blank\" rel=\"noopener\">om-ai-lab/VLM-R1</a>",
+          "C9",
+          "6,046",
+          "Apache-2.0",
+          "2026-07-07",
+          "<strong>已入库 v489 → L4 90</strong>"
+        ],
+        [
+          "6",
+          "<a href=\"https://github.com/agent-of-empires/agent-of-empires\" target=\"_blank\" rel=\"noopener\">agent-of-empires/agent-of-empires</a>",
+          "A10",
+          "5,503",
+          "MIT",
+          "2026-12-13",
+          "<strong>已入库 v489 → L4 87</strong>"
+        ],
+        [
+          "7",
+          "<a href=\"https://github.com/jordan-gibbs/hyperresearch\" target=\"_blank\" rel=\"noopener\">jordan-gibbs/hyperresearch</a>",
+          "A1",
+          "5,328",
+          "MIT",
+          "2026-12-08",
+          "<strong>已入库 v489 → L4 90</strong>"
+        ],
+        [
+          "8",
+          "<a href=\"https://github.com/Wan-Video/Wan2.1\" target=\"_blank\" rel=\"noopener\">Wan-Video/Wan2.1</a>",
+          "E2",
+          "17,623",
+          "Apache-2.0",
+          "2026-03-05",
+          "已由库内 <code>Wan2.2</code> 覆盖，不重复收录"
+        ]
+      ],
+      "cols": 7
+    },
+    {
+      "type": "quote",
+      "html": "<code>diff-svc</code> 为 AGPL-3.0，条目已显式标注“学术交流、非生产环境、二次分发/公开发表需署名并联系作者”的许可边界。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3. 入库门禁（已实际执行）",
+      "html": "3. 入库门禁（已实际执行）",
+      "anchor": "s-13"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "python 归档/_gap_spec_check11.py          # 710/710 通过\npython 归档/_gen_new11.py                 # NEW11 658→665\npython 归档/_regen_map.py                 # 映射总表重建\npython 归档/_apply_additions.py           # 新增 7 行\npython 归档/_resync_snapshot.py\npython 归档/_restructure.py\npython 归档/_dump_projects.py             # 1,941 条\npython 归档/_build_env.py\npython 归档/_gen_docs.py\npython 归档/_gen_nav.py\npython 归档/_gen_constraints.py\npython 归档/_verify_structure.py          # 既有 2 项偏差，零新增\npython 归档/_verify_rebuild.py            # 逐行完全一致 True\npython 归档/_deep_audit.py                # A–E 全 0\npython 归档/_verify_idempotent.py         # 25 份产物 0 变化\npython 归档/_verify_w3.py                 # 665 条 / 未落位 0\npython 归档/sync_new_repos.py --batch-id sync-new-repos-20261218-01\npython 归档/_rag_field_sweep.py ... --targets-file ...\npython 归档/_rag_rel_sweep.py ... --targets-file ...\npython 归档/research_db.py verify --strict"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4. 结论与下一步",
+      "html": "4. 结论与下一步",
+      "anchor": "s-15"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "广度扩容已完成首轮：7 条高价值项目入库，E5 从 7→9、F15 从 7→8；所有新档案均 L4。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "剩余广度空间：D5/M5/M7/M9/C3/F8 等窄生态仍各 8–9 条；下一轮优先按“与现有条目差异明显 + README 可回查”筛选，不追求数量。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "benchmarks 缺口从 1,517 增至 1,519（新增 7 条档案中 3 条无评测数据），继续坚持无证据不补造。",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "diff-svc 的 AGPL-3.0 与学术交流声明需在后续引用/分发时保留。",
+          "checked": null
+        }
+      ]
+    }
+  ]
+}

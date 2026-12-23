@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "working-wave3-themes",
+  "meta": {
+    "title": "_wave3_themes",
+    "kind": "working",
+    "role": "working",
+    "date": "2026-12-17",
+    "tags": [
+      "Agent",
+      "设计模式",
+      "实现",
+      "记忆",
+      "上下文",
+      "成本"
+    ],
+    "source": {
+      "path": "归档/_wave3_themes.md",
+      "format": "md",
+      "bytes": 58350,
+      "sha256": "181ad522be7235092e5a95822fbc8432295173baf509dc293a600cbb5b10f14f",
+      "mtime": "2026-12-17T18:19:00.326Z"
+    },
+    "summary": "garrytan/gstack | 143734 | TypeScript | Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and …"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "agent-runtime (401)",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "memory-context (360)",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "orchestration (754)",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "observability-eval (479)",
+      "anchor": "s-4"
+    },
+    {
+      "level": 2,
+      "text": "mcp-tools (866)",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "browser-desktop-mobile (1240)",
+      "anchor": "s-6"
+    },
+    {
+      "level": 2,
+      "text": "sandbox-exec (217)",
+      "anchor": "s-7"
+    },
+    {
+      "level": 2,
+      "text": "doc-web-office (703)",
+      "anchor": "s-8"
+    },
+    {
+      "level": 2,
+      "text": "serving-inference (682)",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "gateway-routing (363)",
+      "anchor": "s-10"
+    },
+    {
+      "level": 2,
+      "text": "retrieval-rag (688)",
+      "anchor": "s-11"
+    },
+    {
+      "level": 2,
+      "text": "knowledge-bi (505)",
+      "anchor": "s-12"
+    },
+    {
+      "level": 2,
+      "text": "media-generation (517)",
+      "anchor": "s-13"
+    },
+    {
+      "level": 2,
+      "text": "voice-audio (871)",
+      "anchor": "s-14"
+    },
+    {
+      "level": 2,
+      "text": "apps-workflow (1532)",
+      "anchor": "s-15"
+    },
+    {
+      "level": 2,
+      "text": "vertical-agents (1155)",
+      "anchor": "s-16"
+    },
+    {
+      "level": 2,
+      "text": "skills-plugin (1184)",
+      "anchor": "s-17"
+    },
+    {
+      "level": 2,
+      "text": "robotics-science (512)",
+      "anchor": "s-18"
+    },
+    {
+      "level": 2,
+      "text": "vision (1076)",
+      "anchor": "s-19"
+    },
+    {
+      "level": 2,
+      "text": "security-privacy (479)",
+      "anchor": "s-20"
+    },
+    {
+      "level": 2,
+      "text": "training-data (600)",
+      "anchor": "s-21"
+    },
+    {
+      "level": 2,
+      "text": "learning (1139)",
+      "anchor": "s-22"
+    },
+    {
+      "level": 2,
+      "text": "mobile-edge (806)",
+      "anchor": "s-23"
+    },
+    {
+      "level": 2,
+      "text": "protocol-identity-commerce (153)",
+      "anchor": "s-24"
+    }
+  ],
+  "blocks": []
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "1.0.0",
+  "generatedAt": "2026-12-23T13:25:29.876Z",
+  "generator": "管理平台/scripts/build-research-library.mjs",
+  "app": "ai-oss-console",
+  "counts": {
+    "total": 55,
+    "byKind": {
+      "theme": 6,
+      "working": 1,
+      "legacy": 2,
+      "guide": 1,
+      "report": 16,
+      "direction": 12,
+      "index": 2,
+      "atlas": 1,
+      "handbook": 1,
+      "html": 6,
+      "dataset": 6,
+      "inbox": 1
+    },
+    "fullText": 22,
+    "documents": 40
+  },
+  "sources": {
+    "theme": "归档/主题研究_*.md + 归档/研究成果总集成_2026-12-14.md",
+    "reports": "归档/项目研究库/reports/*.md",
+    "directions": "知识库/能力方向_[A-M]_*.md（大纲）",
+    "indexes": "知识库/总导航_README.md / 知识库/按约束索引.md（大纲）",
+    "html": "研究展示/*.html + 管理平台/public/research/*.html",
+    "datasets": "research_db.json / rag_index.json / _projects_dump.json / _env_final.json / _research11 / revisions.jsonl"
+  },
+  "excluded": {
+    "note": "历史构建、测试沙箱、快照与外部分支不进入应用数据层；源文件保留在归档目录。",
+    "patterns": [
+      "归档/_桌面收束_*",
+      "归档/rdb*",
+      "归档/_快照_*",
+      "归档/_breadth_snapshot_*",
+      "归档/_builds_*",
+      "归档/_qa_*",
+      "归档/_backup_*",
+      "归档/_历史中间产物_*",
+      "归档/*.bak*",
+      "管理平台/dist*"
+    ],
+    "inventory": {
+      "files": 373871,
+      "bytes": 58925400000,
+      "measuredAt": "2026-12-18",
+      "scope": "仓库内除 node_modules/.git 外的全部文件"
+    }
+  },
+  "hashes": {
+    "catalog": "8f5f15e10dd5aa6e8c8a7fc216d535e5cfa4e3a121cbe261b7c48038bb66d25d"
+  }
+}

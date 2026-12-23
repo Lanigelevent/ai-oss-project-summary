@@ -1,0 +1,1260 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-b",
+  "meta": {
+    "title": "能力方向 B. 工具接入能力",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "实现",
+      "协议",
+      "治理",
+      "RAG",
+      "上下文"
+    ],
+    "source": {
+      "path": "知识库/能力方向_B_工具接入能力.md",
+      "format": "md",
+      "bytes": 426531,
+      "sha256": "65fd07749c997cdfde6173a2bbaf39caa46574bbc5e8b34f6e02f634c388fc56",
+      "mtime": "2026-12-19T11:27:11.819Z"
+    },
+    "summary": "给 Agent 装上手脚：MCP 服务端/网关、浏览器与桌面 GUI 自动化、代码沙箱、网页抓取→LLM、隐私元搜索、文件→Markdown、Office 文档生成、语义代码工具、SaaS 托管工具平台。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 B. 工具接入能力",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（B1–B12，共 12 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "MCP 服务端开发与框架（32 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. awesome-mcp-servers",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. World Monitor",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. mcp servers",
+      "anchor": "s-13"
+    },
+    {
+      "level": 3,
+      "text": "4. context7",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "5. mcp-for-blender",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "6. github-mcp-server",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "7. fastmcp",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "8. editor",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "9. python-sdk",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "10. n8n-mcp",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "11. langbot-app/LangBot",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "12. mcp-toolbox",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "13. Figma-Context-MCP",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "14. typescript-sdk",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "15. InsForge",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "16. mcp-chrome",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "17. pal-mcp-server",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "18. inspector",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "19. modelcontextprotocol",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "20. xerrors/Yuxi",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "21. MCP Registry",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "22. nageoffer/ragent",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "23. nitrostack",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "24. moyangzhan/langchain4j-aideepin",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "25. LangChat/langchat",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "26. mcp (IBM)",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "27. vulnerable-mcp-servers-lab",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "28. mcpfusion",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "29. litemcp",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "30. gopher-mcp",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "31. mcp-ts-core",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "32. claude-oracle-mcp",
+      "anchor": "s-42"
+    },
+    {
+      "level": 2,
+      "text": "MCP 网关、注册表与托管集成（42 项）",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "1. zed",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "2. kong",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "3. Nacos",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "4. Composio",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "5. Activepieces",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "6. Corsair",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "7. Casdoor",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "8. automatisch",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "9. Nango",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "10. Pipedream",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "11. Bindu",
+      "anchor": "s-54"
+    },
+    {
+      "level": 3,
+      "text": "12. Higress",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "13. treg",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "14. Ryze MCP",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "15. x402",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "16. agentgateway",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "17. open-connector",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "18. vapi-network",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "19. kgateway",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "20. ACI",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "21. MCP Context Forge",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "22. archestra",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "23. mcpo",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "24. jarvis-registry",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "25. AP2",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "26. mcphub",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "27. ai",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "28. pay",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "29. docker/mcp-gateway",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "30. agentkit",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "31. bytechef",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "32. mcp-gateway-registry",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "33. mcp-gateway",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "34. anythingmcp",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "35. mcp-proxy",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "36. geiger",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "37. mcp-gateway (Kuadrant)",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "38. deploystack",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "39. toolhive-registry-server",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "40. unified-gateway-mcp",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "41. agent-discover",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "42. daytona/integrations",
+      "anchor": "s-85"
+    },
+    {
+      "level": 2,
+      "text": "浏览器与桌面操作（41 项）",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "1. browser-use",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "2. chrome-devtools-mcp",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "3. agent-browser",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "4. browser",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "5. Obscura",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "6. playwright-mcp",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "7. UI-TARS-desktop",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "8. OpenCLI",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "9. trycua/cua",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "10. Page Agent",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "11. ego lite",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "12. agent-desktop",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "13. stagehand",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "14. Moli",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "15. MaaAssistantArknights",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "16. Jev Ultrafast",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "17. Skyvern",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "18. screenpipe",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "19. Browser Harness",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "20. midscene",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "21. BrowserOS",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "22. Agent-S",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "23. Windows-MCP",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "24. self-operating-computer",
+      "anchor": "s-110"
+    },
+    {
+      "level": 3,
+      "text": "25. UFO",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "26. openbrowser",
+      "anchor": "s-112"
+    },
+    {
+      "level": 3,
+      "text": "27. page-assist",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "28. steel-browser",
+      "anchor": "s-114"
+    },
+    {
+      "level": 3,
+      "text": "29. LaVague",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "30. LobsterAI",
+      "anchor": "s-116"
+    },
+    {
+      "level": 3,
+      "text": "31. CUAWright",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "32. Peekaboo",
+      "anchor": "s-118"
+    },
+    {
+      "level": 3,
+      "text": "33. agent-device",
+      "anchor": "s-119"
+    },
+    {
+      "level": 3,
+      "text": "34. astron-rpa",
+      "anchor": "s-120"
+    },
+    {
+      "level": 3,
+      "text": "35. MaaEnd",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "36. claude-code.nvim",
+      "anchor": "s-122"
+    },
+    {
+      "level": 3,
+      "text": "37. computeruseootb",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "38. OpenCUA",
+      "anchor": "s-124"
+    },
+    {
+      "level": 3,
+      "text": "39. computer-agent",
+      "anchor": "s-125"
+    },
+    {
+      "level": 3,
+      "text": "40. pi-desktop",
+      "anchor": "s-126"
+    },
+    {
+      "level": 3,
+      "text": "41. agent-workspace-linux",
+      "anchor": "s-127"
+    },
+    {
+      "level": 2,
+      "text": "沙箱执行与网页数据获取（49 项）",
+      "anchor": "s-128"
+    },
+    {
+      "level": 3,
+      "text": "1. firecrawl",
+      "anchor": "s-129"
+    },
+    {
+      "level": 3,
+      "text": "2. Agent Reach",
+      "anchor": "s-130"
+    },
+    {
+      "level": 3,
+      "text": "3. Scrapling",
+      "anchor": "s-131"
+    },
+    {
+      "level": 3,
+      "text": "4. crawl4ai",
+      "anchor": "s-132"
+    },
+    {
+      "level": 3,
+      "text": "5. MediaCrawler",
+      "anchor": "s-133"
+    },
+    {
+      "level": 3,
+      "text": "6. daytona",
+      "anchor": "s-134"
+    },
+    {
+      "level": 3,
+      "text": "7. OpenInterpreter",
+      "anchor": "s-135"
+    },
+    {
+      "level": 3,
+      "text": "8. Scrapy",
+      "anchor": "s-136"
+    },
+    {
+      "level": 3,
+      "text": "9. searxng",
+      "anchor": "s-137"
+    },
+    {
+      "level": 3,
+      "text": "10. firecracker",
+      "anchor": "s-138"
+    },
+    {
+      "level": 3,
+      "text": "11. Perplexica",
+      "anchor": "s-139"
+    },
+    {
+      "level": 3,
+      "text": "12. Scrapegraph-ai",
+      "anchor": "s-140"
+    },
+    {
+      "level": 3,
+      "text": "13. crawlee",
+      "anchor": "s-141"
+    },
+    {
+      "level": 3,
+      "text": "14. NemoClaw",
+      "anchor": "s-142"
+    },
+    {
+      "level": 3,
+      "text": "15. OpenShell",
+      "anchor": "s-143"
+    },
+    {
+      "level": 3,
+      "text": "16. gpt-crawler",
+      "anchor": "s-144"
+    },
+    {
+      "level": 3,
+      "text": "17. ai-goofish-monitor",
+      "anchor": "s-145"
+    },
+    {
+      "level": 3,
+      "text": "18. wasmer",
+      "anchor": "s-146"
+    },
+    {
+      "level": 3,
+      "text": "19. apify-mcp-server",
+      "anchor": "s-147"
+    },
+    {
+      "level": 3,
+      "text": "20. wasmtime",
+      "anchor": "s-148"
+    },
+    {
+      "level": 3,
+      "text": "21. OpenSandbox",
+      "anchor": "s-149"
+    },
+    {
+      "level": 3,
+      "text": "22. E2B",
+      "anchor": "s-150"
+    },
+    {
+      "level": 3,
+      "text": "23. CubeSandbox",
+      "anchor": "s-151"
+    },
+    {
+      "level": 3,
+      "text": "24. searx",
+      "anchor": "s-152"
+    },
+    {
+      "level": 3,
+      "text": "25. reader",
+      "anchor": "s-153"
+    },
+    {
+      "level": 3,
+      "text": "26. Whoogle",
+      "anchor": "s-154"
+    },
+    {
+      "level": 3,
+      "text": "27. WasmEdge",
+      "anchor": "s-155"
+    },
+    {
+      "level": 3,
+      "text": "28. astrid",
+      "anchor": "s-156"
+    },
+    {
+      "level": 3,
+      "text": "29. computer",
+      "anchor": "s-157"
+    },
+    {
+      "level": 3,
+      "text": "30. workerd",
+      "anchor": "s-158"
+    },
+    {
+      "level": 3,
+      "text": "31. crawlee-python",
+      "anchor": "s-159"
+    },
+    {
+      "level": 3,
+      "text": "32. Sandcastle",
+      "anchor": "s-160"
+    },
+    {
+      "level": 3,
+      "text": "33. microsandbox",
+      "anchor": "s-161"
+    },
+    {
+      "level": 3,
+      "text": "34. morphic",
+      "anchor": "s-162"
+    },
+    {
+      "level": 3,
+      "text": "35. monty",
+      "anchor": "s-163"
+    },
+    {
+      "level": 3,
+      "text": "36. MindSearch",
+      "anchor": "s-164"
+    },
+    {
+      "level": 3,
+      "text": "37. sandstorm",
+      "anchor": "s-165"
+    },
+    {
+      "level": 3,
+      "text": "38. agent-sandbox",
+      "anchor": "s-166"
+    },
+    {
+      "level": 3,
+      "text": "39. yacysearchserver",
+      "anchor": "s-167"
+    },
+    {
+      "level": 3,
+      "text": "40. gondolin",
+      "anchor": "s-168"
+    },
+    {
+      "level": 3,
+      "text": "41. sandbox-sdk",
+      "anchor": "s-169"
+    },
+    {
+      "level": 3,
+      "text": "42. crawly",
+      "anchor": "s-170"
+    },
+    {
+      "level": 3,
+      "text": "43. coderunner",
+      "anchor": "s-171"
+    },
+    {
+      "level": 3,
+      "text": "44. Craw4LLM",
+      "anchor": "s-172"
+    },
+    {
+      "level": 3,
+      "text": "45. markdown-crawler",
+      "anchor": "s-173"
+    },
+    {
+      "level": 3,
+      "text": "46. artadosearch",
+      "anchor": "s-174"
+    },
+    {
+      "level": 3,
+      "text": "47. code-interpreter",
+      "anchor": "s-175"
+    },
+    {
+      "level": 3,
+      "text": "48. metasearch",
+      "anchor": "s-176"
+    },
+    {
+      "level": 3,
+      "text": "49. SearchWala",
+      "anchor": "s-177"
+    },
+    {
+      "level": 2,
+      "text": "文档转换、代码语义与终端工具（68 项）",
+      "anchor": "s-178"
+    },
+    {
+      "level": 3,
+      "text": "1. anthropics/skills",
+      "anchor": "s-179"
+    },
+    {
+      "level": 3,
+      "text": "2. markitdown",
+      "anchor": "s-180"
+    },
+    {
+      "level": 3,
+      "text": "3. CodeGraph",
+      "anchor": "s-181"
+    },
+    {
+      "level": 3,
+      "text": "4. CLI-Anything",
+      "anchor": "s-182"
+    },
+    {
+      "level": 3,
+      "text": "5. warp",
+      "anchor": "s-183"
+    },
+    {
+      "level": 3,
+      "text": "6. codebase-memory-mcp",
+      "anchor": "s-184"
+    },
+    {
+      "level": 3,
+      "text": "7. GitNexus",
+      "anchor": "s-185"
+    },
+    {
+      "level": 3,
+      "text": "8. pandoc",
+      "anchor": "s-186"
+    },
+    {
+      "level": 3,
+      "text": "9. next-ai-draw-io",
+      "anchor": "s-187"
+    },
+    {
+      "level": 3,
+      "text": "10. OfficeCLI (iOfficeAI)",
+      "anchor": "s-188"
+    },
+    {
+      "level": 3,
+      "text": "11. Univer",
+      "anchor": "s-189"
+    },
+    {
+      "level": 3,
+      "text": "12. serena",
+      "anchor": "s-190"
+    },
+    {
+      "level": 3,
+      "text": "13. Resume-Matcher",
+      "anchor": "s-191"
+    },
+    {
+      "level": 3,
+      "text": "14. cmux",
+      "anchor": "s-192"
+    },
+    {
+      "level": 3,
+      "text": "15. anydoc",
+      "anchor": "s-193"
+    },
+    {
+      "level": 3,
+      "text": "16. waveterm",
+      "anchor": "s-194"
+    },
+    {
+      "level": 3,
+      "text": "17. excelize",
+      "anchor": "s-195"
+    },
+    {
+      "level": 3,
+      "text": "18. gitdiagram",
+      "anchor": "s-196"
+    },
+    {
+      "level": 3,
+      "text": "19. docuseal",
+      "anchor": "s-197"
+    },
+    {
+      "level": 3,
+      "text": "20. deepwiki-open",
+      "anchor": "s-198"
+    },
+    {
+      "level": 3,
+      "text": "21. ast-grep",
+      "anchor": "s-199"
+    },
+    {
+      "level": 3,
+      "text": "22. banana-slides",
+      "anchor": "s-200"
+    },
+    {
+      "level": 3,
+      "text": "23. showdown",
+      "anchor": "s-201"
+    },
+    {
+      "level": 3,
+      "text": "24. genoffice",
+      "anchor": "s-202"
+    },
+    {
+      "level": 3,
+      "text": "25. worktrunk",
+      "anchor": "s-203"
+    },
+    {
+      "level": 3,
+      "text": "26. LLM",
+      "anchor": "s-204"
+    },
+    {
+      "level": 3,
+      "text": "27. claude-context",
+      "anchor": "s-205"
+    },
+    {
+      "level": 3,
+      "text": "28. shellgpt",
+      "anchor": "s-206"
+    },
+    {
+      "level": 3,
+      "text": "29. presenton",
+      "anchor": "s-207"
+    },
+    {
+      "level": 3,
+      "text": "30. turndown",
+      "anchor": "s-208"
+    },
+    {
+      "level": 3,
+      "text": "31. aichat",
+      "anchor": "s-209"
+    },
+    {
+      "level": 3,
+      "text": "32. DesktopCommanderMCP",
+      "anchor": "s-210"
+    },
+    {
+      "level": 3,
+      "text": "33. aicommits",
+      "anchor": "s-211"
+    },
+    {
+      "level": 3,
+      "text": "34. k8sgpt",
+      "anchor": "s-212"
+    },
+    {
+      "level": 3,
+      "text": "35. open-codesign",
+      "anchor": "s-213"
+    },
+    {
+      "level": 3,
+      "text": "36. omniparse",
+      "anchor": "s-214"
+    },
+    {
+      "level": 3,
+      "text": "37. BiliNote",
+      "anchor": "s-215"
+    },
+    {
+      "level": 3,
+      "text": "38. kubectl-ai",
+      "anchor": "s-216"
+    },
+    {
+      "level": 3,
+      "text": "39. OpenCommit",
+      "anchor": "s-217"
+    },
+    {
+      "level": 3,
+      "text": "40. semble",
+      "anchor": "s-218"
+    },
+    {
+      "level": 3,
+      "text": "41. OpenCursor",
+      "anchor": "s-219"
+    },
+    {
+      "level": 3,
+      "text": "42. docx",
+      "anchor": "s-220"
+    },
+    {
+      "level": 3,
+      "text": "43. dossier",
+      "anchor": "s-221"
+    },
+    {
+      "level": 3,
+      "text": "44. potpie",
+      "anchor": "s-222"
+    },
+    {
+      "level": 3,
+      "text": "45. python-docx",
+      "anchor": "s-223"
+    },
+    {
+      "level": 3,
+      "text": "46. code-graph-rag",
+      "anchor": "s-224"
+    },
+    {
+      "level": 3,
+      "text": "47. poi-tl",
+      "anchor": "s-225"
+    },
+    {
+      "level": 3,
+      "text": "48. Gemini API CLI",
+      "anchor": "s-226"
+    },
+    {
+      "level": 3,
+      "text": "49. MROffice",
+      "anchor": "s-227"
+    },
+    {
+      "level": 3,
+      "text": "50. VibeTunnel",
+      "anchor": "s-228"
+    },
+    {
+      "level": 3,
+      "text": "51. GritQL",
+      "anchor": "s-229"
+    },
+    {
+      "level": 3,
+      "text": "52. CodeGraphContext",
+      "anchor": "s-230"
+    },
+    {
+      "level": 3,
+      "text": "53. excel-mcp-server",
+      "anchor": "s-231"
+    },
+    {
+      "level": 3,
+      "text": "54. zvec-grep",
+      "anchor": "s-232"
+    },
+    {
+      "level": 3,
+      "text": "55. JinaClip",
+      "anchor": "s-233"
+    },
+    {
+      "level": 3,
+      "text": "56. python-pptx",
+      "anchor": "s-234"
+    },
+    {
+      "level": 3,
+      "text": "57. tmuxai",
+      "anchor": "s-235"
+    },
+    {
+      "level": 3,
+      "text": "58. awesome-cli-coding-agents",
+      "anchor": "s-236"
+    },
+    {
+      "level": 3,
+      "text": "59. SeaGOAT",
+      "anchor": "s-237"
+    },
+    {
+      "level": 3,
+      "text": "60. axon",
+      "anchor": "s-238"
+    },
+    {
+      "level": 3,
+      "text": "61. Claude-ast-index-search",
+      "anchor": "s-239"
+    },
+    {
+      "level": 3,
+      "text": "62. marm-memory",
+      "anchor": "s-240"
+    },
+    {
+      "level": 3,
+      "text": "63. dsh-remote",
+      "anchor": "s-241"
+    },
+    {
+      "level": 3,
+      "text": "64. officeoxide",
+      "anchor": "s-242"
+    },
+    {
+      "level": 3,
+      "text": "65. office2pdf",
+      "anchor": "s-243"
+    },
+    {
+      "level": 3,
+      "text": "66. entire-graph",
+      "anchor": "s-244"
+    },
+    {
+      "level": 3,
+      "text": "67. officecli",
+      "anchor": "s-245"
+    },
+    {
+      "level": 3,
+      "text": "68. indxr",
+      "anchor": "s-246"
+    }
+  ],
+  "blocks": []
+}

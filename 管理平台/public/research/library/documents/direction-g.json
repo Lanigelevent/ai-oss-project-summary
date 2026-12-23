@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-g",
+  "meta": {
+    "title": "能力方向 G. 具身智能与科学计算",
+    "kind": "direction",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [
+      "Harness",
+      "Agent",
+      "RAG",
+      "成本"
+    ],
+    "source": {
+      "path": "知识库/能力方向_G_具身智能与科学计算.md",
+      "format": "md",
+      "bytes": 212107,
+      "sha256": "18dc0a7338d4a9f733f236b0b19efa0b17ffe3dd596bb9be77770157cf59b7ef",
+      "mtime": "2026-12-19T11:27:12.414Z"
+    },
+    "summary": "机器人 VLA 模型与训练平台、蛋白质/生物分子预测、气象/地球科学基础模型、定理证明、社会仿真/生成式智能体。"
+  },
+  "toc": [
+    {
+      "level": 1,
+      "text": "能力方向 G. 具身智能与科学计算",
+      "anchor": "s-1"
+    },
+    {
+      "level": 2,
+      "text": "📑 目录",
+      "anchor": "s-2"
+    },
+    {
+      "level": 2,
+      "text": "方向性结论",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "本方向能力点",
+      "anchor": "s-4"
+    },
+    {
+      "level": 3,
+      "text": "能力点速查（G1–G6，共 6 项）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "⚖ 选型与落地风险",
+      "anchor": "s-6"
+    },
+    {
+      "level": 3,
+      "text": "一、按分组的推荐路径",
+      "anchor": "s-7"
+    },
+    {
+      "level": 3,
+      "text": "二、本方向的落地风险速览",
+      "anchor": "s-8"
+    },
+    {
+      "level": 3,
+      "text": "三、按硬约束筛出的候选集（可直接抄）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "合成环境与仿真到现实（3 项）",
+      "anchor": "s-10"
+    },
+    {
+      "level": 3,
+      "text": "1. unitreerlgym",
+      "anchor": "s-11"
+    },
+    {
+      "level": 3,
+      "text": "2. unitreerllab",
+      "anchor": "s-12"
+    },
+    {
+      "level": 3,
+      "text": "3. RoboUniverse-10K (Einsia)",
+      "anchor": "s-13"
+    },
+    {
+      "level": 2,
+      "text": "机器人本体、VLA 与操作平台（40 项）",
+      "anchor": "s-14"
+    },
+    {
+      "level": 3,
+      "text": "1. genesis-world",
+      "anchor": "s-15"
+    },
+    {
+      "level": 3,
+      "text": "2. lerobot",
+      "anchor": "s-16"
+    },
+    {
+      "level": 3,
+      "text": "3. ml-agents",
+      "anchor": "s-17"
+    },
+    {
+      "level": 3,
+      "text": "4. mujoco",
+      "anchor": "s-18"
+    },
+    {
+      "level": 3,
+      "text": "5. AirSim",
+      "anchor": "s-19"
+    },
+    {
+      "level": 3,
+      "text": "6. carla",
+      "anchor": "s-20"
+    },
+    {
+      "level": 3,
+      "text": "7. openpi",
+      "anchor": "s-21"
+    },
+    {
+      "level": 3,
+      "text": "8. Cosmos",
+      "anchor": "s-22"
+    },
+    {
+      "level": 3,
+      "text": "9. AI4Animation",
+      "anchor": "s-23"
+    },
+    {
+      "level": 3,
+      "text": "10. IsaacLab",
+      "anchor": "s-24"
+    },
+    {
+      "level": 3,
+      "text": "11. Isaac-GR00T",
+      "anchor": "s-25"
+    },
+    {
+      "level": 3,
+      "text": "12. NVIDIA Warp",
+      "anchor": "s-26"
+    },
+    {
+      "level": 3,
+      "text": "13. openvla",
+      "anchor": "s-27"
+    },
+    {
+      "level": 3,
+      "text": "14. ROS 2",
+      "anchor": "s-28"
+    },
+    {
+      "level": 3,
+      "text": "15. newton",
+      "anchor": "s-29"
+    },
+    {
+      "level": 3,
+      "text": "16. RLinf",
+      "anchor": "s-30"
+    },
+    {
+      "level": 3,
+      "text": "17. dimos",
+      "anchor": "s-31"
+    },
+    {
+      "level": 3,
+      "text": "18. webots",
+      "anchor": "s-32"
+    },
+    {
+      "level": 3,
+      "text": "19. dmcontrol",
+      "anchor": "s-33"
+    },
+    {
+      "level": 3,
+      "text": "20. kimodo",
+      "anchor": "s-34"
+    },
+    {
+      "level": 3,
+      "text": "21. mobile-aloha",
+      "anchor": "s-35"
+    },
+    {
+      "level": 3,
+      "text": "22. starVLA",
+      "anchor": "s-36"
+    },
+    {
+      "level": 3,
+      "text": "23. roboticsessentialsros2",
+      "anchor": "s-37"
+    },
+    {
+      "level": 3,
+      "text": "24. robosuite",
+      "anchor": "s-38"
+    },
+    {
+      "level": 3,
+      "text": "25. Gymnasium-Robotics",
+      "anchor": "s-39"
+    },
+    {
+      "level": 3,
+      "text": "26. RoboVerse",
+      "anchor": "s-40"
+    },
+    {
+      "level": 3,
+      "text": "27. gz-sim",
+      "anchor": "s-41"
+    },
+    {
+      "level": 3,
+      "text": "28. copper-rs",
+      "anchor": "s-42"
+    },
+    {
+      "level": 3,
+      "text": "29. SimplerEnv",
+      "anchor": "s-43"
+    },
+    {
+      "level": 3,
+      "text": "30. CALVIN",
+      "anchor": "s-44"
+    },
+    {
+      "level": 3,
+      "text": "31. Awesome-RL-VLA",
+      "anchor": "s-45"
+    },
+    {
+      "level": 3,
+      "text": "32. SpatialVLA",
+      "anchor": "s-46"
+    },
+    {
+      "level": 3,
+      "text": "33. vla-evaluation-harness",
+      "anchor": "s-47"
+    },
+    {
+      "level": 3,
+      "text": "34. tau-0-vla",
+      "anchor": "s-48"
+    },
+    {
+      "level": 3,
+      "text": "35. OpenHelix",
+      "anchor": "s-49"
+    },
+    {
+      "level": 3,
+      "text": "36. RISE",
+      "anchor": "s-50"
+    },
+    {
+      "level": 3,
+      "text": "37. phosphobot",
+      "anchor": "s-51"
+    },
+    {
+      "level": 3,
+      "text": "38. InternManip",
+      "anchor": "s-52"
+    },
+    {
+      "level": 3,
+      "text": "39. transact",
+      "anchor": "s-53"
+    },
+    {
+      "level": 3,
+      "text": "40. remroc",
+      "anchor": "s-54"
+    },
+    {
+      "level": 2,
+      "text": "AI4Science：结构预测 · 气象地球 · 形式化验证（64 项）",
+      "anchor": "s-55"
+    },
+    {
+      "level": 3,
+      "text": "1. timesfm",
+      "anchor": "s-56"
+    },
+    {
+      "level": 3,
+      "text": "2. math",
+      "anchor": "s-57"
+    },
+    {
+      "level": 3,
+      "text": "3. alphafold",
+      "anchor": "s-58"
+    },
+    {
+      "level": 3,
+      "text": "4. Time-Series-Library",
+      "anchor": "s-59"
+    },
+    {
+      "level": 3,
+      "text": "5. z3",
+      "anchor": "s-60"
+    },
+    {
+      "level": 3,
+      "text": "6. lean4",
+      "anchor": "s-61"
+    },
+    {
+      "level": 3,
+      "text": "7. sktime",
+      "anchor": "s-62"
+    },
+    {
+      "level": 3,
+      "text": "8. alphafold3",
+      "anchor": "s-63"
+    },
+    {
+      "level": 3,
+      "text": "9. graphcast",
+      "anchor": "s-64"
+    },
+    {
+      "level": 3,
+      "text": "10. deepchem",
+      "anchor": "s-65"
+    },
+    {
+      "level": 3,
+      "text": "11. OLMo 2",
+      "anchor": "s-66"
+    },
+    {
+      "level": 3,
+      "text": "12. Informer2020",
+      "anchor": "s-67"
+    },
+    {
+      "level": 3,
+      "text": "13. chronos-forecasting",
+      "anchor": "s-68"
+    },
+    {
+      "level": 3,
+      "text": "14. PINNs",
+      "anchor": "s-69"
+    },
+    {
+      "level": 3,
+      "text": "15. Rocq",
+      "anchor": "s-70"
+    },
+    {
+      "level": 3,
+      "text": "16. gluonts",
+      "anchor": "s-71"
+    },
+    {
+      "level": 3,
+      "text": "17. pytorch-forecasting",
+      "anchor": "s-72"
+    },
+    {
+      "level": 3,
+      "text": "18. mathlib4",
+      "anchor": "s-73"
+    },
+    {
+      "level": 3,
+      "text": "19. deepxde",
+      "anchor": "s-74"
+    },
+    {
+      "level": 3,
+      "text": "20. boltz",
+      "anchor": "s-75"
+    },
+    {
+      "level": 3,
+      "text": "21. esm",
+      "anchor": "s-76"
+    },
+    {
+      "level": 3,
+      "text": "22. Biomni",
+      "anchor": "s-77"
+    },
+    {
+      "level": 3,
+      "text": "23. openfold",
+      "anchor": "s-78"
+    },
+    {
+      "level": 3,
+      "text": "24. RFdiffusion",
+      "anchor": "s-79"
+    },
+    {
+      "level": 3,
+      "text": "25. chai-lab",
+      "anchor": "s-80"
+    },
+    {
+      "level": 3,
+      "text": "26. mattergen",
+      "anchor": "s-81"
+    },
+    {
+      "level": 3,
+      "text": "27. WRF",
+      "anchor": "s-82"
+    },
+    {
+      "level": 3,
+      "text": "28. mathlib3",
+      "anchor": "s-83"
+    },
+    {
+      "level": 3,
+      "text": "29. mace",
+      "anchor": "s-84"
+    },
+    {
+      "level": 3,
+      "text": "30. Pangu-Weather",
+      "anchor": "s-85"
+    },
+    {
+      "level": 3,
+      "text": "31. DeepSeek-Prover-V2",
+      "anchor": "s-86"
+    },
+    {
+      "level": 3,
+      "text": "32. foundry",
+      "anchor": "s-87"
+    },
+    {
+      "level": 3,
+      "text": "33. neuralgcm",
+      "anchor": "s-88"
+    },
+    {
+      "level": 3,
+      "text": "34. aurora",
+      "anchor": "s-89"
+    },
+    {
+      "level": 3,
+      "text": "35. openfold-3",
+      "anchor": "s-90"
+    },
+    {
+      "level": 3,
+      "text": "36. LeanDojo",
+      "anchor": "s-91"
+    },
+    {
+      "level": 3,
+      "text": "37. l4v",
+      "anchor": "s-92"
+    },
+    {
+      "level": 3,
+      "text": "38. SaProt",
+      "anchor": "s-93"
+    },
+    {
+      "level": 3,
+      "text": "39. Verdi",
+      "anchor": "s-94"
+    },
+    {
+      "level": 3,
+      "text": "40. ecmwf-ai-models",
+      "anchor": "s-95"
+    },
+    {
+      "level": 3,
+      "text": "41. HOL Light",
+      "anchor": "s-96"
+    },
+    {
+      "level": 3,
+      "text": "42. wrf-python",
+      "anchor": "s-97"
+    },
+    {
+      "level": 3,
+      "text": "43. CESM",
+      "anchor": "s-98"
+    },
+    {
+      "level": 3,
+      "text": "44. atomworks",
+      "anchor": "s-99"
+    },
+    {
+      "level": 3,
+      "text": "45. Vampire",
+      "anchor": "s-100"
+    },
+    {
+      "level": 3,
+      "text": "46. E3SM",
+      "anchor": "s-101"
+    },
+    {
+      "level": 3,
+      "text": "47. PyPSA-Earth",
+      "anchor": "s-102"
+    },
+    {
+      "level": 3,
+      "text": "48. Kimina-Prover",
+      "anchor": "s-103"
+    },
+    {
+      "level": 3,
+      "text": "49. olmoearth",
+      "anchor": "s-104"
+    },
+    {
+      "level": 3,
+      "text": "50. TauCeti",
+      "anchor": "s-105"
+    },
+    {
+      "level": 3,
+      "text": "51. ProstT5",
+      "anchor": "s-106"
+    },
+    {
+      "level": 3,
+      "text": "52. InterPLM",
+      "anchor": "s-107"
+    },
+    {
+      "level": 3,
+      "text": "53. graphweather",
+      "anchor": "s-108"
+    },
+    {
+      "level": 3,
+      "text": "54. theoremprovinginlean4",
+      "anchor": "s-109"
+    },
+    {
+      "level": 3,
+      "text": "55. ACE",
+      "anchor": "s-110"
+    },
+    {
+      "level": 3,
+      "text": "56. climlab",
+      "anchor": "s-111"
+    },
+    {
+      "level": 3,
+      "text": "57. ESMF",
+      "anchor": "s-112"
+    },
+    {
+      "level": 3,
+      "text": "58. ProLLaMA",
+      "anchor": "s-113"
+    },
+    {
+      "level": 3,
+      "text": "59. chemprop",
+      "anchor": "s-114"
+    },
+    {
+      "level": 3,
+      "text": "60. MolRep",
+      "anchor": "s-115"
+    },
+    {
+      "level": 3,
+      "text": "61. AutoCorrode",
+      "anchor": "s-116"
+    },
+    {
+      "level": 3,
+      "text": "62. KERMT",
+      "anchor": "s-117"
+    },
+    {
+      "level": 3,
+      "text": "63. anemoi-datasets",
+      "anchor": "s-118"
+    },
+    {
+      "level": 3,
+      "text": "64. formal-mathfin",
+      "anchor": "s-119"
+    },
+    {
+      "level": 2,
+      "text": "社会仿真与生成式智能体（15 项）",
+      "anchor": "s-120"
+    },
+    {
+      "level": 3,
+      "text": "1. MiroFish",
+      "anchor": "s-121"
+    },
+    {
+      "level": 3,
+      "text": "2. generativeagents",
+      "anchor": "s-122"
+    },
+    {
+      "level": 3,
+      "text": "3. ai-town",
+      "anchor": "s-123"
+    },
+    {
+      "level": 3,
+      "text": "4. TinyTroupe",
+      "anchor": "s-124"
+    },
+    {
+      "level": 3,
+      "text": "5. oasis",
+      "anchor": "s-125"
+    },
+    {
+      "level": 3,
+      "text": "6. MiroFish-Offline",
+      "anchor": "s-126"
+    },
+    {
+      "level": 3,
+      "text": "7. Concordia",
+      "anchor": "s-127"
+    },
+    {
+      "level": 3,
+      "text": "8. GPTeam",
+      "anchor": "s-128"
+    },
+    {
+      "level": 3,
+      "text": "9. arbiter",
+      "anchor": "s-129"
+    },
+    {
+      "level": 3,
+      "text": "10. VMAS",
+      "anchor": "s-130"
+    },
+    {
+      "level": 3,
+      "text": "11. Agent-Kernel",
+      "anchor": "s-131"
+    },
+    {
+      "level": 3,
+      "text": "12. WarAgent",
+      "anchor": "s-132"
+    },
+    {
+      "level": 3,
+      "text": "13. mirofish-cli",
+      "anchor": "s-133"
+    },
+    {
+      "level": 3,
+      "text": "14. AdaSociety",
+      "anchor": "s-134"
+    },
+    {
+      "level": 3,
+      "text": "15. 1f916",
+      "anchor": "s-135"
+    }
+  ],
+  "blocks": []
+}

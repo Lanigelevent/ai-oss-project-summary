@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T13:25:29.876Z",
+  "source": "归档/项目研究库/research_db.json",
+  "dbVersion": 538,
+  "totals": {
+    "records": 2163,
+    "repos": 2079,
+    "showcase": 84,
+    "withBenchmarks": 588,
+    "missingBenchmarks": 1575,
+    "avgScore": 94.8,
+    "evidence": {
+      "total": 16916,
+      "withQuote": 15139,
+      "missingQuote": 1777,
+      "quoteCoveragePct": 89.5,
+      "urlCount": 2937,
+      "archiveRefCount": 13979,
+      "recordsWithoutQuote": 0,
+      "sharedQuoteGroups": 573
+    }
+  },
+  "byDirection": [
+    {
+      "dir": "A",
+      "total": 285,
+      "missingBenchmarks": 210,
+      "missingPct": 73.7,
+      "avgScore": 94.7
+    },
+    {
+      "dir": "B",
+      "total": 236,
+      "missingBenchmarks": 178,
+      "missingPct": 75.4,
+      "avgScore": 94.8
+    },
+    {
+      "dir": "C",
+      "total": 155,
+      "missingBenchmarks": 85,
+      "missingPct": 54.8,
+      "avgScore": 95.3
+    },
+    {
+      "dir": "D",
+      "total": 292,
+      "missingBenchmarks": 206,
+      "missingPct": 70.5,
+      "avgScore": 94.9
+    },
+    {
+      "dir": "E",
+      "total": 223,
+      "missingBenchmarks": 157,
+      "missingPct": 70.4,
+      "avgScore": 94.9
+    },
+    {
+      "dir": "F",
+      "total": 400,
+      "missingBenchmarks": 339,
+      "missingPct": 84.8,
+      "avgScore": 94.4
+    },
+    {
+      "dir": "G",
+      "total": 132,
+      "missingBenchmarks": 90,
+      "missingPct": 68.2,
+      "avgScore": 95
+    },
+    {
+      "dir": "H",
+      "total": 63,
+      "missingBenchmarks": 40,
+      "missingPct": 63.5,
+      "avgScore": 94.8
+    },
+    {
+      "dir": "I",
+      "total": 61,
+      "missingBenchmarks": 47,
+      "missingPct": 77,
+      "avgScore": 94.6
+    },
+    {
+      "dir": "J",
+      "total": 106,
+      "missingBenchmarks": 69,
+      "missingPct": 65.1,
+      "avgScore": 95.2
+    },
+    {
+      "dir": "K",
+      "total": 104,
+      "missingBenchmarks": 78,
+      "missingPct": 75,
+      "avgScore": 94.6
+    },
+    {
+      "dir": "L",
+      "total": 6,
+      "missingBenchmarks": 0,
+      "missingPct": 0,
+      "avgScore": 96
+    },
+    {
+      "dir": "M",
+      "total": 100,
+      "missingBenchmarks": 76,
+      "missingPct": 76,
+      "avgScore": 94.6
+    }
+  ],
+  "weakestCodes": [
+    {
+      "code": "F15",
+      "count": 8
+    },
+    {
+      "code": "M5",
+      "count": 8
+    },
+    {
+      "code": "M7",
+      "count": 8
+    },
+    {
+      "code": "D5",
+      "count": 9
+    },
+    {
+      "code": "E5",
+      "count": 9
+    },
+    {
+      "code": "F8",
+      "count": 9
+    },
+    {
+      "code": "E13",
+      "count": 10
+    },
+    {
+      "code": "F14",
+      "count": 10
+    },
+    {
+      "code": "M9",
+      "count": 10
+    },
+    {
+      "code": "M6",
+      "count": 11
+    },
+    {
+      "code": "B7",
+      "count": 12
+    },
+    {
+      "code": "C3",
+      "count": 12
+    }
+  ],
+  "nextTargets": [
+    {
+      "id": "repo:morluto/rea",
+      "name": "rea",
+      "dir": "F",
+      "score": 94,
+      "stars": 497592
+    },
+    {
+      "id": "repo:openclaw/openclaw",
+      "name": "OpenClaw",
+      "dir": "F",
+      "score": 94,
+      "stars": 395193
+    },
+    {
+      "id": "repo:mattpocock/skills",
+      "name": "skills",
+      "dir": "F",
+      "score": 94,
+      "stars": 345733
+    },
+    {
+      "id": "repo:obra/superpowers",
+      "name": "superpowers",
+      "dir": "F",
+      "score": 94,
+      "stars": 326424
+    },
+    {
+      "id": "repo:affaan-m/ecc",
+      "name": "ECC",
+      "dir": "F",
+      "score": 94,
+      "stars": 312561
+    },
+    {
+      "id": "repo:deepseek-ai/deepseek-harness",
+      "name": "deepseek-harness",
+      "dir": "A",
+      "score": 94,
+      "stars": 287707
+    },
+    {
+      "id": "repo:nousresearch/hermes-agent",
+      "name": "hermes-agent",
+      "dir": "F",
+      "score": 94,
+      "stars": 271179
+    },
+    {
+      "id": "repo:multica-ai/andrej-karpathy-skills",
+      "name": "andrej-karpathy-skills",
+      "dir": "F",
+      "score": 94,
+      "stars": 240686
+    },
+    {
+      "id": "repo:anomalyco/opencode",
+      "name": "opencode",
+      "dir": "A",
+      "score": 94,
+      "stars": 229136
+    },
+    {
+      "id": "repo:n8n-io/n8n",
+      "name": "n8n",
+      "dir": "F",
+      "score": 94,
+      "stars": 212111
+    },
+    {
+      "id": "repo:firecrawl/firecrawl",
+      "name": "firecrawl",
+      "dir": "B",
+      "score": 94,
+      "stars": 209789
+    },
+    {
+      "id": "repo:tensorflow/tensorflow",
+      "name": "tensorflow",
+      "dir": "J",
+      "score": 94,
+      "stars": 201298
+    },
+    {
+      "id": "repo:anthropics/skills",
+      "name": "anthropics/skills",
+      "dir": "B",
+      "score": 94,
+      "stars": 200383
+    },
+    {
+      "id": "repo:ultraworkers/claw-code",
+      "name": "Claw Code",
+      "dir": "A",
+      "score": 94,
+      "stars": 194576
+    },
+    {
+      "id": "repo:significant-gravitas/autogpt",
+      "name": "AutoGPT",
+      "dir": "A",
+      "score": 94,
+      "stars": 188185
+    },
+    {
+      "id": "repo:ollama/ollama",
+      "name": "ollama",
+      "dir": "C",
+      "score": 94,
+      "stars": 188112
+    },
+    {
+      "id": "repo:f/prompts.chat",
+      "name": "awesome-chatgpt-prompts",
+      "dir": "K",
+      "score": 94,
+      "stars": 178548
+    },
+    {
+      "id": "repo:stablyai/orca",
+      "name": "Orca",
+      "dir": "A",
+      "score": 94,
+      "stars": 177987
+    },
+    {
+      "id": "repo:msitarzewski/agency-agents",
+      "name": "agency-agents",
+      "dir": "F",
+      "score": 94,
+      "stars": 174438
+    },
+    {
+      "id": "repo:huggingface/transformers",
+      "name": "transformers",
+      "dir": "J",
+      "score": 94,
+      "stars": 169307
+    },
+    {
+      "id": "repo:automatic1111/stable-diffusion-webui",
+      "name": "A1111 webui",
+      "dir": "E",
+      "score": 94,
+      "stars": 165381
+    },
+    {
+      "id": "repo:nextlevelbuilder/ui-ux-pro-max-skill",
+      "name": "ui-ux-pro-max-skill",
+      "dir": "F",
+      "score": 94,
+      "stars": 163020
+    },
+    {
+      "id": "repo:farion1231/cc-switch",
+      "name": "CC Switch",
+      "dir": "C",
+      "score": 94,
+      "stars": 160770
+    },
+    {
+      "id": "repo:graphify-labs/graphify",
+      "name": "graphify",
+      "dir": "D",
+      "score": 94,
+      "stars": 160315
+    },
+    {
+      "id": "repo:open-webui/open-webui",
+      "name": "Open WebUI",
+      "dir": "F",
+      "score": 94,
+      "stars": 159539
+    },
+    {
+      "id": "repo:anthropics/claude-code",
+      "name": "claude-code",
+      "dir": "A",
+      "score": 94,
+      "stars": 157043
+    },
+    {
+      "id": "repo:langflow-ai/langflow",
+      "name": "langflow",
+      "dir": "F",
+      "score": 94,
+      "stars": 156938
+    },
+    {
+      "id": "repo:langchain-ai/langchain",
+      "name": "langchain",
+      "dir": "A",
+      "score": 94,
+      "stars": 149983
+    },
+    {
+      "id": "repo:shubhamsaboo/awesome-llm-apps",
+      "name": "awesome-llm-apps",
+      "dir": "K",
+      "score": 94,
+      "stars": 145679
+    },
+    {
+      "id": "repo:harry0703/moneyprinterturbo",
+      "name": "MoneyPrinterTurbo",
+      "dir": "E",
+      "score": 94,
+      "stars": 145662
+    }
+  ]
+}

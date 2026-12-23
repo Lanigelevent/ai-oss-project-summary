@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "id": "report-refresh-meta-2026-12-17",
+  "meta": {
+    "title": "内容保鲜 · 仓库元数据过期度报表（2026-12-17）",
+    "kind": "report",
+    "role": "display",
+    "date": "2026-12-17",
+    "tags": [
+      "Agent",
+      "缓存"
+    ],
+    "source": {
+      "path": "归档/项目研究库/reports/refresh_meta_2026-12-17.md",
+      "format": "md",
+      "bytes": 10298,
+      "sha256": "6a50e20cabb6a5bc33566c279c925ba159174288bff211d860abd51258a46e5c",
+      "mtime": "2026-12-17T19:36:14.075Z"
+    },
+    "summary": "运行 python 归档/refreshmeta.py --fetch --limit 200 分批刷新（需 GHTOKEN）。"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "超过 90 天未刷新（592）",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "已归档（24）",
+      "anchor": "s-6"
+    },
+    {
+      "level": 2,
+      "text": "star 显著下降（>10%）（0）",
+      "anchor": "s-9"
+    },
+    {
+      "level": 2,
+      "text": "license 变化 / 不一致（0）",
+      "anchor": "s-12"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "内容保鲜 · 仓库元数据过期度报表（2026-12-17）",
+      "html": "内容保鲜 · 仓库元数据过期度报表（2026-12-17）",
+      "anchor": "s-1"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "生成时间：2026-12-17T19:36:14Z",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "研究库：v521 · digest 4a46a866273b9fd4… · 仓库 2074 个",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "本次已抓取刷新：0 个（缓存 —）",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "超过 90 天未刷新（592）",
+      "html": "超过 90 天未刷新（592）",
+      "anchor": "s-3"
+    },
+    {
+      "type": "table",
+      "head": [
+        "档案",
+        "仓库",
+        "说明"
+      ],
+      "rows": [
+        [
+          "<code>repo:0x4m4/hexstrike-ai</code>",
+          "<code>0x4m4/hexstrike-ai</code>",
+          "pushedAt 2026-08-03 早于 90 天"
+        ],
+        [
+          "<code>repo:198808xc/pangu-weather</code>",
+          "<code>198808xc/Pangu-Weather</code>",
+          "pushedAt 2024-01-12 早于 90 天"
+        ],
+        [
+          "<code>repo:2noise/chattts</code>",
+          "<code>2noise/ChatTTS</code>",
+          "pushedAt 2026-04-10 早于 90 天"
+        ],
+        [
+          "<code>repo:aamini/chemprop</code>",
+          "<code>aamini/chemprop</code>",
+          "pushedAt 2021-07-29 早于 90 天"
+        ],
+        [
+          "<code>repo:abhinavbwj/claude-skills-for-computational-designers</code>",
+          "<code>Abhinavbwj/Claude-skills-for-Computational-Designers</code>",
+          "pushedAt 2026-03-26 早于 90 天"
+        ],
+        [
+          "<code>repo:activeloopai/deeplake</code>",
+          "<code>activeloopai/deeplake</code>",
+          "pushedAt 2026-05-21 早于 90 天"
+        ],
+        [
+          "<code>repo:adamcohenhillel/adeus</code>",
+          "<code>adamcohenhillel/ADeus</code>",
+          "pushedAt 2024-04-22 早于 90 天"
+        ],
+        [
+          "<code>repo:adaptech-cz/tesseract4android</code>",
+          "<code>adaptech-cz/Tesseract4Android</code>",
+          "pushedAt 2026-02-05 早于 90 天"
+        ],
+        [
+          "<code>repo:adithya-s-k/marker-api</code>",
+          "<code>adithya-s-k/marker-api</code>",
+          "pushedAt 2024-10-15 早于 90 天"
+        ],
+        [
+          "<code>repo:adithya-s-k/omniparse</code>",
+          "<code>adithya-s-k/omniparse</code>",
+          "pushedAt 2025-12-12 早于 90 天"
+        ],
+        [
+          "<code>repo:affaan-m/claude-swarm</code>",
+          "<code>affaan-m/claude-swarm</code>",
+          "pushedAt 2026-02-11 早于 90 天"
+        ],
+        [
+          "<code>repo:afx-team/petercat</code>",
+          "<code>afx-team/petercat</code>",
+          "pushedAt 2025-06-11 早于 90 天"
+        ],
+        [
+          "<code>repo:ageitgey/face_recognition</code>",
+          "<code>ageitgey/face_recognition</code>",
+          "pushedAt 2026-06-25 早于 90 天"
+        ],
+        [
+          "<code>repo:agent-rl/recall</code>",
+          "<code>Agent-RL/ReCall</code>",
+          "pushedAt 2025-05-16 早于 90 天"
+        ],
+        [
+          "<code>repo:agentops-ai/agentops</code>",
+          "<code>AgentOps-AI/agentops</code>",
+          "pushedAt 2026-06-25 早于 90 天"
+        ],
+        [
+          "<code>repo:agentsmd/agents.md</code>",
+          "<code>agentsmd/agents.md</code>",
+          "pushedAt 2026-09-10 早于 90 天"
+        ],
+        [
+          "<code>repo:agiresearch/waragent</code>",
+          "<code>agiresearch/WarAgent</code>",
+          "pushedAt 2024-03-05 早于 90 天"
+        ],
+        [
+          "<code>repo:aider-ai/aider</code>",
+          "<code>Aider-AI/aider</code>",
+          "pushedAt 2026-05-22 早于 90 天"
+        ],
+        [
+          "<code>repo:aidlearning/aidlearning-framework</code>",
+          "<code>aidlearning/AidLearning-FrameWork</code>",
+          "pushedAt 2026-04-02 早于 90 天"
+        ],
+        [
+          "<code>repo:ailab-cvc/videocrafter</code>",
+          "<code>AILab-CVC/VideoCrafter</code>",
+          "pushedAt 2026-01-09 早于 90 天"
+        ],
+        [
+          "<code>repo:ailab-cvc/yolo-world</code>",
+          "<code>AILab-CVC/YOLO-World</code>",
+          "pushedAt 2025-02-26 早于 90 天"
+        ],
+        [
+          "<code>repo:akagawatsurunaki/zerolanliverobot</code>",
+          "<code>AkagawaTsurunaki/ZerolanLiveRobot</code>",
+          "pushedAt 2026-04-14 早于 90 天"
+        ],
+        [
+          "<code>repo:alan-ai/alan-sdk-reactnative</code>",
+          "<code>alan-ai/alan-sdk-reactnative</code>",
+          "pushedAt 2026-02-14 早于 90 天"
+        ],
+        [
+          "<code>repo:alephpi/texo</code>",
+          "<code>alephpi/Texo</code>",
+          "pushedAt 2026-09-18 早于 90 天"
+        ],
+        [
+          "<code>repo:alibaba-nlp/deepresearch</code>",
+          "<code>Alibaba-NLP/DeepResearch</code>",
+          "pushedAt 2026-02-27 早于 90 天"
+        ],
+        [
+          "<code>repo:alibaba-nlp/vidorag</code>",
+          "<code>Alibaba-NLP/ViDoRAG</code>",
+          "pushedAt 2026-01-11 早于 90 天"
+        ],
+        [
+          "<code>repo:alisen39/trwebocr</code>",
+          "<code>alisen39/TrWebOCR</code>",
+          "pushedAt 2023-06-14 早于 90 天"
+        ],
+        [
+          "<code>repo:allenai/dolma</code>",
+          "<code>allenai/dolma</code>",
+          "pushedAt 2026-08-24 早于 90 天"
+        ],
+        [
+          "<code>repo:allenai/molmo</code>",
+          "<code>allenai/molmo</code>",
+          "pushedAt 2024-12-12 早于 90 天"
+        ],
+        [
+          "<code>repo:allenai/olmo</code>",
+          "<code>allenai/OLMo</code>",
+          "pushedAt 2025-11-24 早于 90 天"
+        ],
+        [
+          "<code>repo:allenai/olmocr</code>",
+          "<code>allenai/olmocr</code>",
+          "pushedAt 2026-03-25 早于 90 天"
+        ],
+        [
+          "<code>repo:amai-gmbh/ai-expert-roadmap</code>",
+          "<code>AMAI-GmbH/AI-Expert-Roadmap</code>",
+          "pushedAt 2025-09-12 早于 90 天"
+        ],
+        [
+          "<code>repo:amantus-ai/vibetunnel</code>",
+          "<code>amantus-ai/vibetunnel</code>",
+          "pushedAt 2026-08-05 早于 90 天"
+        ],
+        [
+          "<code>repo:ananddtyagi/cc-marketplace</code>",
+          "<code>ananddtyagi/cc-marketplace</code>",
+          "pushedAt 2026-01-18 早于 90 天"
+        ],
+        [
+          "<code>repo:anc95/chatgpt-codereview</code>",
+          "<code>anc95/ChatGPT-CodeReview</code>",
+          "pushedAt 2026-08-10 早于 90 天"
+        ],
+        [
+          "<code>repo:answerdotai/ragatouille</code>",
+          "<code>AnswerDotAI/RAGatouille</code>",
+          "pushedAt 2025-05-17 早于 90 天"
+        ],
+        [
+          "<code>repo:antirez/voxtral.c</code>",
+          "<code>antirez/voxtral.c</code>",
+          "pushedAt 2026-02-15 早于 90 天"
+        ],
+        [
+          "<code>repo:antonosika/gpt-engineer</code>",
+          "<code>AntonOsika/gpt-engineer</code>",
+          "pushedAt 2025-05-14 早于 90 天"
+        ],
+        [
+          "<code>repo:anylisten/tools-ocr</code>",
+          "<code>AnyListen/tools-ocr</code>",
+          "pushedAt 2024-05-16 早于 90 天"
+        ],
+        [
+          "<code>repo:apple-aiml-research/ml-depth-pro</code>",
+          "<code>apple-aiml-research/ml-depth-pro</code>",
+          "pushedAt 2026-09-11 早于 90 天"
+        ],
+        [
+          "<code>repo:apple-aiml-research/ml-fastvlm</code>",
+          "<code>apple-aiml-research/ml-fastvlm</code>",
+          "pushedAt 2026-09-11 早于 90 天"
+        ],
+        [
+          "<code>repo:apple-aiml-research/ml-ferret</code>",
+          "<code>apple-aiml-research/ml-ferret</code>",
+          "pushedAt 2026-09-11 早于 90 天"
+        ],
+        [
+          "<code>repo:apple-aiml-research/ml-sharp</code>",
+          "<code>apple-aiml-research/ml-sharp</code>",
+          "pushedAt 2026-09-11 早于 90 天"
+        ],
+        [
+          "<code>repo:apple-aiml-research/ml-stable-diffusion</code>",
+          "<code>apple-aiml-research/ml-stable-diffusion</code>",
+          "pushedAt 2026-09-11 早于 90 天"
+        ],
+        [
+          "<code>repo:appsecco/vulnerable-mcp-servers-lab</code>",
+          "<code>appsecco/vulnerable-mcp-servers-lab</code>",
+          "pushedAt 2025-12-18 早于 90 天"
+        ],
+        [
+          "<code>repo:aqlaboratory/openfold</code>",
+          "<code>aqlaboratory/openfold</code>",
+          "pushedAt 2025-12-16 早于 90 天"
+        ],
+        [
+          "<code>repo:ardha27/ai-waifu-vtuber</code>",
+          "<code>ardha27/AI-Waifu-Vtuber</code>",
+          "pushedAt 2026-05-31 早于 90 天"
+        ],
+        [
+          "<code>repo:arena-ai/structured-logprobs</code>",
+          "<code>arena-ai/structured-logprobs</code>",
+          "pushedAt 2025-05-26 早于 90 天"
+        ],
+        [
+          "<code>repo:argilla-io/synthetic-data-generator</code>",
+          "<code>argilla-io/synthetic-data-generator</code>",
+          "pushedAt 2025-09-19 早于 90 天"
+        ],
+        [
+          "<code>repo:artado-project/artadosearch</code>",
+          "<code>Artado-Project/artadosearch</code>",
+          "pushedAt 2025-05-06 早于 90 天"
+        ],
+        [
+          "<code>repo:arvindrk/extract-design-system</code>",
+          "<code>arvindrk/extract-design-system</code>",
+          "pushedAt 2026-09-05 早于 90 天"
+        ],
+        [
+          "<code>repo:asg017/sqlite-vec</code>",
+          "<code>asg017/sqlite-vec</code>",
+          "pushedAt 2026-05-18 早于 90 天"
+        ],
+        [
+          "<code>repo:ath-maas/pixelle-video</code>",
+          "<code>ATH-MaaS/Pixelle-Video</code>",
+          "pushedAt 2026-06-14 早于 90 天"
+        ],
+        [
+          "<code>repo:athina-ai/rag-cookbooks</code>",
+          "<code>athina-ai/rag-cookbooks</code>",
+          "pushedAt 2025-02-17 早于 90 天"
+        ],
+        [
+          "<code>repo:atlanhq/camelot</code>",
+          "<code>atlanhq/camelot</code>",
+          "pushedAt 2023-01-05 早于 90 天"
+        ],
+        [
+          "<code>repo:automatic1111/stable-diffusion-webui</code>",
+          "<code>AUTOMATIC1111/stable-diffusion-webui</code>",
+          "pushedAt 2026-03-02 早于 90 天"
+        ],
+        [
+          "<code>repo:automatisch/automatisch</code>",
+          "<code>automatisch/automatisch</code>",
+          "pushedAt 2026-02-11 早于 90 天"
+        ],
+        [
+          "<code>repo:autumnwhj/chatgpt-wechat-bot</code>",
+          "<code>AutumnWhj/ChatGPT-wechat-bot</code>",
+          "pushedAt 2025-10-23 早于 90 天"
+        ],
+        [
+          "<code>repo:avaiga/taipy</code>",
+          "<code>Avaiga/taipy</code>",
+          "pushedAt 2026-08-10 早于 90 天"
+        ],
+        [
+          "<code>repo:b3o/gpts-prompt-collection</code>",
+          "<code>B3o/GPTS-Prompt-Collection</code>",
+          "pushedAt 2025-12-24 早于 90 天"
+        ],
+        [
+          "<code>repo:babysor/mockingbird</code>",
+          "<code>babysor/MockingBird</code>",
+          "pushedAt 2026-03-03 早于 90 天"
+        ],
+        [
+          "<code>repo:bahdotsh/indxr</code>",
+          "<code>bahdotsh/indxr</code>",
+          "pushedAt 2026-04-07 早于 90 天"
+        ],
+        [
+          "<code>repo:baidu-baige/loongflow</code>",
+          "<code>baidu-baige/LoongFlow</code>",
+          "pushedAt 2026-04-09 早于 90 天"
+        ],
+        [
+          "<code>repo:baikai23333/dsh-skills-manager</code>",
+          "<code>BAIKAI23333/dsh-skills-manager</code>",
+          "pushedAt 2026-09-05 早于 90 天"
+        ],
+        [
+          "<code>repo:basedhardware/openglass</code>",
+          "<code>BasedHardware/OpenGlass</code>",
+          "pushedAt 2025-09-22 早于 90 天"
+        ],
+        [
+          "<code>repo:basedhardware/whomane</code>",
+          "<code>BasedHardware/Whomane</code>",
+          "pushedAt 2024-05-12 早于 90 天"
+        ],
+        [
+          "<code>repo:baudm/parseq</code>",
+          "<code>baudm/parseq</code>",
+          "pushedAt 2024-05-29 早于 90 天"
+        ],
+        [
+          "<code>repo:beir-cellar/beir</code>",
+          "<code>beir-cellar/beir</code>",
+          "pushedAt 2025-10-16 早于 90 天"
+        ],
+        [
+          "<code>repo:benbusby/whoogle-search</code>",
+          "<code>benbusby/whoogle-search</code>",
+          "pushedAt 2026-08-14 早于 90 天"
+        ],
+        [
+          "<code>repo:bhaskatripathi/pdfgpt</code>",
+          "<code>bhaskatripathi/pdfGPT</code>",
+          "pushedAt 2026-03-06 早于 90 天"
+        ],
+        [
+          "<code>repo:bigai-ai/adasociety</code>",
+          "<code>bigai-ai/AdaSociety</code>",
+          "pushedAt 2025-07-01 早于 90 天"
+        ],
+        [
+          "<code>repo:bigcode-project/starcoder</code>",
+          "<code>bigcode-project/starcoder</code>",
+          "pushedAt 2024-02-27 早于 90 天"
+        ],
+        [
+          "<code>repo:binary-husky/gpt_academic</code>",
+          "<code>binary-husky/gpt_academic</code>",
+          "pushedAt 2026-01-25 早于 90 天"
+        ],
+        [
+          "<code>repo:biohub/esm-archive</code>",
+          "<code>Biohub/esm-archive</code>",
+          "pushedAt 2024-02-07 早于 90 天"
+        ],
+        [
+          "<code>repo:biomed-ai/molrep</code>",
+          "<code>biomed-AI/MolRep</code>",
+          "pushedAt 2024-09-17 早于 90 天"
+        ],
+        [
+          "<code>repo:black-forest-labs/flux</code>",
+          "<code>black-forest-labs/flux</code>",
+          "pushedAt 2025-07-31 早于 90 天"
+        ],
+        [
+          "<code>repo:boschresearch/remroc</code>",
+          "<code>boschresearch/remroc</code>",
+          "pushedAt 2025-11-05 早于 90 天"
+        ],
+        [
+          "<code>repo:breezedeus/cnocr</code>",
+          "<code>breezedeus/CnOCR</code>",
+          "pushedAt 2026-07-05 早于 90 天"
+        ],
+        [
+          "<code>repo:breezedeus/cnstd</code>",
+          "<code>breezedeus/CnSTD</code>",
+          "pushedAt 2026-07-05 早于 90 天"
+        ],
+        [
+          "<code>repo:breezedeus/pix2text</code>",
+          "<code>breezedeus/Pix2Text</code>",
+          "pushedAt 2026-08-23 早于 90 天"
+        ],
+        [
+          "…",
+          "其余 512 条",
+          "见数据源"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "quote",
+      "html": "运行 <code>python 归档/_refresh_meta.py --fetch --limit 200</code> 分批刷新（需 GH_TOKEN）。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "已归档（24）",
+      "html": "已归档（24）",
+      "anchor": "s-6"
+    },
+    {
+      "type": "table",
+      "head": [
+        "档案",
+        "仓库",
+        "说明"
+      ],
+      "rows": [
+        [
+          "<code>repo:antonosika/gpt-engineer</code>",
+          "<code>AntonOsika/gpt-engineer</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:atlanhq/camelot</code>",
+          "<code>atlanhq/camelot</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:benbusby/whoogle-search</code>",
+          "<code>benbusby/whoogle-search</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:biohub/esm-archive</code>",
+          "<code>Biohub/esm-archive</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:bytedance/ui-tars-desktop</code>",
+          "<code>bytedance/UI-TARS-desktop</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:daytonaio/daytona</code>",
+          "<code>daytonaio/daytona</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:flowiseai/flowise</code>",
+          "<code>FlowiseAI/Flowise</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:gptscript-ai/gptscript</code>",
+          "<code>gptscript-ai/gptscript</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:huggingface/text-generation-inference</code>",
+          "<code>huggingface/text-generation-inference</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:jianfch/stable-ts</code>",
+          "<code>jianfch/stable-ts</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:leanprover-community/mathlib3</code>",
+          "<code>leanprover-community/mathlib3</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:microsoft/autogen</code>",
+          "<code>microsoft/autogen</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:plachtaa/seed-vc</code>",
+          "<code>Plachtaa/seed-vc</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:pot-app/pot-desktop</code>",
+          "<code>pot-app/pot-desktop</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:protectai/llm-guard</code>",
+          "<code>protectai/llm-guard</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:reorproject/reor</code>",
+          "<code>reorproject/reor</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:roocodeinc/roo-code</code>",
+          "<code>RooCodeInc/Roo-Code</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:sanster/iopaint</code>",
+          "<code>Sanster/IOPaint</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:svc-develop-team/so-vits-svc</code>",
+          "<code>svc-develop-team/so-vits-svc</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:truefoundry/cognita</code>",
+          "<code>truefoundry/cognita</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:vanna-ai/vanna</code>",
+          "<code>vanna-ai/vanna</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:vikparuchuri/texify</code>",
+          "<code>VikParuchuri/texify</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:voideditor/void</code>",
+          "<code>voideditor/Void</code>",
+          "已归档"
+        ],
+        [
+          "<code>repo:weaviate/verba</code>",
+          "<code>weaviate/Verba</code>",
+          "已归档"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "quote",
+      "html": "归档仓库不再活跃，选型时降权；可在下一轮内容更新中调整标签或迁移代表仓库。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "star 显著下降（>10%）（0）",
+      "html": "star 显著下降（&gt;10%）（0）",
+      "anchor": "s-9"
+    },
+    {
+      "type": "paragraph",
+      "html": "_无_"
+    },
+    {
+      "type": "quote",
+      "html": "关注热度回落原因，复核是否仍为推荐方案。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "license 变化 / 不一致（0）",
+      "html": "license 变化 / 不一致（0）",
+      "anchor": "s-12"
+    },
+    {
+      "type": "paragraph",
+      "html": "_无_"
+    },
+    {
+      "type": "quote",
+      "html": "许可变化影响商用可行性，需在证据链中更新 license 证据。"
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "id": "report-benchmarks-gap-2026-12-18",
+  "meta": {
+    "title": "benchmarks 缺口专项报告（2026-12-18）",
+    "kind": "report",
+    "role": "display",
+    "date": "2026-12-18",
+    "tags": [
+      "Agent",
+      "评测",
+      "协议"
+    ],
+    "source": {
+      "path": "归档/项目研究库/reports/benchmarks_gap_2026-12-18.md",
+      "format": "md",
+      "bytes": 8747,
+      "sha256": "ea53fe1c4fe0e5f27c88f7c422474f567f026352a2b5a7a511e5c50af0d3ded9",
+      "mtime": "2026-12-18T08:48:04.961Z"
+    },
+    "summary": "专项报告 · benchmarks_gap_2026-12-18.md"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "原因分类（仍缺）",
+      "anchor": "s-3"
+    },
+    {
+      "level": 2,
+      "text": "候选（前 40 条）",
+      "anchor": "s-5"
+    },
+    {
+      "level": 2,
+      "text": "下一步",
+      "anchor": "s-7"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "benchmarks 缺口专项报告（2026-12-18）",
+      "html": "benchmarks 缺口专项报告（2026-12-18）",
+      "anchor": "s-1"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "研究库：v534 · digest 1e6189fe1030b376…",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "缺口总数（<code>analysis.benchmarks</code> 缺失）：<strong>1577</strong>",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "可核实候选（存在含评测/数字口径的原文引用）：<strong>1043</strong>（清单：<code>归档\\项目研究库\\inbox\\benchmarks_candidates_2026-12-18.json</code>）",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "仍缺（本轮未补造）：<strong>534</strong>",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "本轮实际补齐：<strong>0</strong>（未调用大模型核校；候选需按定向提示词逐条核对 quote 可定位后经 <code>research_db.py update</code> 合入）",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "原因分类（仍缺）",
+      "html": "原因分类（仍缺）",
+      "anchor": "s-3"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "无评测类证据：0",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "文档/清单/提示词类无基准：75",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "仅有占位/泛化证据：459",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "候选（前 40 条）",
+      "html": "候选（前 40 条）",
+      "anchor": "s-5"
+    },
+    {
+      "type": "table",
+      "head": [
+        "档案",
+        "仓库",
+        "证据摘录"
+      ],
+      "rows": [
+        [
+          "<code>repo:0xeb/thebigpromptlibrary</code>",
+          "<code>0xeb/TheBigPromptLibrary</code>",
+          "<strong>仓库</strong>：https://github.com/0xeb/TheBigPromptLibrary ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 5.6k - <strong>最近更新</strong>：2026-11-1"
+        ],
+        [
+          "<code>repo:0xfurai/claude-code-subagents</code>",
+          "<code>0xfurai/claude-code-subagents</code>",
+          "<strong>仓库</strong>：https://github.com/0xfurai/claude-code-subagents ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 1.0k - <strong>最近更新</strong>：2026"
+        ],
+        [
+          "<code>repo:0xnyk/awesome-hermes-agent</code>",
+          "<code>0xNyk/awesome-hermes-agent</code>",
+          "<strong>仓库</strong>：https://github.com/0xNyk/awesome-hermes-agent ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 6.1k -"
+        ],
+        [
+          "<code>repo:101dotxyz/gpteam</code>",
+          "<code>101dotxyz/GPTeam</code>",
+          "<strong>仓库</strong>：https://github.com/101dotxyz/GPTeam ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 1.7k"
+        ],
+        [
+          "<code>repo:1jehuang/jcode</code>",
+          "<code>1jehuang/jcode</code>",
+          "Supports a <a href=\"https://jcode.sh/docs#providers\" target=\"_blank\" rel=\"noopener\">wide range of providers</a>, including Claude OAuth and Op"
+        ],
+        [
+          "<code>repo:1panel-dev/maxkb</code>",
+          "<code>1Panel-dev/MaxKB</code>",
+          "- <strong>仓库</strong>：https://github.com/1Panel-dev/MaxKB ｜ <strong>许可</strong>：GPL-3.0 ｜ <strong>星标</strong>：⭐ 23.2k（较 11-20 +41） - **最近更新"
+        ],
+        [
+          "<code>repo:2noise/chattts</code>",
+          "<code>2noise/ChatTTS</code>",
+          "The open-source version on <strong>HuggingFace（https://huggingface.co/2Noise/ChatTTS）</strong> is a 40,000 hours"
+        ],
+        [
+          "<code>repo:53ai/53aihub</code>",
+          "<code>53AI/53AIHub</code>",
+          "- <strong>仓库</strong>：https://github.com/53AI/53AIHub ｜ <strong>许可</strong>：附条件许可 ｜ <strong>星标</strong>：⭐ 4.3k - <strong>最近更新</strong>：2026-11-17（27 天前，"
+        ],
+        [
+          "<code>repo:567-labs/instructor</code>",
+          "<code>567-labs/instructor</code>",
+          "<strong>仓库</strong>：https://github.com/567-labs/instructor ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 14.1k（较 11-20 +13） - <strong>最近更新</strong>："
+        ],
+        [
+          "<code>repo:666ghj/bettafish</code>",
+          "<code>666ghj/BettaFish</code>",
+          "- <strong>仓库</strong>：https://github.com/666ghj/BettaFish ｜ <strong>许可</strong>：未检出 ｜ <strong>星标</strong>：⭐ 42.9k"
+        ],
+        [
+          "<code>repo:a-ghorbani/pocketpal-ai</code>",
+          "<code>a-ghorbani/pocketpal-ai</code>",
+          "<strong>仓库</strong>：https://github.com/a-ghorbani/pocketpal-ai ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 9.8k（较 11-20 +234） - **最近更"
+        ],
+        [
+          "<code>repo:a2aproject/a2a</code>",
+          "<code>a2aproject/A2A</code>",
+          "<strong>仓库</strong>：https://github.com/a2aproject/A2A ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 26.7k（较 11-20 +100） - **最近更新"
+        ],
+        [
+          "<code>repo:aaif-goose/goose</code>",
+          "<code>aaif-goose/goose</code>",
+          "- <strong>仓库</strong>：https://github.com/aaif-goose/goose ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 57.0k（较 11-20 +234）"
+        ],
+        [
+          "<code>repo:abhigyanpatwari/gitnexus</code>",
+          "<code>abhigyanpatwari/GitNexus</code>",
+          "- <strong>仓库</strong>：https://github.com/abhigyanpatwari/GitNexus ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 48.9k"
+        ],
+        [
+          "<code>repo:abi/screenshot-to-code</code>",
+          "<code>abi/screenshot-to-code</code>",
+          "- <strong>仓库</strong>：https://github.com/abi/screenshot-to-code ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 81.4k（较 11-20 +149）"
+        ],
+        [
+          "<code>repo:acly/krita-ai-diffusion</code>",
+          "<code>Acly/krita-ai-diffusion</code>",
+          "- <strong>仓库</strong>：https://github.com/Acly/krita-ai-diffusion ｜ <strong>许可</strong>：GPL-3.0 ｜ <strong>星标</strong>：⭐ 11.0k（较 11-20 +32） -"
+        ],
+        [
+          "<code>repo:activepieces/activepieces</code>",
+          "<code>activepieces/activepieces</code>",
+          "- <strong>仓库</strong>：https://github.com/activepieces/activepieces ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 25.7k"
+        ],
+        [
+          "<code>repo:adamcohenhillel/adeus</code>",
+          "<code>adamcohenhillel/ADeus</code>",
+          "- <strong>仓库</strong>：https://github.com/adamcohenhillel/ADeus ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 3.4k"
+        ],
+        [
+          "<code>repo:addyosmani/agent-skills</code>",
+          "<code>addyosmani/agent-skills</code>",
+          "<strong>仓库</strong>：https://github.com/addyosmani/agent-skills ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 121.0k"
+        ],
+        [
+          "<code>repo:adithya-s-k/marker-api</code>",
+          "<code>adithya-s-k/marker-api</code>",
+          "Easily deployable 🚀 API to convert PDF to markdown quickly with high accuracy."
+        ],
+        [
+          "<code>repo:adithya-s-k/omniparse</code>",
+          "<code>adithya-s-k/omniparse</code>",
+          "It's challenging to process data as it comes in different shapes and sizes. OmniParse aims to be an"
+        ],
+        [
+          "<code>repo:ag2ai/ag2</code>",
+          "<code>ag2ai/ag2</code>",
+          "AG2 (formerly AutoGen): The Open-Source AgentOS.Join us at: https://discord.gg/sNGSwQME3x"
+        ],
+        [
+          "<code>repo:agent-of-empires/agent-of-empires</code>",
+          "<code>agent-of-empires/agent-of-empires</code>",
+          "Requires <a href=\"https://github.com/tmux/tmux/wiki\" target=\"_blank\" rel=\"noopener\">tmux</a> on Linux or macOS. [Docker](https://www.docker.co"
+        ],
+        [
+          "<code>repo:agent-rl/recall</code>",
+          "<code>Agent-RL/ReCall</code>",
+          "- <strong>仓库</strong>：https://github.com/Agent-RL/ReCall ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 1.4k - <strong>最近更新</strong>：2025-05-16（577 天"
+        ],
+        [
+          "<code>repo:agent-sh/agent-workspace-linux</code>",
+          "<code>agent-sh/agent-workspace-linux</code>",
+          "- <strong>仓库</strong>：https://github.com/agent-sh/agent-workspace-linux ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 232 - <strong>最近更新</strong>：20"
+        ],
+        [
+          "<code>repo:agent0ai/agent-zero</code>",
+          "<code>agent0ai/agent-zero</code>",
+          "- <strong>仓库</strong>：https://github.com/agent0ai/agent-zero ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 20.0k（较 11-"
+        ],
+        [
+          "<code>repo:agentclientprotocol/agent-client-protocol</code>",
+          "<code>agentclientprotocol/agent-client-protocol</code>",
+          "- <strong>仓库</strong>：https://github.com/agentclientprotocol/agent-client-protocol ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐"
+        ],
+        [
+          "<code>repo:agentic-community/mcp-gateway-registry</code>",
+          "<code>agentic-community/mcp-gateway-registry</code>",
+          "- <strong>仓库</strong>：https://github.com/agentic-community/mcp-gateway-registry ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 1."
+        ],
+        [
+          "<code>repo:agenticenv/agent-sdk-go</code>",
+          "<code>agenticenv/agent-sdk-go</code>",
+          "- <strong>仓库</strong>：https://github.com/agenticenv/agent-sdk-go ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 68 - <strong>最近更新</strong>：202"
+        ],
+        [
+          "<code>repo:agenticresourceregistry/agenticresourceregistry</code>",
+          "<code>AgenticResourceRegistry/AgenticResourceRegistry</code>",
+          "- <strong>仓库</strong>：https://github.com/AgenticResourceRegistry/AgenticResourceRegistry ｜ <strong>许可</strong>：Apache-2.0 ｜ **"
+        ],
+        [
+          "<code>repo:agentr1/agent-r1</code>",
+          "<code>AgentR1/Agent-R1</code>",
+          "<strong>仓库</strong>：https://github.com/AgentR1/Agent-R1 ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 1.7k - <strong>最近更新</strong>：2026-11-23（21 天前，"
+        ],
+        [
+          "<code>repo:agentscope-ai/agentscope</code>",
+          "<code>agentscope-ai/agentscope</code>",
+          "<strong>仓库</strong>：https://github.com/agentscope-ai/agentscope ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 36.7k（较 11-20 +410"
+        ],
+        [
+          "<code>repo:agentscope-ai/reme</code>",
+          "<code>agentscope-ai/ReMe</code>",
+          "- <strong>仓库</strong>：https://github.com/agentscope-ai/ReMe ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 3.8k - <strong>最近更新</strong>：2026-1"
+        ],
+        [
+          "<code>repo:agentsmd/agents.md</code>",
+          "<code>agentsmd/agents.md</code>",
+          "<strong>仓库</strong>：https://github.com/agentsmd/agents.md ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 25.7k（较 11-20 +127） - <strong>最近更新</strong>："
+        ],
+        [
+          "<code>repo:agentuniverse-ai/agentuniverse</code>",
+          "<code>agentuniverse-ai/agentUniverse</code>",
+          "<strong>仓库</strong>：https://github.com/agentuniverse-ai/agentUniverse ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 2.4k（较 11-20"
+        ],
+        [
+          "<code>repo:agiresearch/waragent</code>",
+          "<code>agiresearch/WarAgent</code>",
+          "<strong>仓库</strong>：https://github.com/agiresearch/WarAgent ｜ <strong>许可</strong>：Apache-2.0 ｜ <strong>星标</strong>：⭐ 463 - <strong>最近更新</strong>：2024-03"
+        ],
+        [
+          "<code>repo:agno-agi/agno</code>",
+          "<code>agno-agi/agno</code>",
+          "Agno ／ Build AI Agents with memory, knowledge, tools and reasoning. Chat with them using a beautiful"
+        ],
+        [
+          "<code>repo:ai-dynamo/dynamo</code>",
+          "<code>ai-dynamo/dynamo</code>",
+          "- <strong>仓库</strong>：https://github.com/ai-dynamo/dynamo ｜ <strong>许可</strong>：NOASSERTION（自定义/附条件） ｜ <strong>星标</strong>：⭐ 8.6k - **最近更新*"
+        ],
+        [
+          "<code>repo:ai4finance-foundation/fingpt</code>",
+          "<code>AI4Finance-Foundation/FinGPT</code>",
+          "<strong>仓库</strong>：https://github.com/AI4Finance-Foundation/FinGPT ｜ <strong>许可</strong>：MIT ｜ <strong>星标</strong>：⭐ 21.7k（较 11-20 +122） -"
+        ],
+        [
+          "<code>repo:ai4finance-foundation/finrobot</code>",
+          "<code>AI4Finance-Foundation/FinRobot</code>",
+          "／ <strong>V2</strong> ／ PydanticAI ／ <code>finrobot_desktop/</code> ／ <strong>Production</strong> — also hosted at"
+        ],
+        [
+          "…",
+          "其余 1003 条",
+          "见候选清单 JSON"
+        ]
+      ],
+      "cols": 3
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "下一步",
+      "html": "下一步",
+      "anchor": "s-7"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "text": "python 归档/research_db.py next --focus benchmarks --kind repo --limit 10 --out-prompt 归档/项目研究库/inbox/bench_prompt.md\n# 模型按提示词产出批次 JSON（benchmarks 必须引用上方片段中的可定位数字）后：\npython 归档/research_db.py update --input 归档/项目研究库/inbox/batch_benchmarks.json\npython 归档/research_db.py verify --strict"
+    }
+  ]
+}

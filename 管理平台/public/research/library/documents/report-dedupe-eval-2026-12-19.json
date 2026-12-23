@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "report-dedupe-eval-2026-12-19",
+  "meta": {
+    "title": "去重质量评估（2026-12-19）",
+    "kind": "report",
+    "role": "display",
+    "date": "2026-12-19",
+    "tags": [],
+    "source": {
+      "path": "归档/项目研究库/reports/dedupe_eval_2026-12-19.md",
+      "format": "md",
+      "bytes": 431,
+      "sha256": "28cc37132ea6e4927cba8db7a9afe14ac8953475283517b16d0811cd9a4f1ece",
+      "mtime": "2026-12-19T15:20:42.506Z"
+    },
+    "summary": "专项报告 · dedupe_eval_2026-12-19.md"
+  },
+  "toc": [
+    {
+      "level": 2,
+      "text": "近重复样例",
+      "anchor": "s-4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "去重质量评估（2026-12-19）",
+      "html": "去重质量评估（2026-12-19）",
+      "anchor": "s-1"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "level": 0,
+          "html": "成果总数：<strong>242</strong>；可比较标题（归一化后 ≥8 字符）：<strong>242</strong>",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "精确重复：<strong>0</strong>（0%）",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "0.94 标题近重复：<strong>0</strong>（0%）",
+          "checked": null
+        },
+        {
+          "level": 0,
+          "html": "合并去重率：<strong>0%</strong>；保留 <strong>242</strong> 条",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "html": "口径：canonical URL 由主去重负责；本报告只评估标题层。近重复按首字分桶 + 归一化二元组相似度 ≥ 0.94，不修改成果库。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "近重复样例",
+      "html": "近重复样例",
+      "anchor": "s-4"
+    },
+    {
+      "type": "paragraph",
+      "html": "_无_"
+    }
+  ]
+}
