@@ -104,12 +104,16 @@ function buildRequest(cfg, messages, opts, protocol, meta) {
 
   const providerId = cfg.providerId || '';
   const body = { model, messages, stream: false };
-  const reasoningFamily = ['openai', 'azure'].includes(providerId) && /^(o\d|gpt-5)/i.test(String(model || ''));
+  const reasoningFamily = ['openai', 'azure'].includes(providerId) && providers.isReasoningModel(model);
   if (!reasoningFamily) body.temperature = opts.temperature ?? Number(cfg.temperature ?? 0.3);
-  const mt = Math.round(Number(opts.maxTokens ?? cfg.maxTokens ?? 2048));
-  if (mt > 0) {
-    if (providerId === 'openai' || providerId === 'azure') body.max_completion_tokens = mt;
-    else body.max_tokens = mt;
+  // 显式 null 表示不设输出预算，由后端模型自行决定；undefined 仍沿用配置/默认值
+  const mtRaw = opts.maxTokens !== undefined ? opts.maxTokens : cfg.maxTokens;
+  if (mtRaw !== null && mtRaw !== '') {
+    const mt = Math.round(Number(mtRaw ?? 2048));
+    if (mt > 0) {
+      if (providerId === 'openai' || providerId === 'azure') body.max_completion_tokens = mt;
+      else body.max_tokens = mt;
+    }
   }
   if (opts.jsonMode) body.response_format = { type: 'json_object' };
 

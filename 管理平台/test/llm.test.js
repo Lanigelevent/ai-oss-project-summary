@@ -41,6 +41,13 @@ test('llm: buildRequest OpenAI 协议（token 字段 / 温度 / jsonMode）', ()
   assert.equal(b3.max_completion_tokens, 100);
 });
 
+test('llm: buildRequest 显式 null 时省略 max_tokens', () => {
+  const messages = [{ role: 'user', content: 'u' }];
+  const b = llm.buildRequest({ providerId: 'custom', model: 'm', maxTokens: 256 }, messages, { maxTokens: null }, 'openai', { thinkingMode: 'none' });
+  assert.equal(b.max_tokens, undefined);
+  assert.equal(b.max_completion_tokens, undefined);
+});
+
 test('llm: buildRequest 思考参数（effort / openrouter / qwen / zhipu / ark / 忽略思考）', () => {
   const messages = [{ role: 'user', content: 'u' }];
   const effort = llm.buildRequest({ providerId: 'openai', model: 'gpt-5', reasoningEffort: 'high', maxTokens: 100 }, messages, {}, 'openai', { thinkingMode: 'effort' });
