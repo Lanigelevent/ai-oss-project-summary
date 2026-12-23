@@ -53,32 +53,78 @@ function chunkTokens(c) {
   return cached;
 }
 
+// 全库统计缓存：df / 各片段长度 / 平均长度，按索引对象缓存一次（kinds 过滤时回退逐次计算）
+let _stats = null;
+function corpusStats(chunks) {
+  if (_stats && _stats.chunks === chunks) return _stats;
+  const df = new Map();
+  const lengths = new Map();
+  let sumLen = 0;
+  for (let i = 0; i < chunks.length; i++) {
+    const { cnt, len } = chunkTokens(chunks[i]);
+    lengths.set(i, len); sumLen += len;
+    for (const t of cnt.keys()) df.set(t, (df.get(t) || 0) + 1);
+  }
+  _stats = { chunks, df, lengths, avgdl: (sumLen / (chunks.length || 1)) || 1, n: chunks.length };
+  return _stats;
+}
+
+// 倒排索引：token → 片段下标。只对查询词命中的片段打分，避免每次全量扫描 5,576 个片段。
+let _postings = null;
+function postingsOf(chunks) {
+  if (_postings && _postings.chunks === chunks) return _postings.map;
+  const map = new Map();
+  for (let i = 0; i < chunks.length; i++) {
+    const { cnt } = chunkTokens(chunks[i]);
+    for (const t of cnt.keys()) {
+      const arr = map.get(t);
+      if (arr) arr.push(i); else map.set(t, [i]);
+    }
+  }
+  _postings = { chunks, map };
+  return map;
+}
+
 // BM25 排序：与 research_rag.py rank_chunks 逐行对照
-function rankChunks(chunks, query, top = 4, kinds = null) {
+function rankChunks(chunks, query, top = 4, kinds = null, filter = null) {
   const seen = new Set();
   const qTokens = [];
   for (const t of tokenize(query)) { if (!seen.has(t)) { seen.add(t); qTokens.push(t); } }
   if (!qTokens.length || !chunks || !chunks.length) return [];
-  const picked = [];
-  for (let i = 0; i < chunks.length; i++) {
-    const c = chunks[i];
-    if (kinds && !kinds.includes(c.kind)) continue;
-    picked.push([i, c]);
+  let df; let lengths; let n; let avgdl;
+  let candidates;
+  if (!kinds) {
+    const st = corpusStats(chunks);
+    df = st.df; lengths = st.lengths; n = st.n; avgdl = st.avgdl;
+    // 只用倒排命中的片段作为候选：BM25 对未命中词项得分为 0，原实现也会被 `s > 0` 过滤，结果集不变
+    const post = postingsOf(chunks);
+    candidates = new Set();
+    for (const t of qTokens) {
+      const arr = post.get(t);
+      if (arr) for (const i of arr) { if (!filter || filter(chunks[i])) candidates.add(i); }
+    }
+  } else {
+    const picked = [];
+    for (let i = 0; i < chunks.length; i++) {
+      if (kinds.includes(chunks[i].kind) && (!filter || filter(chunks[i]))) picked.push(i);
+    }
+    df = new Map(); lengths = new Map();
+    for (const i of picked) {
+      const { cnt, len } = chunkTokens(chunks[i]);
+      lengths.set(i, len);
+      for (const t of cnt.keys()) df.set(t, (df.get(t) || 0) + 1);
+    }
+    n = picked.length;
+    let sumLen = 0;
+    for (const v of lengths.values()) sumLen += v;
+    avgdl = (sumLen / n) || 1;
+    candidates = picked;
   }
-  if (!picked.length) return [];
-  const df = new Map();
-  const lengths = new Map();
-  for (const [i, c] of picked) {
-    const { cnt, len } = chunkTokens(c);
-    lengths.set(i, len);
-    for (const t of cnt.keys()) df.set(t, (df.get(t) || 0) + 1);
-  }
-  const n = picked.length;
-  let sumLen = 0;
-  for (const v of lengths.values()) sumLen += v;
-  const avgdl = (sumLen / n) || 1;
+  const candCount = candidates instanceof Set ? candidates.size : (candidates ? candidates.length : 0);
+  if (!candCount) return [];
   const scored = [];
-  for (const [i, c] of picked) {
+  for (const i of candidates) {
+    const c = chunks[i];
     const { cnt } = chunkTokens(c);
     const dl = lengths.get(i);
     let s = 0;
@@ -94,31 +140,67 @@ function rankChunks(chunks, query, top = 4, kinds = null) {
   return scored.slice(0, Math.max(0, top)).map(([s, , c]) => snippet(c, s));
 }
 
-// ---------- 索引懒加载 ----------
+// ---------- 索引懒加载（按文件 mtime 失效：sync-rag 更新索引后无需重启服务） ----------
 let _index = null;
 let _indexMeta = null;
+let _indexPath = '';
+let _indexMtime = 0;
 function indexFile() {
   for (const p of INDEX_CANDIDATES) if (p && fs.existsSync(p)) return p;
   return null;
 }
 function loadIndex() {
-  if (_index) return _index;
   const f = indexFile();
-  if (!f) { _index = { chunks: [], meta: { missing: true } }; return _index; }
+  if (!f) {
+    if (!_index || _indexPath) {
+      _index = { chunks: [], meta: { missing: true } };
+      _indexPath = ''; _indexMtime = 0; _stats = null; _postings = null;
+    }
+    return _index;
+  }
+  let mtime = 0;
+  try { mtime = fs.statSync(f).mtimeMs; } catch (_) { mtime = 0; }
+  if (_index && _indexPath === f && _indexMtime === mtime) return _index;
   const data = JSON.parse(fs.readFileSync(f, 'utf8'));
+  _stats = null;
+  _postings = null;
   const chunks = Array.isArray(data.chunks) ? data.chunks : [];
   _index = { chunks, meta: { schemaVersion: data.schemaVersion, builtAt: data.builtAt, generator: data.generator, corpus: data.corpus, counts: data.counts, chunks: chunks.length, file: path.basename(f) } };
+  _indexPath = f; _indexMtime = mtime;
   return _index;
 }
 function indexMeta() { loadIndex(); return _index.meta; }
-/** @param {string} query @param {{ top?: number, kind?: string }} [opts] */
-function search(query, { top = 5, kind } = {}) {
+// 研究库节点数：优先读索引同目录的 manifest.json（<1KB），避免为读计数解析 13MB 前端数据包
+function manifestNodes() {
+  const f = indexFile();
+  const dir = f ? path.dirname(f) : path.join(ROOT, 'data', 'research');
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    if (d && d.nodes) return Number(d.nodes.repos || 0) + Number(d.nodes.showcase || 0);
+    if (d && d.counts && (d.counts.repos !== undefined || d.counts.showcase !== undefined)) {
+      return Number(d.counts.repos || 0) + Number(d.counts.showcase || 0);
+    }
+  } catch (_) { /* 无 manifest 时回退 */ }
+  return null;
+}
+/** @param {string} query @param {{ top?: number, kind?: string, doc?: string, repo?: string, minScore?: number|string }} [opts] */
+function search(query, { top = 5, kind, doc, repo, minScore } = {}) {
   const q = String(query || '').trim();
   if (!q) return { query: '', target: null, hits: [] };
   const idx = loadIndex();
   const kinds = kind ? String(kind).split(',').map(s => s.trim()).filter(Boolean) : null;
   const t = Math.max(1, Math.min(50, Number(top) || 5));
-  return { query: q, target: null, hits: rankChunks(idx.chunks, q, t, kinds) };
+  const docPrefix = doc ? String(doc) : '';
+  const repoPrefix = repo ? String(repo).toLowerCase() : '';
+  const filter = (docPrefix || repoPrefix)
+    ? (c) => (!docPrefix || String(c.doc || '').startsWith(docPrefix)) && (!repoPrefix || String(c.repo || '').toLowerCase().startsWith(repoPrefix))
+    : null;
+  let hits = rankChunks(idx.chunks, q, t, kinds, filter);
+  if (minScore !== undefined && minScore !== null && minScore !== '') {
+    const m = Number(minScore);
+    if (Number.isFinite(m)) hits = hits.filter(h => h.score >= m);
+  }
+  return { query: q, target: null, hits };
 }
 
 // ---------- 档案读取（与前端 research-projects-data.js 同源） ----------
@@ -220,4 +302,4 @@ function exportDossierMarkdown(id) {
   return { id: rec.id, markdown: lines.join('\n') + '\n' };
 }
 
-module.exports = { tokenize, rankChunks, search, loadIndex, indexMeta, loadResearchDb, findRecord, exportDossierMarkdown, ANALYSIS_LABELS, REL_LABELS, EVIDENCE_LABELS };
+module.exports = { tokenize, rankChunks, search, loadIndex, indexMeta, manifestNodes, loadResearchDb, findRecord, exportDossierMarkdown, ANALYSIS_LABELS, REL_LABELS, EVIDENCE_LABELS };

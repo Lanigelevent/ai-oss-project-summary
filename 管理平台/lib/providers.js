@@ -601,6 +601,11 @@ function mkThinking(supported, opts = {}) {
   };
 }
 
+/** 推理家族判定（providers 与 llm 共用）：o1/o3/o4/o5 与 gpt-5 / gpt-6 系列，容忍 openrouter 风格前缀 */
+function isReasoningModel(model) {
+  const id = String(model || '').trim().toLowerCase().replace(/^[a-z0-9._-]+\//, '');
+  return /^o\d(-|$)/.test(id) || /^gpt-[56]([.-]|$)/.test(id);
+}
 function inferThinking(providerId, entry, modelId, raw) {
   const id = coreId(modelId);
   const mode = (entry && entry.thinkingMode) || 'none';
@@ -635,7 +640,7 @@ function inferThinking(providerId, entry, modelId, raw) {
   if (rawSupports === false) return noSupport();
 
   if (providerId === 'openai' || providerId === 'azure') {
-    if (/^(o1|o3|o4|o5)(-|$)/.test(id) || /^gpt-(5|6)/.test(id)) {
+    if (isReasoningModel(id)) {
       if (catReason === false) return noSupport('模型目录标注该模型为非推理模型，无需设置思考等级');
       return mkThinking(true, { levels: ['minimal', 'low', 'medium', 'high'], defaultLevel: 'medium', note: 'OpenAI 推理模型：通过 reasoning_effort 控制（并自动省略 temperature / 使用 max_completion_tokens）' });
     }
@@ -939,5 +944,5 @@ async function fetchModels(provider, entry, opts = {}) {
 module.exports = {
   LEVELS, LEVEL_LABELS, ANTHROPIC_BUDGET, CATEGORIES, PROVIDERS,
   getProvider, getEntry, resolveEntryMeta, inferEntry, publicCatalog,
-  inferContextWindow, inferMaxOutput, inferThinking, enrichModel, fallbackModels, fetchModels, modelsUrlFor
+  inferContextWindow, inferMaxOutput, inferThinking, isReasoningModel, enrichModel, fallbackModels, fetchModels, modelsUrlFor
 };
